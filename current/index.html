@@ -1212,7 +1212,7 @@ body{background:#46413b}
       </div>
       <div class="pgrid">
       <article class="pcard" data-area="yokohama" data-id="p1" data-name="美しが丘4丁目">
-        <div class="ph"><img src="p_fv_b.jpg" alt="木と黒が映える、光の抜ける家（仮のイメージ写真）"><span class="st st-done">完成済</span></div>
+        <div class="ph"><img src="card-p1.jpg" alt="美しが丘4丁目の外観" loading="lazy"><span class="st st-done">完成済</span></div>
         <div class="bd">
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">01</span></div>
           <p class="ar">横浜市青葉区美しが丘4丁目付近</p><h3>美しが丘4丁目</h3>
@@ -1228,7 +1228,7 @@ body{background:#46413b}
         </div>
       </article>
       <article class="pcard" data-area="yokohama" data-id="p2" data-name="菊名5丁目">
-        <div class="ph"><img src="p_ext2.jpg" alt="白い外壁と大きな窓の家（仮のイメージ写真）"><span class="st st-done">完成済</span></div>
+        <div class="ph"><img src="card-p2.jpg" alt="菊名5丁目の外観" loading="lazy"><span class="st st-done">完成済</span></div>
         <div class="bd">
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">02</span></div>
           <p class="ar">横浜市港北区菊名5丁目付近</p><h3>菊名5丁目</h3>
@@ -1276,7 +1276,7 @@ body{background:#46413b}
         </div>
       </article>
       <article class="pcard" data-area="shonan" data-id="p5" data-name="片瀬5丁目">
-        <div class="ph"><img src="p_s5.jpg" alt="テラスで暮らす、白いデザインの家（仮のイメージ写真）"><span class="st st-done">完成済</span></div>
+        <div class="ph"><img src="card-p5.jpg" alt="片瀬5丁目の外観" loading="lazy"><span class="st st-done">完成済</span></div>
         <div class="bd">
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">05</span></div>
           <p class="ar">藤沢市片瀬5丁目付近</p><h3>片瀬5丁目</h3>
@@ -1292,7 +1292,7 @@ body{background:#46413b}
         </div>
       </article>
       <article class="pcard" data-area="shonan" data-id="p6" data-name="長谷1丁目">
-        <div class="ph"><img src="p_fv_a.jpg" alt="夕景が似合う、陰影のある家（仮のイメージ写真）"><span class="st st-done">完成済</span></div>
+        <div class="ph"><img src="card-p6.jpg" alt="長谷1丁目の外観" loading="lazy"><span class="st st-done">完成済</span></div>
         <div class="bd">
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">06</span></div>
           <p class="ar">鎌倉市長谷1丁目付近</p><h3>長谷1丁目</h3>
@@ -1513,8 +1513,9 @@ fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.re
 var KEY="prcs_visit_list",sel=[];
 try{sel=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){sel=[]}
 var cards=[].slice.call(document.querySelectorAll(".pcard"));
-var ids=cards.map(function(c){return c.getAttribute("data-id")});
-sel=sel.filter(function(x){return ids.indexOf(x)>-1});
+var propertyNames={"p1":"美しが丘4丁目","p2":"菊名5丁目","p3":"片平4丁目 2号棟","p4":"山崎町 2号棟","p5":"片瀬5丁目","p6":"長谷1丁目","p7":"今宿東町 3号棟","p8":"田谷町 5号棟","p9":"高田東4丁目","p10":"中川8丁目 建築条件なし売地","p11":"北山田2丁目 建築条件なし売地","p12":"野川本町2丁目 分譲住宅","p13":"FIORE 宮崎台Ⅹ 分譲住宅・売地","p14":"成瀬台3丁目 1号棟","p15":"旭町1丁目 3号棟","p16":"鶴川4丁目 1号棟","p17":"大町5丁目"};
+var ids=Object.keys(propertyNames);
+sel=(Array.isArray(sel)?sel:[]).filter(function(x){return ids.indexOf(x)>-1});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(e){}}
 function render(){
  cards.forEach(function(c){var on=sel.indexOf(c.getAttribute("data-id"))>-1,b=c.querySelector(".tg");c.classList.toggle("sel-on",on);b.setAttribute("aria-pressed",on);b.textContent=on?"✓ 選択済み（解除する）":"＋ 見学候補に追加する"});
@@ -1525,7 +1526,7 @@ function render(){
  document.getElementById("vgo").classList.toggle("off",n===0);
  document.getElementById("vempty").style.display=n?"none":"block";
  var ul=document.getElementById("vlist");ul.innerHTML="";
- sel.forEach(function(id){var c=document.querySelector('.pcard[data-id="'+id+'"]');var li=document.createElement("li");li.textContent=c.getAttribute("data-name");var x=document.createElement("button");x.type="button";x.setAttribute("aria-label","削除");x.textContent="×";x.onclick=function(){toggle(id)};li.appendChild(x);ul.appendChild(li)});
+ sel.forEach(function(id){var c=document.querySelector('.pcard[data-id="'+id+'"]');var li=document.createElement("li");li.textContent=propertyNames[id];var x=document.createElement("button");x.type="button";x.setAttribute("aria-label","削除");x.textContent="×";x.onclick=function(){toggle(id)};li.appendChild(x);ul.appendChild(li)});
 }
 function toggle(id){var i=sel.indexOf(id);if(i>-1)sel.splice(i,1);else sel.push(id);save();render()}
 cards.forEach(function(c){c.querySelector(".tg").addEventListener("click",function(){toggle(c.getAttribute("data-id"))})});

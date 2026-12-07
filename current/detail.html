@@ -20,7 +20,7 @@
   </div>
   <div class="dgrid detail-top">
     <div class="detail-photos">
-      <div class="gal4"><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div></div>
+      <div id="property-gallery"></div>
     </div>
     <aside class="dside">
       <div class="box" style="margin:0">
@@ -41,7 +41,7 @@
     </aside>
   </div>
       <div class="ph plan" id="drawing" role="group" aria-label="図面"></div>
-      <p class="note" style="margin-top:8px;color:#5a564e">※写真は仮のイメージです。図面はご提供資料から抜粋しています。</p>
+      <p class="note" style="margin-top:8px;color:#5a564e">※写真・図面はご提供資料および掲載元の物件情報に基づきます。完成予想パースは実際と異なる場合があります。</p>
 
   <div class="box" style="margin-top:var(--s1)">
     <h2>物件概要</h2>
@@ -58,6 +58,7 @@
 </main>
 <div id="ftr"></div>
 <script src="sub.js"></script>
+<script src="property-gallery.js"></script>
 <script>
 (function(){
 var id=(location.hash||"#p1").slice(1);if(!PR.area[id])id="p1";
@@ -70,11 +71,12 @@ document.getElementById("dt").textContent=p.name;
 document.getElementById("dl").textContent=p.address+"。"+p.catch;
 var values=[p.price+"万円",p.layout,p.building,p.land,{sale:"販売中",done:"完成済",build:"建築中"}[p.status],p.address,p.access,p.environment,p.structure,p.handover,p.note||"詳細はお問い合わせください。","確認中"];
 [].forEach.call(document.querySelectorAll(".dside .spec td,.box .spec td"),function(td,i){td.textContent=values[i]||"—"});
+mountPropertyGallery(document.getElementById("property-gallery"),p.photos,p.name);
 var drawing=document.getElementById("drawing");
 drawing.classList.add("floor-plans");
 p.floors.forEach(function(floor){
  var figure=document.createElement("figure"),caption=document.createElement("figcaption");
- caption.textContent=floor.label+" 平面図 （"+floor.label+"の総合面積："+floor.area+"㎡）";
+ caption.textContent=floor.caption||(floor.label+" 平面図 （"+floor.label+"の総合面積："+floor.area+"㎡）");
  figure.appendChild(caption);
  if(floor.image){var img=document.createElement("img");img.src=floor.image;img.alt=p.name+" "+floor.label+" 平面図";img.loading="lazy";figure.appendChild(img)}
  else{var empty=document.createElement("p");empty.className="floor-empty";empty.textContent="図面準備中";figure.appendChild(empty)}
