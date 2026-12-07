@@ -1,0 +1,1510 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>プレシャスワン LP 新コピー版（1）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Barlow:wght@500;600;700;800&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* 案B：背景の写真は画面に固定。その上に「白い枠」と「同じ大きさの写真」を交互に置く。差し色は渋めのオレンジ */
+:root{
+  --bg:#ffffff; --fg:#1c1b19; --mute:#77736c; --line:#e1dfda; --soft:#f6f4f0;
+  --ac:#ffae02; --ac2:#c97e00; --ac-soft:#fff3d6;
+  --s1:24px; --s2:48px; --s3:144px; --s3old:96px;
+  --sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+  --latin:"Barlow","DIN Alternate","DIN 1451 Std","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#2a2723;color:var(--fg);font-family:var(--sans);font-weight:400;line-height:2.25;letter-spacing:.07em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1360px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:60}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.logo img{height:42px;width:auto}
+.nav{display:flex;gap:32px;margin-left:auto;font-size:13px}
+.nav a{position:relative;padding:4px 0}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:hover::after{transform:scaleX(1)}
+.hb{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:12px;font-weight:500;padding:11px 18px;border:1px solid var(--fg);transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+.btn:hover{background:var(--fg);color:#fff}
+.btn.fill{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.fill:hover{background:var(--ac2);border-color:var(--ac2)}
+.cnt{font-family:var(--latin)}
+
+/* 固定の背景写真：どこまでスクロールしても残る */
+.bgfix{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;background:#2b2b2b}
+.bgfix img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center;opacity:0;transform:scale(1.04);transition:opacity 1s ease,transform 4s ease-out}
+.bgfix img.on{opacity:1;transform:scale(1)}
+.bgfix::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,12,6,.6) 0%,rgba(18,12,6,.26) 48%,rgba(18,12,6,0) 80%),linear-gradient(0deg,rgba(18,12,6,.55),transparent 52%)}
+.dots{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:0;display:flex;gap:10px}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:1px solid #fff;background:transparent;cursor:pointer}
+.dots button.on{background:#fff}
+
+/* hero */
+.fv{position:relative;z-index:1;color:#fff;min-height:calc(100vh - 72px);display:flex;align-items:stretch}
+.fv .wrap{width:100%;padding-top:88px;padding-bottom:72px}
+.fv-l{max-width:780px}
+.fv-r{margin-top:44px;max-width:640px}
+.area{font-family:var(--latin);font-size:13px;letter-spacing:.18em;color:rgba(255,255,255,.92);margin:0 0 var(--s1);display:flex;gap:14px;align-items:center}
+.fv h1{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;font-size:clamp(34px,5vw,68px);line-height:1;letter-spacing:.06em;margin:0;display:inline-block;background:var(--ac);color:#fff;padding:.62em .8em .66em;max-width:100%;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.fv h1 span{display:block}
+.fv h1 .t1{font-size:.8em;line-height:1.5;white-space:nowrap}
+.fv h1 .t2{white-space:nowrap}
+.fv h1 .c{font-weight:inherit;margin-right:-.5em}
+.fv h1 .t2{font-size:1.5em;line-height:1.3;margin:.04em 0 .02em}
+.fv h1 .t2 i{font-style:normal;font-size:.36em;margin-left:.18em;vertical-align:.1em;letter-spacing:.1em}
+.fv h1 .t3{font-size:.8em;line-height:1.5}
+.fv .sub{font-size:clamp(15px,1.4vw,17px);font-weight:500;line-height:2.2;letter-spacing:.09em;margin:0 0 var(--s1)}
+.fv .lead{line-height:2.2;font-size:14px;color:rgba(255,255,255,.94);margin:0 0 var(--s2)}
+.micro{display:block;font-size:13px;color:rgba(255,255,255,.9);margin-bottom:12px}
+.fv .btn.cta{gap:18px;padding:8px 8px 8px 30px;font-size:14px;border-radius:999px;background:#fff;color:var(--fg);border:0;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.fv .btn.cta i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ac);color:#fff;font-style:normal;font-family:var(--latin);font-size:18px;transition:transform .3s}
+.fv .btn.cta:hover{background:#fff;color:var(--ac2)}
+.fv .btn.cta:hover i{transform:translateY(3px)}
+
+/* concept：白い枠と写真を、同じ大きさで交互に */
+.stage{position:relative;z-index:1;padding:var(--s3) 0}
+.stage .wrap{max-width:1240px}
+.row{display:grid;grid-template-columns:1fr 1fr;column-gap:0;row-gap:0;margin-bottom:var(--s3)}
+.stage .wrap>div:nth-of-type(1){--rh:440px}
+.stage .wrap>div:nth-of-type(2){--rh:600px}
+.stage .wrap>div:nth-of-type(3){--rh:540px}
+.frame{background:var(--bg);padding:56px 48px;min-height:var(--rh,540px);display:flex;flex-direction:column;justify-content:center;position:relative}
+.shot{position:relative;min-height:var(--rh,540px);background:#3a3631;overflow:hidden;margin:0}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot span{position:absolute;left:0;bottom:0;background:rgba(255,255,255,.92);padding:8px 14px;font-family:var(--latin);font-size:11px;letter-spacing:.18em;color:var(--mute)}
+.label{display:flex;align-items:center;gap:12px;font-family:var(--latin);font-weight:600;font-size:13px;letter-spacing:.24em;color:var(--mute);margin:0 0 var(--s1);text-transform:uppercase}
+.frame h2{font-weight:700;font-size:clamp(34px,4.1vw,55px);line-height:1.5;letter-spacing:.05em;margin:0 0 40px;color:var(--ac)}
+.frame h3{font-weight:700;font-size:clamp(21px,2.3vw,30px);line-height:1.75;margin:0 0 28px;letter-spacing:.06em}
+.frame p{margin:0 0 22px;font-size:16px;line-height:2.3}
+.frame .close{font-weight:700;margin:20px 0 0}
+.frame .close .em{white-space:nowrap}
+.frame .em{font-size:1.3em;color:var(--ac);line-height:1.6}
+.pain{list-style:none;margin:8px 0 0;padding:0}
+.pain li{position:relative;padding:20px 0 20px 44px;font-size:16px;line-height:2.2}
+.frame.quad{padding:0;background:#26221e}
+.quad .pain{display:grid;grid-template-columns:1fr 1fr;height:100%;margin:0}
+.quad .pain li{padding:80px 26px 36px;font-size:16px;line-height:2.1;display:flex;align-items:flex-start;background:linear-gradient(rgba(30,26,22,.58),rgba(30,26,22,.7)),var(--ph) center/cover}
+.quad .pain li::before{left:26px;top:30px}
+.quad .pain li:nth-child(1){--ph:url(q1.jpg)}
+.quad .pain li:nth-child(2){--ph:url(q2.jpg)}
+.quad .pain li:nth-child(3){--ph:url(q3.jpg)}
+.quad .pain li:nth-child(4){--ph:url(q4.jpg)}
+.pain li::before{content:"";position:absolute;left:0;top:1.55em;width:26px;height:26px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23ffae02'/%3E%3Cpath d='M6.5 12.5l3.8 3.8 7.2-8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.frame.dark{background:linear-gradient(rgba(30,26,22,.78),rgba(30,26,22,.84)),url(p_fv_a.jpg) center/cover;color:#fff}
+.frame.dark .label{color:#ffc84d}
+.row.rev .stack{order:2}
+.stack{display:flex;flex-direction:column;min-width:0;min-height:var(--rh,540px)}
+.stack .frame{flex:1;min-height:0}
+
+.wide{background:var(--bg);padding:72px 60px 64px;position:relative}
+.wide-ph{display:block;width:calc(100% + 120px);max-width:none;margin:0 -60px var(--s3);height:clamp(200px,24vw,320px);object-fit:cover}
+.wide h3{font-weight:700;font-size:clamp(22px,2.6vw,32px);margin:0 0 36px;letter-spacing:.03em}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;min-width:780px;border-collapse:collapse;font-size:15px}
+th,td{padding:22px 22px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.7}
+thead th{font-weight:500;font-size:13px;letter-spacing:.08em;color:var(--mute);border-bottom:1px solid var(--fg);padding-bottom:16px}
+tbody th{font-weight:700;width:20%;white-space:nowrap}
+.hl{background:var(--ac-soft)}
+thead th.hl{color:#fff;background:var(--ac)}
+.m{font-family:var(--latin);font-weight:600;margin-right:8px;color:var(--ac2)}
+.d{font-family:var(--latin);color:#a9a59d;margin-right:8px}
+
+/* 03 セレクト基準：見出しの白枠＋写真と白枠をくっつけた2×2 */
+.sel-head{background:var(--bg);padding:72px 60px 64px;margin:var(--s3old) 0 var(--s2);position:relative}
+.sel-head h2{font-weight:700;font-size:clamp(30px,3.6vw,48px);line-height:1.55;letter-spacing:.05em;margin:0 0 var(--s2);color:var(--ac)}
+.sel-head h2 .e{font-size:1.3em}
+.sel-head p{margin:0;font-size:16px;line-height:2.3;max-width:640px}
+.sel-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2) 0}
+.sel{display:flex;flex-direction:column;background:var(--bg);min-width:0}
+.sel img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.sel .tx{position:relative;padding:40px 40px 44px 120px;flex:1}
+.sel .n{position:absolute;left:40px;top:0;width:56px;padding:12px 0 32px;background:var(--ac);color:#fff;font-family:var(--latin);font-weight:700;font-size:26px;line-height:1.2;letter-spacing:.04em;text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 16px),0 100%)}
+.sel h3{font-weight:700;font-size:clamp(19px,1.9vw,24px);line-height:1.7;letter-spacing:.04em;margin:0 0 16px}
+.sel p{margin:0;font-size:15px;line-height:2.2}
+.sel-note{margin:var(--s1) 0 0;color:#cfcac2;font-size:13px}
+@media (max-width:1000px){
+  .sel-head{padding:56px 24px 48px;margin-top:var(--s2)}
+  .sel-grid{grid-template-columns:1fr;gap:var(--s1)}
+  .sel .tx{padding:36px 24px 36px 96px}
+  .sel .n{left:20px;width:50px;font-size:22px}
+}
+
+/* 見出しの英字：薄く大きく、枠の幅いっぱい。上から少し空ける */
+.frame,.wide,.sel-head{overflow:hidden}
+.frame>*:not(.wm),.wide>*:not(.wm),.sel-head>*:not(.wm){position:relative;z-index:1}
+.wm{position:absolute;left:0;z-index:0;font-family:var(--latin);font-weight:800;line-height:.8;letter-spacing:0;white-space:nowrap;color:rgba(28,27,25,.055);pointer-events:none;user-select:none;margin:0}
+.wm.top{top:24px}
+.wm.bot{bottom:-.1em}
+.frame.has-wm{padding-top:112px}
+.frame.has-wm:first-of-type{padding-bottom:96px}
+.wide.has-wm,.sel-head.has-wm{padding-top:128px}
+
+/* ===== 04以降 ===== */
+.sec{margin-top:var(--s3)}
+.sel-head .lead2{margin:0;font-size:16px;line-height:2.3;max-width:640px}
+.tabs{display:flex;flex-wrap:wrap;gap:0;margin:0 0 var(--s2);background:var(--bg);padding:0}
+.tabs button{flex:1 1 0;min-width:84px;font:inherit;font-weight:700;font-size:15px;letter-spacing:.08em;padding:20px 12px;border:0;border-right:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.tabs button:last-child{border-right:0}
+.tabs button.on{background:var(--ac);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--fg);outline-offset:-4px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1)}
+.pcard{background:var(--bg);display:flex;flex-direction:column;min-width:0;outline:3px solid transparent;outline-offset:-3px;transition:outline-color .2s}
+.pcard.sel-on{outline-color:var(--ac)}
+.pcard .ph{position:relative}
+.pcard .ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pcard .st{position:absolute;left:0;top:16px;background:var(--ac);color:#fff;font-size:13px;font-weight:700;padding:2px 14px 2px 12px;letter-spacing:.08em;line-height:1.9}
+.pcard .bd{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pcard .ar{font-size:13px;color:var(--mute);letter-spacing:.1em;margin:0;line-height:1.8}
+.pcard h3{font-size:19px;line-height:1.7;margin:0;font-weight:700;letter-spacing:.04em}
+.pcard .pr{font-family:var(--latin);font-weight:700;font-size:38px;line-height:1.2;color:var(--ac);margin:4px 0 0;letter-spacing:.01em}
+.pcard .pr small{font-size:15px;font-weight:700;margin-left:4px;font-family:var(--sans)}
+.pcard .sp{font-size:13px;line-height:1.9;margin:0;color:#4b4a46}
+.pcard ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.pcard li{font-size:12.5px;background:var(--ac-soft);color:var(--ac2);padding:1px 10px;line-height:1.9}
+.pcard .bt{margin-top:auto;padding-top:14px;display:grid;gap:8px}
+.pcard .bt a,.pcard .bt button{font:inherit;font-weight:700;font-size:14px;letter-spacing:.06em;padding:13px 12px;text-align:center;cursor:pointer;display:block;border:1px solid var(--fg);background:var(--bg);color:var(--fg)}
+.pcard .bt a:hover{background:var(--fg);color:#fff}
+.pcard .bt button{background:var(--bg);border-color:var(--ac);color:var(--ac2)}
+.pcard .bt button:hover{background:var(--ac-soft)}
+.pcard.sel-on .bt button{background:var(--ac);color:#fff}
+.nodata{display:none;color:#fff;margin:var(--s1) 0 0}
+.askbox{background:var(--bg);margin-top:var(--s2);padding:56px 48px;display:grid;grid-template-columns:7fr 5fr;gap:var(--s2);align-items:center}
+.askbox h3{font-size:clamp(20px,2.2vw,28px);line-height:1.7;margin:0 0 16px;font-weight:700}
+.askbox p{margin:0 0 12px;font-size:15px;line-height:2.2}
+.askbox .act{text-align:center}
+.micro2{display:block;font-size:13px;color:var(--mute);margin-bottom:12px}
+.cta2{display:inline-flex;align-items:center;gap:16px;background:var(--ac);color:#fff;font-weight:700;font-size:15px;letter-spacing:.06em;padding:8px 8px 8px 30px;border-radius:999px;transition:background .25s}
+.cta2 i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ac);font-style:normal;font-family:var(--latin);font-weight:700;font-size:18px}
+.cta2:hover{background:var(--ac2)}
+.cta2.w{background:#fff;color:var(--fg)}
+.cta2.w i{background:var(--ac);color:#fff}
+.cta2.w:hover{background:var(--ac-soft)}
+.dk{background:linear-gradient(rgba(30,26,22,.8),rgba(30,26,22,.86)),url(p_fv_a.jpg) center/cover;color:#fff}
+/* 05 */
+.matome{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.matome .frame{min-height:0}
+.steps{list-style:none;margin:var(--s1) 0 0;padding:0;counter-reset:st}
+.steps li{position:relative;padding:14px 0 14px 60px;font-size:16px;line-height:2;counter-increment:st}
+.steps li::before{content:counter(st);position:absolute;left:0;top:14px;width:40px;height:40px;border-radius:50%;background:var(--ac);color:#fff;font-family:var(--latin);font-weight:700;font-size:20px;display:grid;place-items:center;line-height:1}
+.steps b{display:block;font-weight:700}
+.small{font-size:13px!important;color:var(--mute);line-height:2!important}
+.visit{background:var(--bg);margin-top:var(--s1);padding:36px 48px 40px}
+.visit h3{font-size:20px;margin:0 0 6px}
+.visit .vl{list-style:none;margin:var(--s1) 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.visit .vl li{display:flex;align-items:center;gap:10px;background:var(--ac-soft);padding:6px 6px 6px 16px;font-size:14px;font-weight:700}
+.visit .vl button{font:inherit;border:0;background:var(--ac);color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;line-height:1}
+.visit .empty{color:var(--mute);font-size:14px;margin:var(--s1) 0}
+.visit .go{display:inline-block;background:var(--ac);color:#fff;font-weight:700;padding:16px 32px;letter-spacing:.06em}
+.visit .go.off{background:#bdb9b1;pointer-events:none}
+/* 06 */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1) 0}
+.rcard{position:relative;background:var(--bg);padding:48px 40px 44px 120px;min-width:0;border-bottom:1px solid var(--line)}
+.rcard .n{position:absolute;left:40px;top:0;width:56px;padding:12px 0 32px;background:var(--ac);color:#fff;font-family:var(--latin);font-weight:700;font-size:26px;line-height:1.2;text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 16px),0 100%)}
+.rcard h3{font-size:clamp(18px,1.8vw,22px);line-height:1.7;margin:0 0 14px;font-weight:700}
+.rcard p{margin:0;font-size:15px;line-height:2.2}
+.cta-line{text-align:center;margin-top:var(--s2);color:#fff}
+.cta-line .micro2{color:#e7e2d9}
+/* 07 */
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.vcard{background:var(--bg);padding:48px 44px;display:flex;flex-direction:column;gap:14px}
+.vcard h3{margin:0;font-size:19px;line-height:1.7}
+.vcard p{margin:0;font-size:15px;line-height:2.2}
+.vcard a{margin-top:auto;font-size:13px;color:var(--ac2);text-decoration:underline;text-underline-offset:4px}
+.vcard+.vcard{border-left:1px solid var(--line)}
+/* 08 */
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.ccard{padding:36px 30px 40px;border:1px solid rgba(255,255,255,.18);margin:0 -1px -1px 0;min-width:0}
+.ccard b{display:block;font-size:17px;margin:0 0 10px;color:#ffc84d}
+.ccard p{margin:0;font-size:14.5px;line-height:2.1}
+/* 09 */
+.shop{display:grid;grid-template-columns:1fr 1fr}
+.shop .frame{min-height:0}
+.shop dl{margin:var(--s1) 0 0;display:grid;grid-template-columns:8.5em 1fr;gap:10px 16px;font-size:15px;line-height:2}
+.shop dt{font-weight:700;color:var(--ac2)}
+.shop dd{margin:0}
+.shop .sbtn{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--s2)}
+.shop .sbtn a{padding:14px 26px;font-weight:700;letter-spacing:.06em;font-size:15px;border:1px solid var(--fg)}
+.shop .sbtn a.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.tel{white-space:nowrap}
+.shop .shot{min-height:420px}
+.shop-top{min-height:0}
+.shop{grid-template-columns:1fr!important}
+.shop .sp2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2) var(--s3old);align-items:start}
+.shop .sp2 .l p:first-child{margin-top:0}
+.shop .sp2 dl{margin-top:0}
+@media (max-width:1000px){.shop .sp2{grid-template-columns:1fr;gap:var(--s1)}}
+.shop-top h2{margin:0}
+.shop-top .gal{margin:var(--s2) -48px 0}
+@media (max-width:700px){.shop-top .gal{margin:var(--s1) -28px 0}}
+.shop-top .gal .gs{padding:0 48px 8px;scroll-padding-left:48px}
+.shop-top.frame{min-height:0!important;padding-bottom:56px}
+@media (max-width:700px){.shop-top .gal .gs{padding:0 28px 8px;scroll-padding-left:28px}}
+.shop-top figure{background:var(--soft)}
+.gal .gs{padding-top:var(--s1)}
+@media (max-width:1000px){.shop .shot{min-height:0;aspect-ratio:4/3;width:100%}}
+/* 10 */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:fl}
+.flow li{position:relative;padding:24px 22px 8px 0;counter-increment:fl}
+.flow li::before{content:counter(fl);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ac);color:#fff;font-family:var(--latin);font-weight:700;font-size:22px;line-height:1;margin-bottom:16px}
+.flow li::after{content:"";position:absolute;left:52px;right:8px;top:46px;height:2px;background:var(--ac-soft)}
+.flow li:last-child::after{display:none}
+.flow b{display:block;font-size:16px;line-height:1.7;margin-bottom:8px}
+.flow p{margin:0;font-size:14px;line-height:2.1}
+.wide.plain{padding-bottom:56px}
+/* 11 */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 56px 24px 52px;position:relative;font-weight:700;font-size:16px;line-height:1.9}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";position:absolute;left:0;top:22px;font-family:var(--latin);font-weight:700;font-size:26px;color:var(--ac);line-height:1.5}
+.faq summary::after{content:"+";position:absolute;right:8px;top:18px;font-family:var(--latin);font-size:30px;color:var(--ac);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 56px 28px 52px;font-size:15px;line-height:2.2;position:relative}
+.faq details p::before{content:"A";position:absolute;left:0;top:-2px;font-family:var(--latin);font-weight:700;font-size:26px;color:var(--mute);line-height:1.5}
+/* 12,13 */
+.close-box{background:var(--bg);padding:88px 48px;text-align:center}
+.close-box h2{font-size:clamp(26px,3.4vw,44px);line-height:1.6;margin:0 0 var(--s2);font-weight:700;color:var(--ac)}
+.close-box p{margin:0 auto var(--s1);max-width:640px;font-size:16px;line-height:2.3;text-align:left}
+.close-box .ctas{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:var(--s2) 0 var(--s1)}
+.close-box .back{display:block;margin-top:var(--s1);font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:4px}
+.ft{background:#1a1816;color:#d8d3ca;padding:64px 0 140px;margin-top:var(--s3);position:relative;z-index:1}
+.ft .wrap{max-width:1240px}
+.ft b{display:block;font-size:18px;color:#fff;margin-bottom:12px}
+.ft p{margin:0;font-size:14px;line-height:2.2}
+.ft a{text-decoration:underline;text-underline-offset:4px}
+.ft .links{margin-top:24px;display:flex;flex-wrap:wrap;gap:24px;font-size:13px}
+/* 見学候補バー */
+.vbar{position:fixed;left:50%;transform:translate(-50%,0);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;display:none;align-items:center;gap:20px;background:var(--fg);color:#fff;padding:8px 8px 8px 28px;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.4);font-size:14px;font-weight:700;white-space:nowrap}
+.vbar.show{display:flex}
+.vbar b{font-family:var(--latin);font-size:22px;color:#ffc84d;margin:0 4px}
+.vbar a{background:var(--ac);color:#fff;padding:12px 24px;border-radius:999px}
+@media (max-width:1000px){
+  .pgrid{grid-template-columns:1fr 1fr}
+  .askbox,.matome,.shop,.vgrid{grid-template-columns:1fr}
+  .askbox{padding:40px 24px}
+  .vcard+.vcard{border-left:0;border-top:1px solid var(--line)}
+  .rgrid{grid-template-columns:1fr}
+  .rcard{padding:44px 24px 36px 96px}
+  .rcard .n{left:20px;width:50px;font-size:22px}
+  .cgrid{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr}
+  .flow li{padding:8px 0 20px 64px}
+  .flow li::before{position:absolute;left:0;top:8px;margin:0}
+  .flow li::after{left:21px;right:auto;top:56px;bottom:0;width:2px;height:auto}
+  .visit{padding:28px 24px 32px}
+  .close-box{padding:56px 24px}
+}
+@media (max-width:620px){
+  .pgrid,.cgrid{grid-template-columns:1fr}
+  .tabs button{flex:1 1 40%;border-bottom:1px solid var(--line)}
+  .vbar{gap:12px;padding-left:20px;font-size:13px;max-width:calc(100vw - 16px)}
+  .shop dl{grid-template-columns:1fr;gap:0}
+  .shop dd{margin-bottom:10px}
+}
+
+.next{position:relative;z-index:1;background:#2a2723;padding:48px 0 130px;color:#cfcac2;font-size:12px;letter-spacing:.1em}
+
+.sw{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;gap:2px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 6px 24px rgba(0,0,0,.25);font:500 12px/1 "Zen Kaku Gothic New",sans-serif}
+.sw{max-width:calc(100vw - 16px);overflow-x:auto}
+.sw a{padding:10px 12px;border-radius:999px;color:#222;white-space:nowrap}
+.sw a.on{background:var(--ac);color:#fff}
+
+@media (max-width:1000px){
+  .nav{display:none}
+  .hb{margin-left:auto}
+  .fv .wrap{padding-top:48px;padding-bottom:40px}
+  .fv-r{max-width:none;margin-top:32px}
+}
+@media (max-width:700px){
+  .fv-l{max-width:none}
+  .fv .wrap{display:grid;grid-template-columns:min-content;justify-content:start}
+  .fv h1{font-size:min(7.3vw,40px)}
+  .fv-r{margin-top:28px}
+  .fv-r .btn.cta{white-space:normal;max-width:100%}
+  .bgfix img{object-position:70% center}
+  .stage{padding:64px 0 72px}
+  .row{grid-template-columns:1fr;gap:16px;margin-bottom:56px}
+  .row.rev .stack{order:0}
+  .frame{min-height:0;padding:48px 28px}
+  .shot{min-height:0;aspect-ratio:4/3}
+  .wide{padding:56px 24px 40px}
+  .wide-ph{width:calc(100% + 48px);margin:0 -24px var(--s2)}
+}
+@media (max-width:620px){
+  .hb .btn:not(.tel){display:none}
+  .quad .pain{grid-template-columns:1fr}
+  .quad .pain li{padding:76px 26px 32px}
+  .quad .pain li::before{left:26px;top:28px}
+  .sw a{padding:10px 8px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+
+/* ===== 書体・大きさの見直し（FVは対象外）：新ゴに近い書体／見出し120%・太め／本文は一段大きく ===== */
+.stage,.ft,.vbar{font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif}
+.stage h2,.stage h3,.stage .sel-head h2,.close-box h2{font-weight:800}
+.frame h2{font-size:clamp(35px,4.4vw,63px);letter-spacing:.02em}
+.sel-head h2{font-size:clamp(33px,4.3vw,58px)}
+.frame h3{font-size:clamp(24px,2.3vw,31px);letter-spacing:.02em}
+.frame{padding-left:40px;padding-right:40px}
+.wide h3{font-size:clamp(26px,3.1vw,38px)}
+.sel h3{font-size:clamp(21px,2.3vw,29px);font-weight:800}
+.rcard h3{font-size:clamp(20px,2.2vw,26px);font-weight:800}
+.askbox h3{font-size:clamp(22px,2.6vw,34px)}
+.close-box h2{font-size:clamp(28px,4.1vw,53px)}
+#visit .frame h2{font-size:clamp(24px,2.8vw,37px)!important}
+#consult .frame h2{font-size:clamp(26px,3.8vw,50px)!important}
+#shop .frame h2{font-size:clamp(24px,2.8vw,37px)!important}
+.vcard h3{font-size:23px;font-weight:800}
+.flow b{font-size:19px;font-weight:800}
+.ccard b{font-size:20px;font-weight:800}
+.visit h3{font-size:24px;font-weight:800}
+.pcard h3{font-size:23px;font-weight:800}
+.faq summary{font-size:19px;font-weight:800}
+.frame p,.pain li,.sel-head p,.lead2,.close-box p,.steps li{font-size:18px}
+.sel p,.rcard p,.vcard p,.askbox p,.faq details p,.shop dl{font-size:17px}
+.flow p,.ccard p{font-size:16px}
+.pcard .sp,.small,.sel-note,.ft p{font-size:15px!important}
+.pcard .ar,.pcard li{font-size:14px}
+.tabs button{font-size:17px;font-weight:800}
+table{font-size:16px}
+thead th{font-size:14px}
+.pcard .bt a,.pcard .bt button,.visit .go,.cta2,.shop .sbtn a{font-size:16px}
+.micro2{font-size:14px}
+.pcard .pr::before{content:"販売価格";display:inline-block;background:var(--fg);color:#fff;font:800 12px "Zen Kaku Gothic New",sans-serif;padding:2px 10px;margin-right:10px;vertical-align:middle;letter-spacing:.06em}
+@media (max-width:700px){
+  .frame{padding-left:28px;padding-right:28px}
+  .frame h2{font-size:35px}
+  .sel-head h2{font-size:30px}
+  .close-box h2{font-size:27px}
+  .frame h3{font-size:24px}
+  #visit .frame h2,#shop .frame h2{font-size:25px!important}
+  #consult .frame h2{font-size:28px!important}
+  .frame p,.pain li,.sel-head p,.lead2,.close-box p{font-size:17px}
+}
+
+/* 物件カード：参考デザインの罫線・番号のあしらい */
+.pcard .cp{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--fg);padding-bottom:4px;margin-bottom:6px}
+.pcard .cp .lb{font-family:var(--latin);font-weight:800;font-size:16px;letter-spacing:.16em;line-height:1.2;padding-bottom:4px;border-right:1px solid var(--fg);padding-right:18px;margin-right:auto}
+.pcard .cp .big{font-family:var(--latin);font-weight:800;font-size:64px;line-height:.82;color:rgba(255,174,2,.32);letter-spacing:.02em}
+.pcard table.spec{width:100%;min-width:0;border-collapse:collapse;margin:8px 0 4px;font-size:15px}
+.pcard .spec th,.pcard .spec td{padding:9px 10px;border-top:1px solid var(--fg);border-bottom:1px solid var(--fg);line-height:1.6;vertical-align:middle;text-align:left}
+.pcard .spec tr+tr th,.pcard .spec tr+tr td{border-top:1px solid var(--line)}
+.pcard .spec th{width:5.6em;white-space:nowrap;font-weight:800;font-size:14px;border-right:1px solid var(--fg);background:var(--soft);letter-spacing:.06em}
+.pcard .spec td.pr{font-family:var(--latin);font-weight:700;font-size:34px;line-height:1.2;color:var(--ac);margin:0}
+.pcard .spec td.pr small{font-family:inherit;font-size:15px;margin-left:4px;font-weight:800}
+.pcard ul.pts{list-style:none;margin:10px 0 0;padding:0;display:block}
+.pcard ul.pts li{display:block;background:none;color:var(--fg);padding:5px 0;font-size:14.5px;line-height:1.8;border-bottom:1px dotted #bdb9b1}
+.pcard ul.pts li b{font-family:var(--latin);font-weight:800;color:var(--ac);margin-right:10px;font-size:15px}
+.pcard .pr::before{content:none!important}
+
+/* 4ステップ：枠に入れて、下向きの三角でつなぐ */
+.steps{list-style:none;margin:var(--s1) 0 0;padding:0;counter-reset:st;display:grid;gap:30px}
+.steps li{position:relative;counter-increment:st;background:#fff;color:var(--fg);padding:18px 22px 18px 76px;font-size:17px;line-height:1.9}
+.steps li::before{content:counter(st);position:absolute;left:20px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:0;background:var(--ac);color:#fff;font-family:var(--latin);font-weight:800;font-size:24px;display:grid;place-items:center;line-height:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:36px;top:100%;border-left:17px solid transparent;border-right:17px solid transparent;border-top:15px solid #fff}
+.steps b{display:block;font-weight:800;font-size:18px}
+
+/* ギャラリー：横にスクロール */
+.gal{margin-top:var(--s1);position:relative}
+.gal .gh{display:flex;align-items:center;justify-content:space-between;background:var(--bg);padding:20px 28px}
+.gal .gh b{font-size:20px;font-weight:800}
+.gal .gh span{font-size:13px;color:var(--mute)}
+.gal .gb{display:flex;gap:8px}
+.gal .gb button{width:44px;height:44px;border:1px solid var(--fg);background:var(--bg);color:var(--fg);font-size:18px;cursor:pointer;font-family:var(--latin);font-weight:700}
+.gal .gb button:hover{background:var(--fg);color:#fff}
+.gal .gs{display:flex;gap:var(--s1);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:var(--s1) 0 8px;scrollbar-color:var(--ac) transparent}
+.gal figure{margin:0;flex:0 0 min(420px,78vw);scroll-snap-align:start;background:var(--bg)}
+.gal figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gal figcaption{padding:12px 16px;font-size:14px;line-height:1.7}
+
+/* ===== 遊ゴシック・文字間・ボタン・番号の調整 ===== */
+.stage,.ft,.vbar,.stage button{font-family:"游ゴシック体","YuGothic","Yu Gothic","游ゴシック","Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif}
+.stage,.ft{letter-spacing:.04em;font-feature-settings:"palt" 1}
+.stage p,.stage li,.stage dd,.stage dt,.stage td,.stage th,.stage summary{letter-spacing:.04em}
+.stage h2,.stage h3{letter-spacing:.03em;font-weight:900}
+.pcard .cp .big{font-weight:500;color:rgba(110,110,110,.32)}
+.pcard .bt a,.pcard .bt button,.shop .sbtn a{border:0!important;background:var(--soft);color:var(--fg)}
+.pcard .bt a:hover,.shop .sbtn a:hover{background:#ebe7e0;color:var(--fg)}
+.pcard .bt button{background:var(--ac-soft);color:var(--ac2)}
+.pcard .bt button:hover{background:#ffe6a8}
+.pcard.sel-on .bt button{background:var(--ac);color:#fff}
+.shop .sbtn a.p{background:var(--ac-soft);color:var(--ac2)}
+.shop .sbtn a.p:hover{background:#ffe6a8}
+.steps li:not(:last-child)::after{left:50%;margin-left:-17px}
+
+.cta2{max-width:100%}
+.cta2.telcta{background:var(--soft);color:var(--fg)}
+.cta2.telcta:hover{background:#ebe7e0}
+.cta2.telcta .tt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;text-align:left;line-height:1.5}
+.cta2.telcta small{font-size:13px;font-weight:700;color:var(--mute);flex:0 0 100%}
+.cta2.telcta b{font-family:var(--latin);font-size:28px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.cta2.telcta em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.cta2.telcta i{background:var(--ac);color:#fff;flex:0 0 44px}
+@media (max-width:700px){
+  .close-box .ctas{flex-direction:column;align-items:stretch}
+  .close-box .cta2{justify-content:space-between;border-radius:999px;padding-left:24px}
+  .cta2.telcta b{font-size:26px}
+  .cta2{font-size:14px;gap:10px;padding-right:8px;letter-spacing:0}
+  .cta2{white-space:nowrap}
+}
+
+/* ===== 背景写真は02まで。03以降は無地 ===== */
+:root{--moss:#5f6e4b;--moss2:#4a5839;--after:#e9e8e1}
+.after{position:relative;z-index:2;background:var(--after)}
+.after .sel-note{color:var(--mute)}
+.after .cta-line{color:var(--fg)}
+.after .cta-line .micro2,.after .nodata{color:var(--mute)}
+.after .sec{margin-top:var(--s3)}
+.after .wrap{max-width:1240px}
+/* 03 画面に固定されたスライドを、スクロールで順に見せる（幕が上がるように切り替わる） */
+.pw{height:100lvh;clip-path:inset(0);position:relative;margin:0 calc(50% - 50vw)}
+.pc{position:fixed;right:0;bottom:0;width:90vw;max-width:1560px;height:min(720px,calc(100lvh - 112px));display:flex;align-items:stretch}
+.pt{position:relative;flex:0 0 36.1%;width:36.1%;background:#fff;color:#1c1b19;display:flex;align-items:center;overflow:hidden;height:min(600px,calc(100lvh - 232px));align-self:flex-end}
+.pt .lb{position:absolute;top:0;bottom:0;left:-8px;margin:auto 0;height:max-content;color:#f1f0ec;font-family:var(--latin);font-weight:500;font-size:clamp(72px,7.2vw,116px);line-height:.9;letter-spacing:.05em;writing-mode:vertical-rl;pointer-events:none;user-select:none}
+.pt .bd{position:relative;z-index:1;padding:0 40px 0 15.5%}
+.pt .n{display:block;width:56px;padding:12px 0 32px;margin:0 0 24px;background:var(--ac);color:#fff;font-family:var(--latin);font-weight:700;font-size:26px;line-height:1.2;text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 16px),0 100%)}
+.pt h3{font-size:clamp(23px,2.2vw,35px);line-height:1.6;margin:0 0 clamp(20px,4vh,40px);font-weight:900;letter-spacing:.03em}
+.pt p{margin:0;font-size:16px;line-height:2.1}
+.pi{flex:1 1 auto;min-width:0;height:100%}
+.pi img{display:block;width:100%;height:100%;object-fit:cover}
+.pg{position:absolute;bottom:28px;left:18px;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--moss2);font-family:var(--latin);font-weight:700;font-size:15px;z-index:2}
+.pg i{display:block;width:1px;height:28px;background:var(--moss)}
+@media (max-width:700px){
+  .pw{height:auto;clip-path:none;margin:0 0 var(--s2)}
+  .pc{position:static;width:100%;max-width:none;height:auto;flex-direction:column-reverse}
+  .pt{flex:0 0 auto;width:calc(100% - 24px);height:auto;align-self:flex-start;margin:-40px 0 0 0;padding:56px 0 36px}
+  .pt .bd{padding:0 24px 0 78px;position:relative}
+  .pt .n{position:absolute;left:20px;top:-56px;width:50px;font-size:22px;margin:0}
+  .pt .lb{font-size:64px}
+  .pi{height:auto;aspect-ratio:4/3}
+  .pg{display:none}
+}
+/* 04 エリアの自動スライド＋重なるカード */
+.ah{position:relative;height:min(640px,78vh);min-height:520px;margin-bottom:var(--s2)}
+.ah-ph{position:absolute;right:0;top:0;width:68%;height:100%;overflow:hidden;background:#cfd2c6}
+.as{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.4s ease,transform 6s ease-out}
+.as.on{opacity:1;transform:scale(1)}
+.ah-tag{position:absolute;right:0;bottom:0;background:var(--moss);color:#fff;padding:14px 26px;display:flex;align-items:baseline;gap:14px;z-index:2}
+.ah-tag b{font-family:var(--latin);font-weight:700;font-size:24px;letter-spacing:.12em}
+.ah-tag em{font-style:normal;font-weight:800;font-size:16px}
+.ah-card{position:absolute;left:0;top:64px;width:50%;background:#fff;padding:64px 48px 40px 120px;overflow:hidden}
+.ah-card .vt{position:absolute;left:18px;top:14px;writing-mode:vertical-rl;font-family:var(--latin);font-weight:800;font-size:92px;line-height:1;letter-spacing:.02em;color:rgba(28,27,25,.06);pointer-events:none;user-select:none}
+.ah-card h2{font-size:clamp(26px,2.7vw,40px);line-height:1.6;margin:0 0 var(--s1);color:var(--ac);position:relative;white-space:nowrap}
+@media (max-width:700px){.ah-card h2{font-size:clamp(21px,6.2vw,28px)}}
+.ah-card .lead2{position:relative;margin:0 0 var(--s2);font-size:16px;line-height:2.1}
+.ah-cnt{display:flex;align-items:center;gap:16px;font-family:var(--latin);font-weight:700;color:var(--moss2);position:relative}
+.ah-cnt b{font-size:28px;line-height:1}
+.tabs button.on{background:var(--moss)}
+.pcard .st{background:var(--moss)}
+@media (max-width:700px){
+  .ah{height:auto;min-height:0}
+  .ah-ph{position:relative;width:100%;height:auto;aspect-ratio:4/3}
+  .ah-card{position:relative;top:auto;width:calc(100% - 24px);margin-top:-48px;padding:48px 24px 32px 78px}
+  .ah-card .vt{font-size:64px;left:12px}
+}
+
+/* ===== 03：背景写真の上に重ねる／カードは細長く／旗は枠の上にくっつける／下を20%上げる ===== */
+:root{--moss:#ffae02;--moss2:#c97e00}
+.pc{bottom:20lvh;height:min(640px,calc(80lvh - 112px))}
+.pt{flex:0 0 30%;width:30%;height:min(440px,calc(80lvh - 232px))}
+.pt .bd{padding:78px 28px 0 17%}
+.pt .n{position:absolute;left:17%;top:0;margin:0;z-index:2}
+.pt h3{font-size:clamp(20px,1.9vw,30px)}
+.pt p{font-size:15px}
+.pg{left:14px}
+@media (max-width:1000px) and (min-width:701px){
+  .pc{width:94vw}
+  .pt{flex-basis:36%;width:36%}
+  .pt .bd{padding:78px 20px 0 14%}
+  .pt .n{left:14%}
+  .pt h3{font-size:20px}
+  .pt p{font-size:14.5px;line-height:2}
+  .ah{height:min(620px,70vh)}
+  .ah-card{width:54%;padding:56px 28px 32px 90px}
+  .ah-card h2{font-size:clamp(22px,3vw,30px)}
+  .ah-card .lead2{font-size:14.5px}
+  .ah-card .vt{font-size:72px;left:12px}
+}
+@media (max-width:700px){
+  .pt{padding:96px 0 36px}
+  .pt .bd{padding:0 24px 0 78px}
+  .pt .n{left:20px;top:0;width:50px;font-size:22px}
+  .pt h3{font-size:22px}
+  .pt p{font-size:16px}
+}
+
+/* ===== 03：写真は縦長／下の隙間は「丸い印〜画面下」の1.5倍／白枠は写真より少し短く ===== */
+@media (min-width:701px){
+  .pc{right:max(24px,6vw);bottom:70px;width:auto;max-width:none;height:min(760px,calc(100lvh - 162px))}
+  .pt{flex:0 0 auto;width:clamp(260px,26vw,400px);height:calc(100% - 64px)}
+  .pi{flex:0 0 auto;height:100%;aspect-ratio:3/4;width:auto;max-width:calc(100vw - clamp(260px,26vw,400px) - 2*max(24px,6vw))}
+}
+
+/* 店舗の見出しを、ほかの見出しと同じ大きさに */
+#shop .frame h2{font-size:clamp(33px,4.3vw,58px)!important;line-height:1.5}
+@media (max-width:700px){#shop .frame h2{font-size:30px!important}}
+
+/* お客様の声：枠の左上と右下に、丸い引用符（濃いグレー） */
+#voice .sel-head{position:relative}
+#voice .sel-head::before,#voice .sel-head::after{content:"";position:absolute;width:clamp(52px,7vw,96px);aspect-ratio:64/48;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cg fill='%23403d39'%3E%3Ccircle cx='15' cy='33' r='14'/%3E%3Cpath d='M1.5 31C1.5 14 9 4 24 0l2.5 5.5C18 9 14.5 15 15 23z'/%3E%3Ccircle cx='49' cy='33' r='14'/%3E%3Cpath d='M35.5 31C35.5 14 43 4 58 0l2.5 5.5C52 9 48.5 15 49 23z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;z-index:2}
+#voice .sel-head::before{left:clamp(20px,2.4vw,36px);top:clamp(18px,2.4vw,32px)}
+#voice .sel-head::after{right:clamp(20px,2.4vw,36px);bottom:clamp(18px,2.4vw,32px);transform:rotate(180deg)}
+@media (max-width:700px){
+  #voice .sel-head::before{left:16px;top:16px;width:46px}
+  #voice .sel-head::after{right:16px;bottom:16px;width:46px}
+}
+
+/* スマホ幅：03のカードが細く崩れていたため、積み重ねの形をいちばん最後に上書き */
+@media (max-width:700px){
+  .pw{height:auto;clip-path:none;margin:0 0 var(--s2)}
+  .pc{position:static;right:auto;bottom:auto;width:100%;max-width:none;height:auto;display:flex;flex-direction:column-reverse}
+  .pt{flex:0 0 auto;width:calc(100% - 24px);height:auto;min-height:0;align-self:flex-start;margin:-40px 0 0 0;padding:96px 0 36px}
+  .pt .bd{padding:0 24px 0 78px}
+  .pi{flex:0 0 auto;width:100%;max-width:none;height:auto;aspect-ratio:4/3}
+  .pg{display:none}
+}
+/* ギャラリーの写真に、小さく「仮」 */
+.gal figure{position:relative}
+.gal figure::after{content:"仮";position:absolute;left:10px;top:10px;background:rgba(28,27,25,.62);color:#fff;font-size:11px;font-weight:700;line-height:1;padding:4px 7px;letter-spacing:.1em}
+
+/* TOPの物件カード：数字は空けて、地名を大きく */
+.pcard .spec td.pr.place{font-family:var(--sans);font-size:24px;font-weight:900;color:var(--fg);letter-spacing:.04em;line-height:1.5}
+.pcard .spec td{color:#8a8782}
+.pcard .spec td.pr.place{color:var(--fg)}
+
+/* 物件カード：右上の角を丸く／写真は正方形に切り抜いて、まわりに白い余白 */
+.pcard{border-top-right-radius:40px;overflow:hidden}
+.pcard .ph{padding:16px 16px 0;background:#fff;position:relative}
+.pcard .ph img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.pcard .st{left:16px;top:32px}
+
+/* PC：白い枠と写真を少しずらす（写真をやや下へ。03・04は対象外） */
+@media (min-width:1001px){
+  .stage .row .shot{transform:translateY(56px)}
+  .stage .row{margin-bottom:calc(var(--s3) + 56px)}
+}
+
+/* PC：お悩みの4マスを、左の写真に少し重ねて、やや上へ */
+@media (min-width:1001px){
+  .stage .row.rev .stack{margin-left:-72px;position:relative;z-index:2;transform:translateY(-28px)}
+  .stage .row.rev .shot{z-index:1}
+}
+
+/* PC：「建売だからって」は、写真の下を白枠にそろえ、写真の上だけを少し上へ出す */
+@media (min-width:1001px){
+  .stage .wrap>div.row:nth-of-type(1){margin-bottom:var(--s3)}
+  .stage .wrap>div.row:nth-of-type(1) .shot{transform:none;margin-top:-64px}
+}
+
+/* PC：お悩み段は左右の余白を広く。左の写真が上、右の4マスはやや下で、写真に重なる */
+@media (min-width:1001px){
+  .stage .row.rev{width:min(100%,1040px);margin-left:auto;margin-right:auto}
+  .stage .row.rev .shot{transform:none;margin-top:-28px;margin-bottom:28px}
+  .stage .row.rev .stack{margin-left:-72px;transform:translateY(20px)}
+  .stage .row.rev{margin-bottom:calc(var(--s3) + 20px)}
+}
+
+/* セクションの上下の隙間を1.5倍に（SELECT まわりは、前のまま） */
+.stage:not(.after){padding-bottom:var(--s3old)}
+.after.stage{padding-top:var(--s3old)}
+@media (max-width:700px){:root{--s3:120px}}
+
+/* 06 REASON の4枠：同じ大きさの4枠を2列×2段で、そろえて並べる */
+:root{--pale:#f3f1ea}
+.rgrid{grid-template-columns:1fr 1fr;gap:var(--s1);align-items:stretch}
+.rcard{background:var(--pale);border:0}
+@media (max-width:1000px){.rgrid{grid-template-columns:1fr}}
+
+/* 新コピー：お悩み2つ（2マス） */
+.quad .pain li:nth-child(1){--ph:url(q2.jpg)}
+.quad .pain li:nth-child(2){--ph:url(q1.jpg)}
+
+/* ===== 新構成：検索の前（01〜03）をコンパクトに ===== */
+.gal figure.real::after{display:none}
+@media (min-width:1001px){
+  .stage .row,.stage .wrap>div.row:nth-of-type(1),.stage .wrap>div.row:nth-of-type(2){margin-bottom:0!important}
+  .stage .row .shot{transform:none!important;margin:0!important}
+  .stage .row.rev{width:100%!important;margin-left:0!important;margin-right:0!important}
+  .stage .row.rev .stack{margin:0!important;transform:none!important}
+  .stage .wrap>div:nth-of-type(1){--rh:330px}
+  .stage .wrap>div:nth-of-type(2){--rh:300px}
+  .stage .wrap>div:nth-of-type(3){--rh:540px;margin-top:var(--s2)}
+  .stage .wrap>div.row:nth-of-type(3){margin-bottom:var(--s2)!important}
+  .stage .wrap>div.row:nth-of-type(1) .frame{padding-top:96px;padding-bottom:40px}
+  .stage .wrap>div.row:nth-of-type(1) h2{font-size:clamp(30px,3.6vw,50px);margin-bottom:0}
+  .quad .pain li{padding:64px 28px 28px}
+}
+.stage{padding-top:var(--s2)}
+.wide{padding-top:64px}
+/* 03：見出しと4つが1画面に（アニメなし） */
+.sel-head#select-top{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s2);align-items:end;padding:72px 48px 36px;margin-top:var(--s2)}
+.sel-head#select-top h2{margin:0;font-size:clamp(26px,3.2vw,44px)}
+.sel-head#select-top p{margin:0;font-size:16px}
+.sel4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s1);margin-top:var(--s1)}
+.sc{display:flex;flex-direction:column;background:#fff;min-width:0}
+.sci img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.sct{position:relative;padding:76px 24px 28px;flex:1}
+.sct .n{position:absolute;left:24px;top:0;width:52px;padding:10px 0 28px;background:var(--ac);color:#fff;font-family:var(--latin);font-weight:700;font-size:24px;line-height:1.2;text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 15px),0 100%)}
+.sct h3{font-size:clamp(17px,1.5vw,21px);line-height:1.6;margin:0 0 10px;font-weight:900;letter-spacing:.02em}
+.sct p{margin:0;font-size:14.5px;line-height:1.95}
+@media (max-width:1000px){
+  .sel4{grid-template-columns:1fr 1fr}
+  .sel-head#select-top{grid-template-columns:1fr;gap:var(--s1);padding:96px 24px 32px}
+}
+@media (max-width:700px){.sel4{grid-template-columns:1fr}}
+
+/* 03を1画面に収める：見出しは1行ずつ、見出し枠を低く */
+.sel-head#select-top{padding:64px 48px 28px;grid-template-columns:1.25fr 1fr}
+.sel-head#select-top h2{font-size:clamp(22px,2.7vw,38px);line-height:1.55;white-space:nowrap}
+.sel-head#select-top h2 .e{font-size:1em}
+.sel-head#select-top p{font-size:15px;line-height:2}
+.sct{padding:70px 22px 22px}
+.sci img{aspect-ratio:16/10}
+@media (max-width:1000px){.sel-head#select-top h2{white-space:normal}}
+
+/* 手描きレイアウト：コンセプト＋悩みを、ひとかたまりに */
+.cblock{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:540px;margin-bottom:0}
+.cblock .cf{min-height:540px;justify-content:flex-start;padding-bottom:40px}
+.cblock .cf h2{margin:0}
+.cblock .shot{min-height:540px;transform:none;margin:0}
+.pain.pq{position:absolute;left:33%;bottom:44px;width:40%;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0;padding:0;background:none;list-style:none}
+.pq li{position:relative;padding:70px 22px 26px;font-size:16px;line-height:2;color:#fff;background:linear-gradient(rgba(30,26,22,.62),rgba(30,26,22,.74)),var(--ph) center/cover}
+.pq li:nth-child(1){--ph:url(q2.jpg)}
+.pq li:nth-child(2){--ph:url(q1.jpg)}
+.pq li::before{left:22px;top:26px}
+.stage .wrap>div.row.ans{--rh:540px;margin:var(--s2) 0 var(--s2)!important}
+@media (max-width:1000px){
+  .cblock{display:flex;flex-direction:column;min-height:0}
+  .cblock .shot{order:1;min-height:0;aspect-ratio:16/10}
+  .cblock .cf{order:2;min-height:0;padding-bottom:40px}
+  .pain.pq{order:3;position:static;width:100%}
+  .pq li{padding:64px 18px 22px;font-size:15px}
+  .pq li::before{left:18px;top:22px}
+}
+
+.cblock .cf h2{font-size:clamp(26px,3.3vw,46px);line-height:1.6;letter-spacing:.02em}
+@media (max-width:700px){.cblock .cf h2{font-size:clamp(24px,7vw,30px)}}
+
+/* 悩みの2マス：白い枠の下の方に収め、下に少しすき間。写真は少し明るく */
+@media (min-width:1001px){
+  .pain.pq{left:40px;bottom:36px;width:calc(50% - 80px)}
+}
+.pq li{background:linear-gradient(rgba(30,26,22,.34),rgba(30,26,22,.5)),var(--ph) center/cover;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+
+/* 白枠と写真を110%縦長に／悩みの2マスは下に少し飛び出す */
+@media (min-width:1001px){
+  .cblock{min-height:594px;margin-bottom:calc(var(--s2) + 28px)}
+  .cblock .cf,.cblock .shot{min-height:594px}
+  .pain.pq{bottom:-28px}
+}
+
+/* 悩みの2マスは、白い枠の中（飛び出さない） */
+@media (min-width:1001px){
+  .pain.pq{bottom:40px}
+  .cblock{margin-bottom:var(--s2)}
+}
+
+/* セレクト：見出しと4つの項目を、ひとつの白い枠の中に */
+.sel-head#select-top.sel-all{display:block;padding:64px 40px 40px;background:#fff}
+.sel-all .sel-t{display:grid;grid-template-columns:1.25fr 1fr;gap:0 var(--s2);align-items:end;margin-bottom:var(--s1)}
+.sel-all .sel4{margin-top:var(--s2)}
+.sel-all .sc{background:var(--pale,#f6f4f0)}
+@media (max-width:1000px){.sel-all .sel-t{grid-template-columns:1fr;gap:var(--s1)}.sel-head#select-top.sel-all{padding:96px 20px 28px}}
+
+/* 悩みの2マス：写真をさらに明るく（文字は影で読みやすく） */
+.pq li{background:linear-gradient(rgba(30,26,22,.12),rgba(30,26,22,.30)),var(--ph) center/cover;text-shadow:0 1px 8px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.5)}
+
+.pq li:nth-child(2){background:linear-gradient(rgba(30,26,22,.42),rgba(30,26,22,.55)),var(--ph) center/cover}
+
+/* 悩みの2マス：写真をやめて、大きな文字で分かりやすく */
+.pq li,.pq li:nth-child(1),.pq li:nth-child(2){background:#3a3631;color:#fff;text-shadow:none;font-weight:900;font-size:clamp(18px,1.7vw,24px);line-height:1.75;letter-spacing:.03em;padding:76px 24px 30px}
+.pq li:nth-child(2){background:#4a443d}
+.pq li::before{width:34px;height:34px;left:24px;top:28px}
+@media (min-width:1001px){
+  .pain.pq{width:calc(50% - 80px);left:40px}
+}
+@media (max-width:1000px){
+  .pq li,.pq li:nth-child(1),.pq li:nth-child(2){font-size:clamp(16px,4.2vw,20px);padding:70px 18px 24px}
+}
+
+.pq li{font-size:clamp(17px,1.5vw,21px)}
+@media (max-width:1000px){.pq li,.pq li:nth-child(1),.pq li:nth-child(2){font-size:clamp(15px,3.9vw,19px)}}
+
+.pq li{font-size:clamp(16px,1.35vw,19px);white-space:nowrap}
+@media (max-width:1000px){.pq li,.pq li:nth-child(1),.pq li:nth-child(2){font-size:clamp(13px,3.5vw,17px)}}
+
+/* 悩み：グレーの枠をやめて、白い枠の中で横いっぱいに、適度な大きさで */
+.pain.pq{position:absolute;left:40px;right:40px;bottom:44px;width:auto;display:grid;grid-template-columns:1fr;gap:14px;background:none}
+.pain.pq li,.pain.pq li:nth-child(1),.pain.pq li:nth-child(2){background:none;color:var(--fg);text-shadow:none;white-space:normal;font-weight:900;font-size:clamp(17px,1.7vw,24px);line-height:1.6;letter-spacing:.03em;padding:6px 0 6px 46px;border:0}
+.pain.pq li::before{left:0;top:8px;width:32px;height:32px}
+@media (min-width:1001px){.cblock .cf{padding-bottom:150px}}
+@media (max-width:1000px){
+  .pain.pq{position:static;order:3;background:#fff;padding:0 24px 32px;margin:0}
+  .pain.pq li,.pain.pq li:nth-child(1),.pain.pq li:nth-child(2){font-size:clamp(16px,4.3vw,20px)}
+}
+
+.pain.pq{right:calc(50% + 40px)}
+.pain.pq li,.pain.pq li:nth-child(1),.pain.pq li:nth-child(2){font-size:clamp(17px,1.55vw,22px);text-wrap:balance}
+@media (max-width:1000px){.pain.pq{right:auto}.pain.pq li,.pain.pq li:nth-child(1),.pain.pq li:nth-child(2){font-size:clamp(16px,4.3vw,20px)}}
+
+/* コピーの入れ替え：見出しは黒・1行・「そんな方にこそ」と同じ大きさ。悩みは、元の見出しの色と大きさ */
+.cblock .cf h2{color:var(--fg);font-size:clamp(24px,2.3vw,31px);line-height:1.75;letter-spacing:.02em;white-space:nowrap;margin:0}
+.pain.pq li,.pain.pq li:nth-child(1),.pain.pq li:nth-child(2){color:var(--ac);font-size:clamp(26px,3.3vw,46px);line-height:1.5;padding:4px 0 4px 56px;text-wrap:balance}
+.pain.pq li::before{width:38px;height:38px;top:14px}
+.pain.pq{gap:10px}
+@media (min-width:1001px){.pain.pq{right:40px;bottom:36px}.cblock .cf{padding-bottom:40px}}
+@media (max-width:1000px){
+  .cblock .cf h2{white-space:normal;font-size:clamp(20px,5.2vw,26px)}
+  .pain.pq li,.pain.pq li:nth-child(1),.pain.pq li:nth-child(2){font-size:clamp(22px,6.4vw,30px);padding-left:52px}
+  .pain.pq li::before{width:34px;height:34px;top:10px}
+}
+
+@media (min-width:1001px){
+  .cblock{grid-template-columns:1.14fr .86fr}
+  .pain.pq{right:calc(43% + 40px);bottom:36px}
+  .pain.pq li,.pain.pq li:nth-child(1),.pain.pq li:nth-child(2){font-size:clamp(26px,2.9vw,40px)}
+}
+
+/* 物件カード：写真は縦85%、枠内の余白はやや広く */
+.pcard .ph{padding:24px 24px 0}
+.pcard .ph img{aspect-ratio:20/17}
+.pcard .st{left:24px;top:40px}
+.pcard .bd{padding:30px 32px 34px;gap:12px}
+
+.pcard h3{text-wrap:balance}
+
+/* 物件カードを本当に短く：左右の余白は広いまま、縦のすき間を詰める */
+.pcard .bd{padding:22px 32px 28px;gap:6px}
+.pcard .cp .big{font-size:48px}
+.pcard .cp .lb{font-size:14px;padding-bottom:2px}
+.pcard .spec th,.pcard .spec td{padding:6px 10px}
+.pcard .spec td.pr.place{font-size:21px;line-height:1.4}
+.pcard .spec th{font-size:13px}
+.pcard .spec{font-size:14px}
+.pcard ul.pts{margin-top:2px}
+.pcard ul.pts li{padding:3px 0;line-height:1.7}
+.pcard .bt{padding-top:8px;gap:6px}
+.pcard .bt a,.pcard .bt button{padding:11px 12px;font-size:15px}
+.pcard h3{font-size:21px;line-height:1.5}
+.pcard .ar{line-height:1.6}
+
+/* Worries：改行を指定し、文字の下にマーカー風の線 */
+.pain.pq li span{display:block}
+.pain.pq .ln{display:block;font-style:normal;width:max-content;max-width:100%;white-space:nowrap;background:linear-gradient(transparent 62%,rgba(255,174,2,.28) 62%,rgba(255,174,2,.28) 92%,transparent 92%)}
+@media (min-width:1001px){.pain.pq li,.pain.pq li:nth-child(1),.pain.pq li:nth-child(2){font-size:clamp(22px,2.45vw,35px)}}
+@media (max-width:1000px){.pain.pq .ln{white-space:normal;width:auto}}
+
+@media (max-width:1000px){
+  .pain.pq .ln{white-space:nowrap;width:max-content}
+  .pain.pq li,.pain.pq li:nth-child(1),.pain.pq li:nth-child(2){font-size:clamp(14px,4.5vw,22px);padding-left:46px}
+  .pain.pq li::before{width:30px;height:30px;top:6px}
+}
+
+/* Worries：マーカーをやめて、濃い色の細い罫線 */
+.pain.pq .ln{background:linear-gradient(#1c1b19,#1c1b19) left bottom/100% 2px no-repeat;padding-bottom:4px;margin-bottom:6px}
+
+/* Worries：文字は黒、罫線はオレンジ。線は文字に近づける */
+.pain.pq li,.pain.pq li:nth-child(1),.pain.pq li:nth-child(2){color:#1c1b19}
+.pain.pq .ln{background:linear-gradient(#ffae02,#ffae02) left bottom/100% 2px no-repeat;padding-bottom:0;margin-bottom:8px;line-height:1.45}
+
+.cblock .cf h2{color:var(--ac)}
+
+/* チェック付きのコピーを120%に（1行を保つため、左の白枠を少し広げる） */
+@media (min-width:1001px){
+  .cblock{grid-template-columns:1.3fr .7fr}
+  .pain.pq{right:calc(35% + 40px)}
+  .pain.pq li,.pain.pq li:nth-child(1),.pain.pq li:nth-child(2){font-size:clamp(26px,2.9vw,42px);letter-spacing:.01em}
+  .pain.pq li::before{width:44px;height:44px;top:10px}
+  .pain.pq li,.pain.pq li:nth-child(1),.pain.pq li:nth-child(2){padding-left:62px}
+}
+@media (max-width:1000px){
+  .pain.pq li,.pain.pq li:nth-child(1),.pain.pq li:nth-child(2){font-size:clamp(16px,5.2vw,26px);letter-spacing:.01em}
+  .pain.pq .ln{white-space:normal;width:auto;text-wrap:balance}
+  .pain.pq li::before{width:34px;height:34px;top:6px}
+}
+
+br.sp{display:none}
+@media (max-width:1000px){br.sp{display:inline}}
+
+/* WORRIESの文字の大きさ：見出しを基準に、悩みのコピーは常に1.25倍（どの画面幅でも同じジャンプ率）。最大も抑える */
+.cblock{--h:clamp(24px,2.3vw,31px);--r:1.25}
+.cblock .cf h2{font-size:var(--h)}
+.pain.pq li,.pain.pq li:nth-child(1),.pain.pq li:nth-child(2){font-size:calc(var(--h) * var(--r))!important}
+.pain.pq li::before{width:calc(var(--h) * 1.35);height:calc(var(--h) * 1.35);top:calc(var(--h) * .15)}
+.pain.pq li,.pain.pq li:nth-child(1),.pain.pq li:nth-child(2){padding-left:calc(var(--h) * 1.35 + 18px)}
+@media (max-width:1000px){.cblock{--h:clamp(19px,5vw,26px)}}
+@media (max-width:700px){.cblock{--h:clamp(18px,4.9vw,24px)}}
+
+@media (max-width:700px){.cblock{--h:clamp(15px,4.2vw,22px)}.cblock .cf h2{letter-spacing:.01em}}
+
+@media (max-width:700px){.cblock .cf h2{white-space:normal;text-wrap:balance}}
+
+/* 画面を小さくしたときの崩れ対策：罫線は文字の長さだけ。改行はスマホ幅だけ */
+.pain.pq .ln{display:block;width:max-content;max-width:100%}
+@media (max-width:1000px){.pain.pq .ln{white-space:nowrap;text-wrap:initial}}
+@media (max-width:1000px) and (min-width:581px){br.sp{display:none}}
+@media (max-width:580px){br.sp{display:inline}.pain.pq .ln{white-space:normal}}
+
+/* スマホ幅：1文は必ず1行。チェックは文の上に置き、文字は幅に合わせて大きさを決める */
+@media (max-width:580px){
+  .cblock{--h:max(13px,calc((100vw - 92px) / 19.4))}
+  .pain.pq{padding:0 24px 28px;gap:18px}
+  .pain.pq li,.pain.pq li:nth-child(1),.pain.pq li:nth-child(2){padding-left:0;letter-spacing:0}
+  .pain.pq li::before{position:static;display:block;margin:0 0 6px;width:calc(var(--h) * 1.3);height:calc(var(--h) * 1.3)}
+  .pain.pq .ln{white-space:nowrap;width:max-content;max-width:none}
+  .pain.pq .ln br.sp{display:none}
+}
+
+/* WORRIESの写真を広く（全体の40%）。文字は同じ比率のまま、少しだけ小さくして1行に収める */
+@media (min-width:1001px){
+  .cblock{grid-template-columns:1.5fr 1fr;--h:clamp(21px,1.95vw,28px)}
+  .pain.pq{right:calc(40% + 40px)}
+  .pain.pq li,.pain.pq li:nth-child(1),.pain.pq li:nth-child(2){letter-spacing:0}
+}
+
+/* PC：WORRIESとANSWERの写真の幅をそろえる（どちらも35%）／悩みのコピーは大きく／WORRIESの下に、アンサーへ向かう三角 */
+@media (min-width:1001px){
+  .cblock,.stage .row.ans{grid-template-columns:1.3fr .7fr}
+  .cblock{--h:clamp(24px,2.3vw,31px)}
+  .pain.pq{right:calc(35% + 40px)}
+  .cblock::after{left:32.5%}
+}
+.cblock::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-top:28px solid #fff;z-index:4}
+@media (max-width:1000px){.cblock::after{left:50%}}
+
+/* REASON：見出しと4つの理由を、ひとつの白い枠の中に */
+.sel-head.reason-all{display:block;background:#fff;padding:64px 40px 40px}
+.reason-all .rgrid{margin-top:var(--s2);gap:var(--s1);grid-template-columns:repeat(4,1fr)}
+.reason-all .rcard{background:var(--pale,#f6f4f0);padding:80px 24px 28px}
+.reason-all .rcard .n{left:24px}
+.reason-all .rcard h3{font-size:clamp(17px,1.5vw,21px);line-height:1.6}
+.reason-all .rcard p{font-size:14.5px;line-height:2}
+@media (max-width:1100px){.reason-all .rgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.sel-head.reason-all{padding:96px 20px 28px}.reason-all .rgrid{grid-template-columns:1fr}.reason-all .rcard{padding:76px 20px 24px}}
+
+.reason-all .rcard h3{font-size:clamp(15px,1.25vw,18px);text-wrap:balance;letter-spacing:0}
+.sel-head.reason-all{padding-left:32px;padding-right:32px}
+.reason-all .rgrid{gap:16px}
+.reason-all .rcard{padding-left:20px;padding-right:20px}
+.reason-all .rcard .n{left:20px}
+
+/* 販売状況の札：状況ごとに色を変える */
+.pcard .st.st-sale{background:#ffae02;color:#fff}
+.pcard .st.st-done{background:#2f6b55;color:#fff}
+.pcard .st.st-build{background:#3d5f8f;color:#fff}
+
+/* ===== 明るいオレンジ（#FFAE02）への切り替え：全体を軽く ===== */
+:root{--ac:#ffae02;--ac2:#c97e00;--ac-soft:#fff3d6;--pale:#faf7ef;--after:#f3f1ea}
+/* 明るい面の上は、白ではなく濃い茶の文字 */
+.btn.fill,.fv .btn.cta i,thead th.hl,.sel .n,.tabs button.on,.cta2,.cta2.w i,.cta2.telcta i,.pcard.sel-on .bt button,
+.steps li::before,.visit .vl button,.visit .go,.rcard .n,.shop .sbtn a.p,.flow li::before,.vbar a,.sw a.on,
+.pcard .cp .lb,.pcard .st.st-sale,.pt .n,.sct .n,.ah-tag{color:#2b1d05!important}
+.cta2 i{background:#fff;color:#2b1d05}
+.cta2.w{background:var(--ac-soft);color:#2b1d05}
+/* 色付きの札（完成済・建築中）は、白い文字のまま */
+.pcard .st.st-done,.pcard .st.st-build{color:#fff!important}
+/* 薄い所はより薄く、背景の暗い面は少し明るく */
+body{background:#46413b}
+.bgfix::after{background:linear-gradient(90deg,rgba(18,12,6,.5) 0%,rgba(18,12,6,.2) 48%,rgba(18,12,6,0) 80%),linear-gradient(0deg,rgba(18,12,6,.42),transparent 52%)}
+.next{background:#46413b}
+.pcard .spec td.pr,.pcard .pr{color:#c97e00}
+.pain.pq li{color:#1c1b19}
+.pain.pq li::before{filter:none}
+.cblock .cf h2,.frame h2,.sel-head h2,.close-box h2,.ah-card h2{color:#d98e00}
+.frame .em,.cn .em{color:#d98e00}
+.pain.pq .ln{background:linear-gradient(#ffae02,#ffae02) left bottom/100% 3px no-repeat}
+.frame.dark{background:linear-gradient(rgba(70,62,52,.72),rgba(70,62,52,.82)),url(p_fv_a.jpg) center/cover}
+.frame.dk{background:linear-gradient(rgba(74,66,56,.9),rgba(74,66,56,.9)),url(p_fv_a.jpg) center/cover}
+.dk .small,.frame.dk p{color:#f1ece3}
+.ft{background:#3a352f}
+.hb .btn:not(.fill):hover,.btn:hover{background:#2b1d05;color:#fff}
+.btn.fill:hover{background:#c97e00;border-color:#c97e00;color:#fff!important}
+
+/* FVのタイトル枠：明るいオレンジの上は、濃い茶の文字 */
+.fv h1{color:#2b1d05;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+
+/* FVのタイトル枠：文字は白抜き */
+.fv h1{color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+
+/* スマホ幅：白い枠と写真を、すき間なくくっつける */
+@media (max-width:1000px){
+  .stage .row{gap:0!important;row-gap:0!important}
+  .stage .row .shot{margin:0!important;transform:none!important}
+  .stage .row .frame{margin:0!important}
+  .stage .row.ans .shot{order:2}
+}
+
+/* 04：手描きのとおり。写真は右の背景、白いカードは左で、写真に半分重なる。PROPERTYは横書き */
+@media (min-width:701px){
+  .ah{height:min(620px,76vh);min-height:480px;margin-bottom:var(--s2)}
+  .ah-ph{right:0;top:0;width:78%;height:100%}
+  .ah-card{left:0;top:auto;bottom:-24px;width:56%;min-height:62%;padding:44px 40px 40px 48px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;z-index:3;box-shadow:0 0 0 0 transparent}
+  .ah-card .vt{position:static;writing-mode:horizontal-tb;font-size:clamp(46px,5.6vw,86px);line-height:.9;letter-spacing:.02em;color:rgba(28,27,25,.9);margin:0 0 28px;display:block;font-weight:800}
+  .ah-card h2{white-space:normal;font-size:clamp(20px,2vw,28px);line-height:1.7;margin:0 0 10px;color:#2b1d05}
+  .ah-card .lead2{font-size:15px;line-height:2;margin:0}
+  .ah-tag{right:0;bottom:0;background:#1c1b19;color:#fff!important}
+  .ah-tag b{color:#fff}
+  .ah{margin-bottom:calc(var(--s2) + 24px)}
+}
+@media (max-width:700px){
+  .ah-card .vt{position:static;writing-mode:horizontal-tb;font-size:clamp(40px,12vw,56px);line-height:.95;color:rgba(28,27,25,.9);display:block;margin:0 0 16px;font-weight:800}
+  .ah-card{padding:36px 24px 28px}
+  .ah-tag{background:#1c1b19;color:#fff!important}
+  .ah-tag b{color:#fff}
+}
+
+/* 04：白枠は写真の縦の中央／白枠は80%／写真は横110%（高さは同じ）／PROPERTYは他と同じ薄い大きな英字 */
+@media (min-width:701px){
+  .ah{height:min(620px,76vh);min-height:480px;margin-bottom:var(--s2)}
+  .ah-ph{width:86%;height:100%;right:0}
+  .ah-card{top:50%;bottom:auto;transform:translateY(-50%);width:45%;min-height:0;padding:44px 32px 36px 40px;display:block;background:#fff;overflow:hidden}
+  .ah-card.has-wm{padding-top:112px}
+  .ah-card .wm{display:block;color:rgba(28,27,25,.055);z-index:0}
+  .ah-card h2,.ah-card .lead2{position:relative;z-index:1}
+  .ah-card h2{font-size:clamp(18px,1.7vw,24px);margin:0 0 8px}
+  .ah-card .lead2{font-size:14px;line-height:1.95}
+}
+@media (max-width:700px){
+  .ah-card.has-wm{padding-top:96px}
+  .ah-card .wm{color:rgba(28,27,25,.055)}
+  .ah-card h2,.ah-card .lead2{position:relative;z-index:1}
+}
+
+/* 04：扉の役目。白い枠を大きく。「見学候補…」のコピーを、大きく・オレンジに */
+@media (min-width:701px){
+  .ah{height:min(700px,82vh);min-height:540px}
+  .ah-card{width:58%;padding:48px 48px 48px 56px;z-index:3}
+  .ah-card.has-wm{padding-top:140px}
+  .ah-card .lead2{font-size:clamp(22px,2.4vw,34px);line-height:1.7;font-weight:900;color:#d98e00;letter-spacing:.02em;margin:0}
+  .ah-card h2{font-size:clamp(20px,1.9vw,28px);margin:0 0 14px}
+}
+@media (max-width:700px){
+  .ah-card .lead2{font-size:clamp(19px,5.6vw,26px);line-height:1.7;font-weight:900;color:#d98e00}
+}
+
+.ah-card .lead2 br.ahb{display:inline}
+@media (min-width:701px){.ah-card .lead2{font-size:clamp(20px,2.1vw,30px)}}
+@media (max-width:700px){.ah-card .lead2{font-size:clamp(17px,5vw,22px)}}
+
+@media (min-width:701px){
+  .ah-card .lead2{font-size:clamp(24px,2.7vw,38px)}
+  .ah-card h2{font-size:clamp(20px,2vw,28px)}
+  .ah-card{width:60%}
+}
+
+/* 背景べたのクリームベージュ → #FBF8EF */
+:root{--after:#fbf8ef;--pale:#fbf8ef;--bg2:#fbf8ef}
+.after,.after.stage{background:#fbf8ef}
+.pcard .bd,.tabs{background:#fff}
+.reason-all .rcard,.sel-all .sc,.vcard,.rcard{background:#fbf8ef}
+
+/* 「気になる物件」「まとめて予約」だけ、ほかの文字より120%大きく */
+.ah-card .lead2 .big2{font-size:1.2em;font-weight:900}
+@media (min-width:701px){.ah-card .lead2{font-size:clamp(22px,2.4vw,34px)}}
+@media (max-width:700px){.ah-card .lead2{font-size:clamp(16px,4.6vw,21px)}}
+
+@media (min-width:701px){.ah-card .lead2{font-size:clamp(20px,2.1vw,30px)}.ah-card .lead2 .big2{font-size:1.2em}}
+@media (max-width:700px){.ah-card .lead2{font-size:clamp(15px,4.2vw,19px)}}
+.ah-card .lead2{line-height:1.8}
+
+/* 1行目は途中で折り返さない */
+.ah-card .lead2 .l1{white-space:nowrap}
+@media (min-width:701px){.ah-card{width:64%}.ah-card .lead2{font-size:clamp(17px,1.75vw,25px)}}
+@media (max-width:700px){.ah-card .lead2{font-size:clamp(11px,3.3vw,15px)}.ah-card .lead2 .big2{font-size:1.2em}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="いい家みつかるプレシャスワン"><img src="logo.jpg" alt="いい家みつかるプレシャスワン"></a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="#select">厳選物件</a><a href="#reason">選ばれる理由</a><a href="#consult">住まいの相談</a><a href="#shop">店舗・アクセス</a>
+    </nav>
+    <div class="hb">
+      <a class="btn fill" href="#select">見学予約 <span class="cnt">(0)</span></a>
+      <a class="btn" href="reserve.html">来店予約</a>
+      <a class="btn tel" href="tel:0120054410">電話相談</a>
+    </div>
+  </div>
+</header>
+
+<div class="bgfix">
+  <div class="slides">
+    <img data-slide src="fv4.jpg" alt="芝生の庭と、子どもが遊ぶ外観" style="object-position:50% 55%" class="on">
+    <img data-slide src="fv1.jpg" alt="グレーと茶色の外壁の住宅の外観" style="object-position:50% 45%">
+    <img data-slide src="fv2.jpg" alt="黒いらせん階段のある吹き抜け" style="object-position:50% 40%">
+    <img data-slide src="fv3.jpg" alt="吹き抜けのリビングの階段" style="object-position:50% 55%">
+    <img data-slide src="fv5.jpg" alt="石の壁と飛び石のある通路" style="object-position:50% 55%">
+    <img data-slide src="fv6.jpg" alt="黒い外壁と茶色のガレージの住宅の外観" style="object-position:50% 62%">
+  </div>
+</div>
+<div class="dots"><button type="button" data-dot aria-label="写真1" class="on"></button><button type="button" data-dot aria-label="写真2"></button><button type="button" data-dot aria-label="写真3"></button><button type="button" data-dot aria-label="写真4"></button><button type="button" data-dot aria-label="写真5"></button><button type="button" data-dot aria-label="写真6"></button></div>
+
+<main id="top">
+<section class="fv" aria-label="ファーストビュー">
+  <div class="wrap">
+    <div class="fv-l">
+      <p class="area">横浜・川崎・町田・湘南エリアを中心に厳選</p>
+      <h1><span class="t1">建売っぽくない<b class="c">、</b></span><span class="t2">建売住宅<i>を</i></span><span class="t3">集めました。</span></h1>
+    </div>
+    <div class="fv-r">
+      <p class="sub">注文住宅のようなデザインを、<br>建売住宅という選択肢で。</p>
+      <p class="lead">「これ、本当に建売？」と思わず二度見する家だけ。<br>外観の佇まいから光の入り方まで、私たちが本気で住みたいと思えた物件だけを集めました。</p>
+      <span class="micro">＼ まずは気になるエリアの物件をチェック ／</span>
+      <a class="btn cta" href="#select">厳選されたデザイン建売を見る<i aria-hidden="true">↓</i></a>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="concept">
+  <div class="wrap">
+    <div class="cblock">
+      <div class="frame has-wm cf">
+        <span class="wm top" data-w="1" aria-hidden="true">WORRIES</span>
+        <h2>建売だからって、<br class="sp">こだわりを諦めない。</h2>
+      </div>
+      <figure class="shot"><img src="plan.jpg" alt="間取り図に手を置いて考える様子" style="object-position:62% 50%"></figure>
+      <ul class="pain pq">
+        <li><span><i class="ln">注文住宅は憧れるけど、</i><i class="ln">予算も打ち合わせも<br class="sp">大変そう。</i></span></li>
+        <li><span><i class="ln">かといって、</i><i class="ln">よくある建売には<br class="sp">ピンとこない。</i></span></li>
+      </ul>
+    </div>
+
+    <div class="row ans">
+      <div class="frame has-wm">
+        <span class="wm top" data-w="1" aria-hidden="true">ANSWER</span>
+        <h3>そんな方にこそ<br><span class="em">見てほしい家があります。</span></h3>
+        <p>完成済みの建売なら、図面では分からない光の入り方も、床の質感も、買う前に自分の目で確かめられる。</p>
+        <p class="close">こだわりを叶える方法は、注文住宅だけじゃありません。</p>
+      </div>
+      <figure class="shot"><img src="worries.jpg" alt="石の壁と木の天井のあるリビング" style="object-position:62% 50%"></figure>
+    </div>
+
+    <div class="wide has-wm">
+      <span class="wm top" data-w="1" aria-hidden="true">COMPARISON</span>
+      <h3>3つの選択肢を比べると</h3>
+      <div class="tw" tabindex="0" role="region" aria-label="住宅の比較表">
+        <table>
+          <thead><tr><th scope="col">比較項目</th><th scope="col" class="hl">厳選デザイン建売</th><th scope="col">注文住宅</th><th scope="col">一般的な建売</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">デザイン</th><td class="hl"><span class="m">◎</span>注文住宅クラスの意匠</td><td><span class="m">◎</span>自由に設計できる</td><td><span class="d">△</span>画一的になりがち</td></tr>
+            <tr><th scope="row">予算</th><td class="hl"><span class="m">◎</span>総額が明確で安心</td><td><span class="d">△</span>追加費用が出やすい</td><td><span class="m">◎</span>総額が明確</td></tr>
+            <tr><th scope="row">入居までの時間</th><td class="hl"><span class="m">◎</span>スムーズに入居可能</td><td><span class="d">△</span>打ち合わせが長い</td><td><span class="m">◎</span>スムーズ</td></tr>
+            <tr><th scope="row">実物確認</th><td class="hl"><span class="m">◎</span>空間・質感を体感できる</td><td><span class="d">△</span>完成まで見られない</td><td><span class="m">◎</span>現地で確認できる</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+        <div class="sel-head has-wm sel-all" id="select-top">
+      <span class="wm top" data-w=".5" aria-hidden="true">SELECT</span>
+      <div class="sel-t"><h2>どんな家でもいいわけじゃない。<br>私たちが選ぶ、<span class="e">4つの基準。</span></h2>
+      <p>「写真映え」だけで選ぶと、住んでから後悔することもあるから。<br>デザインと毎日の暮らしやすさ、両方に納得できた家だけを並べています。</p></div>
+    <div class="sel4">
+      <div class="sc"><div class="sci"><img src="s1.jpg" alt="木と黒の外壁の住宅（仮のイメージ写真）"></div><div class="sct"><span class="n">01</span><h3>帰るたび、好きになる外観。</h3><p>街並みにすっと馴染んで、でも埋もれない佇まい。</p></div></div>
+      <div class="sc"><div class="sci"><img src="s2.jpg" alt="大きな窓のある開放的なリビング（仮のイメージ写真）"></div><div class="sct"><span class="n">02</span><h3>数字では測れない、広さがある。</h3><p>平米数以上に広く感じる、窓の配置と光の抜け方。</p></div></div>
+      <div class="sc"><div class="sci"><img src="s3.jpg" alt="照明とキッチンのある空間（仮のイメージ写真）"></div><div class="sct"><span class="n">03</span><h3>細部まで、心が惹かれるもの。</h3><p>毎日触れる床やキッチン、夜の照明まで手抜きなし。</p></div></div>
+      <div class="sc"><div class="sci"><img src="s4.jpg" alt="並んで料理をする二人（仮のイメージ写真）"></div><div class="sct"><span class="n">04</span><h3>おしゃれだけで終わらない間取り。</h3><p>片付けやすさや家事のしやすさも、ちゃんと計算済み。</p></div></div>
+    </div>
+    </div>
+    <p class="sel-note">※仕様や特徴は物件ごとに異なります。</p>
+
+  </div>
+</section>
+<section class="after stage">
+  <div class="wrap">
+    <!-- 04 -->
+    <div class="sec" id="select">
+      <div class="ah">
+        <div class="ah-ph">
+          <img class="as on" src="area_yokohama.jpg" alt="横浜（仮のイメージ写真）">
+          <img class="as" src="area_kawasaki.jpg" alt="川崎（仮のイメージ写真）">
+          <img class="as" src="area_machida.jpg" alt="町田（仮のイメージ写真）">
+          <img class="as" src="area_shonan.jpg" alt="湘南（仮のイメージ写真）">
+          <span class="ah-tag"><b id="ahEn">YOKOHAMA</b><em id="ahJa">横浜</em></span>
+        </div>
+        <div class="ah-card has-wm">
+          <span class="wm top" data-w="1" aria-hidden="true">PROPERTY</span>
+          <h2>あなたの好きな街で、<br>好きな家を。</h2>
+          <p class="lead2"><span class="l1"><span class="big2">気になる物件</span>は「見学候補」に追加して、</span><br class="ahb"><span class="big2">まとめて予約</span>できます。</p>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="エリアで絞り込む">
+        <button type="button" class="on" data-f="all">すべて</button><button type="button" data-f="yokohama">横浜</button><button type="button" data-f="kawasaki">川崎</button><button type="button" data-f="machida">町田</button><button type="button" data-f="shonan">湘南</button>
+      </div>
+      <div class="pgrid">
+      <article class="pcard" data-area="yokohama" data-id="p1" data-name="横浜市都筑区 木と黒が映える、光の抜ける家">
+        <div class="ph"><img src="p_fv_b.jpg" alt="木と黒が映える、光の抜ける家（仮のイメージ写真）"><span class="st st-sale">販売中</span></div>
+        <div class="bd">
+          <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">01</span></div>
+          <p class="ar">横浜市都筑区</p><h3>木と黒が映える、光の抜ける家</h3>
+          <table class="spec"><tbody>
+            <tr><th>所在地</th><td class="pr place">横浜市都筑区</td></tr>
+            <tr><th>販売価格</th><td>—</td></tr>
+            <tr><th>間取り</th><td>—</td></tr>
+            <tr><th>建物面積</th><td>—</td></tr>
+            <tr><th>土地面積</th><td>—</td></tr>
+          </tbody></table>
+          <ul class="pts"><li><b>#01</b>吹き抜けリビング</li><li><b>#02</b>造作キッチン</li><li><b>#03</b>パントリー</li></ul>
+          <div class="bt"><a href="detail.html#p1">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
+        </div>
+      </article>
+      <article class="pcard" data-area="yokohama" data-id="p2" data-name="横浜市港北区 白い外壁と大きな窓の家">
+        <div class="ph"><img src="p_ext2.jpg" alt="白い外壁と大きな窓の家（仮のイメージ写真）"><span class="st st-done">完成済</span></div>
+        <div class="bd">
+          <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">02</span></div>
+          <p class="ar">横浜市港北区</p><h3>白い外壁と大きな窓の家</h3>
+          <table class="spec"><tbody>
+            <tr><th>所在地</th><td class="pr place">横浜市港北区</td></tr>
+            <tr><th>販売価格</th><td>—</td></tr>
+            <tr><th>間取り</th><td>—</td></tr>
+            <tr><th>建物面積</th><td>—</td></tr>
+            <tr><th>土地面積</th><td>—</td></tr>
+          </tbody></table>
+          <ul class="pts"><li><b>#01</b>大開口の窓</li><li><b>#02</b>ウォークインクローゼット</li><li><b>#03</b>広いバルコニー</li></ul>
+          <div class="bt"><a href="detail.html#p2">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
+        </div>
+      </article>
+      <article class="pcard" data-area="kawasaki" data-id="p3" data-name="川崎市宮前区 夕暮れに灯る、切妻屋根の家">
+        <div class="ph"><img src="p_s4.jpg" alt="夕暮れに灯る、切妻屋根の家（仮のイメージ写真）"><span class="st st-sale">販売中</span></div>
+        <div class="bd">
+          <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">03</span></div>
+          <p class="ar">川崎市宮前区</p><h3>夕暮れに灯る、切妻屋根の家</h3>
+          <table class="spec"><tbody>
+            <tr><th>所在地</th><td class="pr place">川崎市宮前区</td></tr>
+            <tr><th>販売価格</th><td>—</td></tr>
+            <tr><th>間取り</th><td>—</td></tr>
+            <tr><th>建物面積</th><td>—</td></tr>
+            <tr><th>土地面積</th><td>—</td></tr>
+          </tbody></table>
+          <ul class="pts"><li><b>#01</b>勾配天井</li><li><b>#02</b>木目のアクセント</li><li><b>#03</b>家事動線</li></ul>
+          <div class="bt"><a href="detail.html#p3">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
+        </div>
+      </article>
+      <article class="pcard" data-area="machida" data-id="p4" data-name="町田市 緑に囲まれた、ゆとりの平屋風の家">
+        <div class="ph"><img src="s1.jpg" alt="緑に囲まれた、ゆとりの平屋風の家（仮のイメージ写真）"><span class="st st-build">建築中</span></div>
+        <div class="bd">
+          <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">04</span></div>
+          <p class="ar">町田市</p><h3>緑に囲まれた、ゆとりの平屋風の家</h3>
+          <table class="spec"><tbody>
+            <tr><th>所在地</th><td class="pr place">町田市</td></tr>
+            <tr><th>販売価格</th><td>—</td></tr>
+            <tr><th>間取り</th><td>—</td></tr>
+            <tr><th>建物面積</th><td>—</td></tr>
+            <tr><th>土地面積</th><td>—</td></tr>
+          </tbody></table>
+          <ul class="pts"><li><b>#01</b>庭と一体のリビング</li><li><b>#02</b>深い軒</li><li><b>#03</b>収納たっぷり</li></ul>
+          <div class="bt"><a href="detail.html#p4">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
+        </div>
+      </article>
+      <article class="pcard" data-area="shonan" data-id="p5" data-name="藤沢市 テラスで暮らす、白いデザインの家">
+        <div class="ph"><img src="p_s5.jpg" alt="テラスで暮らす、白いデザインの家（仮のイメージ写真）"><span class="st st-done">完成済</span></div>
+        <div class="bd">
+          <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">05</span></div>
+          <p class="ar">藤沢市</p><h3>テラスで暮らす、白いデザインの家</h3>
+          <table class="spec"><tbody>
+            <tr><th>所在地</th><td class="pr place">藤沢市</td></tr>
+            <tr><th>販売価格</th><td>—</td></tr>
+            <tr><th>間取り</th><td>—</td></tr>
+            <tr><th>建物面積</th><td>—</td></tr>
+            <tr><th>土地面積</th><td>—</td></tr>
+          </tbody></table>
+          <ul class="pts"><li><b>#01</b>ルーフバルコニー</li><li><b>#02</b>石材調の外壁</li><li><b>#03</b>スタディスペース</li></ul>
+          <div class="bt"><a href="detail.html#p5">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
+        </div>
+      </article>
+      <article class="pcard" data-area="shonan" data-id="p6" data-name="鎌倉市 夕景が似合う、陰影のある家">
+        <div class="ph"><img src="p_fv_a.jpg" alt="夕景が似合う、陰影のある家（仮のイメージ写真）"><span class="st st-sale">販売中</span></div>
+        <div class="bd">
+          <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">06</span></div>
+          <p class="ar">鎌倉市</p><h3>夕景が似合う、陰影のある家</h3>
+          <table class="spec"><tbody>
+            <tr><th>所在地</th><td class="pr place">鎌倉市</td></tr>
+            <tr><th>販売価格</th><td>—</td></tr>
+            <tr><th>間取り</th><td>—</td></tr>
+            <tr><th>建物面積</th><td>—</td></tr>
+            <tr><th>土地面積</th><td>—</td></tr>
+          </tbody></table>
+          <ul class="pts"><li><b>#01</b>照明計画</li><li><b>#02</b>アイランドキッチン</li><li><b>#03</b>ウッドデッキ</li></ul>
+          <div class="bt"><a href="detail.html#p6">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
+        </div>
+      </article>
+      </div>
+      <div style="text-align:center;margin:var(--s2) 0 var(--s1)"><span class="micro2" style="display:block">＼ TOPに載せきれなかった物件も、すべて見られます ／</span><a class="cta2" href="list.html">すべての厳選物件を見る<i aria-hidden="true">→</i></a></div>
+      <p class="nodata" id="nodata">このエリアの掲載物件は、準備中です。</p>
+      <p class="sel-note">※掲載内容は仮のサンプルです。価格・間取り・写真は、確定した情報に差し替えます。</p>
+      <div class="askbox">
+        <div>
+          <h3>「このエリアで別のテイストも見てみたい」<br>「建売と注文住宅で迷っている」方へ</h3>
+          <p>掲載物件以外にも、未公開や建築予定のデザイン建売をご案内できます。</p>
+          <p>土地探しからの注文住宅との比較もお気軽にどうぞ。</p>
+        </div>
+        <div class="act"><span class="micro2">＼ 希望の条件やテイストをお伝えいただくだけでOK ／</span><a class="cta2" href="reserve.html">自分好みの住まいを相談する<i aria-hidden="true">→</i></a></div>
+      </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="sec" id="visit">
+      <div class="matome">
+        <div class="frame has-wm">
+          <span class="wm top" data-w="1" aria-hidden="true">VISIT</span>
+          <h2>一軒だけじゃ、<br>分からないことがある。<br>気になる家を、<br>まとめて見学。</h2>
+          <p>家探しで地味に疲れるのが、物件ごとに違う不動産会社へ連絡して、何度も同じ話をすること。</p>
+          <p>プレシャスワンの「おまとめ見学」なら、<b>テイストの違う複数の家も、1つの窓口でまとめて回れます。</b></p>
+          <p>もちろん、「まずは1軒だけ」でも大歓迎です。</p>
+        </div>
+        <div class="frame dk" style="min-height:0">
+          <p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#ffc84d">おまとめ見学の4ステップ</p>
+          <ol class="steps" style="color:#fff">
+            <li><b>気になる物件を選ぶ</b>1軒から複数軒まで選択できます。</li>
+            <li><b>フォームから希望日時を送信</b>入力はかんたん1分です。</li>
+            <li><b>担当スタッフから、効率的な見学ルート・日程をご案内</b></li>
+            <li><b>実際の住まいを比較見学</b></li>
+          </ol>
+          <p class="small" style="color:#cfcac2;margin:var(--s1) 0 0">※販売状況や物件間の距離により、同日に見学できない場合があります。現地集合・店舗集合など、ご希望に合わせて調整いたします。</p>
+        </div>
+      </div>
+      <div class="visit" aria-live="polite">
+        <h3>見学候補リスト</h3>
+        <p class="small" style="margin:0">上の物件の「見学候補に追加する」で、ここに入ります。</p>
+        <a class="go" href="#select" style="background:var(--soft);color:var(--fg);margin:var(--s1) 12px 0 0">見学したい物件を選ぶ</a>
+        <ul class="vl" id="vlist"></ul>
+        <p class="empty" id="vempty">まだ物件が選ばれていません。</p>
+        <a class="go off" href="visit.html" id="vgo">見学予約に進む（<span id="vn">0</span>件）</a>
+        <p class="small" style="margin:12px 0 0"><a href="#select" style="text-decoration:underline;text-underline-offset:4px">物件一覧へ戻る ↑</a></p>
+      </div>
+    </div>
+
+    <!-- 06 -->
+    <div class="sec" id="reason">
+      <div class="sel-head has-wm reason-all" style="margin:0 0 var(--s2)">
+        <span class="wm top" data-w="1" aria-hidden="true">REASON</span>
+        <h2>家を買った後も、<br>好きな暮らしを続けられるように。</h2>
+        <p class="lead2">家を買うことがゴールじゃないから。私たちが一番気にするのは、引っ越したあとも無理なく、楽しく暮らせるかどうかです。</p>
+      <div class="rgrid">
+        <div class="rcard"><span class="n">1</span><h3>借りられる額より、無理なく返せる額。</h3><p>「気に入った家を見つけたのに、予算オーバーで振り出しに…」という遠回りをなくすために。まずは教育費や趣味まで含めた、無理のない予算づくりから。</p></div>
+        <div class="rcard"><span class="n">2</span><h3>「今は買わない」という選択も、大切に。</h3><p>今すぐ買ってほしいとは思っていません。「今は待つべき」と感じたら正直にそう伝えますし、必要なら FP への相談もご案内します。</p></div>
+        <div class="rcard"><span class="n">3</span><h3>あなたの「好き」を、家探しの条件に。</h3><p>建売も、注文住宅も、中古やマンションも。売りたい物件を推すのではなく、あなたの「好き」に合う選択肢をフラットに比べられます。</p></div>
+        <div class="rcard"><span class="n">4</span><h3>不動産屋さんより気軽に。</h3><p>不動産屋に入るのって、ちょっと緊張しますよね。だからお店はモザイクモール港北の 4F に。お買い物のついでに、ふらっと立ち寄れる場所です。</p></div>
+      </div>
+      </div>
+      <div class="cta-line"><span class="micro2">＼ まずは30分だけ話を聞いてみる、も大歓迎です ／</span><a class="cta2" href="reserve.html">住まい・資金計画について相談する<i aria-hidden="true">→</i></a></div>
+    </div>
+
+    <!-- 07 -->
+    <div class="sec" id="voice">
+      <div class="sel-head has-wm" style="margin:0 0 var(--s2)">
+        <span class="wm top" data-w="1" aria-hidden="true">VOICE</span>
+        <h2>「この家にしてよかった」の声には、<br>納得の理由があります。</h2>
+        <p class="lead2">実際にプレシャスワンを通じて住まいを選ばれたお客様の事例をご紹介します。</p>
+      </div>
+      <div class="vgrid">
+        <div class="vcard"><h3>横浜市・L様（建売購入事例）</h3><p>好みに合うデザインの建売住宅との出会いに加え、担当者の誠実で親身な対応が購入を後押しした事例。</p><a href="https://www.prcs-one.com/customer/299931/" target="_blank" rel="noopener">公式サイトで詳しく見る ↗</a></div>
+        <div class="vcard"><h3>横浜市都筑区・H様（購入事例）</h3><p>住宅のデザインや収納、庭の魅力に惹かれ、担当者の素早い対応と誠実さにも安心感を持たれた事例。</p><a href="https://www.prcs-one.com/customer/" target="_blank" rel="noopener">公式サイトで詳しく見る ↗</a></div>
+      </div>
+    </div>
+
+    <!-- 08 -->
+    <div class="sec" id="consult">
+      <div class="frame dk has-wm" style="min-height:0">
+        <span class="wm top" data-w="1" aria-hidden="true" style="color:rgba(255,255,255,.07)">CONSULT</span>
+        <h2 style="color:#fff">建売だけじゃない。<br>住まいのこと、まとめて相談。</h2>
+        <p style="color:#e7e2d9">住まい選びの選択肢を、まるごとサポートします。</p>
+        <div class="cgrid" style="margin-top:var(--s2)">
+          <div class="ccard"><b>新築・分譲住宅</b><p>好みに合う住まい探し</p></div>
+          <div class="ccard"><b>注文住宅・土地探し</b><p>土地からの家づくり、建売との比較</p></div>
+          <div class="ccard"><b>マンション・中古住宅</b><p>立地や条件に合う住宅選び</p></div>
+          <div class="ccard"><b>不動産売却・査定</b><p>今の住まいの価値・売却相談</p></div>
+          <div class="ccard"><b>住み替え</b><p>売却と購入のタイミング</p></div>
+          <div class="ccard"><b>住宅ローン・資金計画</b><p>事前審査・返済計画・FP相談の紹介</p></div>
+        </div>
+        <p style="color:#e7e2d9;margin:var(--s2) 0 0">「まだ何から決めるべきか分からない」という段階から、どうぞお気軽にお聞かせください。</p>
+        <div style="margin-top:var(--s2)"><span class="micro2" style="color:#e7e2d9">＼ 建売・注文・住み替え、どれが合うか整理するところから ／</span><a class="cta2 w" href="reserve.html">住まいの総合相談を予約する<i aria-hidden="true">→</i></a></div>
+      </div>
+    </div>
+
+    <!-- 09 -->
+    <div class="sec" id="shop">
+      <div class="shop-top frame has-wm">
+          <span class="wm top" data-w="1" aria-hidden="true">SHOP</span>
+          <h2>お買い物のついでに<br>寄れる、<br>住まいの相談窓口。</h2>
+
+        <div class="gal" aria-label="プレシャスワンの写真ギャラリー">
+          <div class="gs" tabindex="0">
+            <figure class="real"><img src="store.jpg" alt="モザイクモール港北4Fのプレシャスワン店舗入口"><figcaption>モザイクモール港北4F 店舗入口</figcaption></figure>
+            <figure class="real"><img src="store2.jpg" alt="プレシャスワン店内の相談スペース"><figcaption>店内の相談スペース</figcaption></figure>
+            <figure><img src="p_living3.jpg" alt="店内の様子（仮）"><figcaption>店内の様子（仮）</figcaption></figure>
+            <figure><img src="p_kit.jpg" alt="店内の様子（仮）"><figcaption>店内の様子（仮）</figcaption></figure>
+            <figure><img src="s2.jpg" alt="店内の様子（仮）"><figcaption>店内の様子（仮）</figcaption></figure>
+            <figure><img src="s4.jpg" alt="店内の様子（仮）"><figcaption>店内の様子（仮）</figcaption></figure>
+            <figure><img src="p_bed.jpg" alt="店内の様子（仮）"><figcaption>店内の様子（仮）</figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="shop">
+        <div class="frame sp2">
+          <div class="l"><p>家探しを始めるにも、不動産会社へ行くのは少し気が引ける。そんな方でも、もっと気軽にご相談いただける場所でありたいと考えています。</p>
+          <p>プレシャスワンは、センター北駅徒歩2分、<b>モザイクモール港北4F</b>。週末のお買い物や送り迎えのついでに、予約なしでもふらっとお立ち寄りいただけます。<b>予約なしでのご来店も歓迎しています。</b>お待たせせずじっくりご相談されたい方は、事前の来店予約をご利用ください。</p></div>
+          <div class="r"><dl>
+            <dt>店舗名</dt><dd>いい家みつかるプレシャスワン株式会社</dd>
+            <dt>所在地</dt><dd>〒224-0003 神奈川県横浜市都筑区中川中央1丁目31-1<br>モザイクモール港北4F</dd>
+            <dt>アクセス</dt><dd>横浜市営地下鉄ブルーライン・グリーンライン「センター北駅」徒歩2分</dd>
+            <dt>営業時間</dt><dd>10:00〜20:00（定休日なし）</dd>
+            <dt>フリーダイヤル</dt><dd><a href="tel:0120054410" class="tel" style="font-family:var(--latin);font-weight:700;font-size:22px">0120-054-410</a></dd>
+          </dl>
+          <div class="sbtn"><a class="p" href="reserve.html">来店予約をする</a><a href="tel:0120054410">お電話で相談する</a></div>
+          <span class="micro2" style="margin-top:12px">＼ 当日のご予約・お買い物ついでのお立ち寄りもOK ／</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 10 -->
+    <div class="sec" id="flow">
+      <div class="wide has-wm plain">
+        <span class="wm top" data-w="1" aria-hidden="true">FLOW</span>
+        <h3>何から始めればいいか分からなくても、大丈夫。</h3>
+        <ol class="flow">
+          <li><b>初回相談</b><p>理想の暮らしやご不安をヒアリング</p></li>
+          <li><b>資金計画</b><p>将来のライフプランから無理のない予算を整理</p></li>
+          <li><b>条件整理</b><p>エリアや好み、建売・注文の方向性を決定</p></li>
+          <li><b>おまとめ見学</b><p>気になる家を実物で比較・体感</p></li>
+          <li><b>ご契約・お引き渡し</b><p>手続きから入居までしっかり伴走</p></li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="sec" id="faq">
+      <div class="wide has-wm faq">
+        <span class="wm top" data-w="1" aria-hidden="true">FAQ</span>
+        <h3>よくあるご質問</h3>
+        <details><summary>まだ買うか決めていませんが、相談や見学はできますか？</summary><p>もちろんです。「今の家賃と比べてどう？」といった段階の相談も大歓迎です。</p></details>
+        <details><summary>しつこく営業されませんか？</summary><p>無理な営業はしません。「今は買わない方がいい」と思えば正直にお伝えします。</p></details>
+        <details><summary>建売と注文住宅、どちらが合うか分かりません。</summary><p>ご予算やこだわりを伺い、両方のメリット・デメリットを比較します。見学後に注文住宅へ切り替えることもできます。</p></details>
+        <details><summary>1軒だけの見学や、複数まとめての見学はできますか？</summary><p>はい、どちらも可能です。ご希望に合わせて効率的な見学ルートをご案内します。</p></details>
+        <details><summary>掲載物件以外にも紹介してもらえますか？</summary><p>はい。ご希望のエリアやテイストに合う未公開物件もご提案します。</p></details>
+        <details><summary>予約なしや子ども連れでも大丈夫ですか？</summary><p>どちらも大歓迎です。お待たせしない事前予約もおすすめです。</p></details>
+        <details><summary>住宅ローンや頭金が不安です。</summary><p>物件探しの前に、無理のない資金計画から整理します。事前審査や FP 相談もご案内できます。</p></details>
+      </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="sec">
+      <div class="close-box">
+        <h2>建売という言葉だけで、<br>理想の住まいを諦めない。</h2>
+        <p>写真では伝わりきらない空気感は、現地でしか分かりません。<br>気になる家を見てみるだけでも、予算の整理だけでも。</p>
+        <p>モザイクモール港北へのお買い物ついでに、これからの暮らしを少しだけお話ししませんか？</p>
+        <div class="ctas"><a class="cta2" href="#select">厳選物件を見る<i aria-hidden="true">→</i></a><a class="cta2 w" href="reserve.html">店舗での相談を予約する<i aria-hidden="true">→</i></a></div>
+        <a class="back" href="#select">厳選物件一覧をもう一度見る ↑</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="ft" id="company">
+  <div class="wrap">
+    <b>いい家みつかるプレシャスワン株式会社</b>
+    <p>〒224-0003 神奈川県横浜市都筑区中川中央1丁目31-1 モザイクモール港北4F<br>センター北駅（横浜市営地下鉄ブルーライン）徒歩2分<br>営業時間：10:00〜20:00／定休日なし<br>フリーダイヤル：<a href="tel:0120054410">0120-054-410</a><br>宅地建物取引業免許：神奈川県知事 (2) 第30515号</p>
+    <div class="links"><a href="https://www.prcs-one.com/" target="_blank" rel="noopener">公式サイト ↗</a><a href="#company">会社概要</a><a href="#company">プライバシーポリシー</a></div>
+  </div>
+</footer>
+<div class="vbar" id="vbar"><span>見学候補<b id="vbn">0</b>件</span><a href="visit.html">見学予約へ進む</a></div>
+
+
+<script>
+(function(){var s=[].slice.call(document.querySelectorAll("[data-slide]")),d=[].slice.call(document.querySelectorAll("[data-dot]")),i=0,t;
+function go(n){s[i].classList.remove("on");if(d[i])d[i].classList.remove("on");i=(n+s.length)%s.length;s[i].classList.add("on");if(d[i])d[i].classList.add("on")}
+function start(){t=setInterval(function(){go(i+1)},3000)}
+d.forEach(function(b,k){b.addEventListener("click",function(){clearInterval(t);go(k);start()})});
+if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))start();})();
+</script>
+<script>
+(function(){var h=document.querySelector(".fv h1");if(!h)return;var t1=h.querySelector(".t1"),t2=h.querySelector(".t2");
+function fit(){t1.style.display="inline-block";t1.style.fontSize="";var w2=t2.getBoundingClientRect().width,w1=t1.getBoundingClientRect().width,f=parseFloat(getComputedStyle(t1).fontSize);if(w1>0)t1.style.fontSize=(f*w2/w1)+"px";t1.style.display="block"}
+fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
+</script>
+<script>
+(function(){function fit(){[].forEach.call(document.querySelectorAll(".wm"),function(e){var p=e.parentNode,t=p.clientWidth*parseFloat(e.getAttribute("data-w")||1);e.style.fontSize="100px";var w=e.getBoundingClientRect().width;if(w>0)e.style.fontSize=(100*t/w)+"px";if(e.classList.contains("top")){var h=e.getBoundingClientRect().height;p.style.paddingTop=(24+h*.82)+"px"}})}
+fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
+</script>
+<script>
+(function(){
+var KEY="prcs_visit_list",sel=[];
+try{sel=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){sel=[]}
+var cards=[].slice.call(document.querySelectorAll(".pcard"));
+var ids=cards.map(function(c){return c.getAttribute("data-id")});
+sel=sel.filter(function(x){return ids.indexOf(x)>-1});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(e){}}
+function render(){
+ cards.forEach(function(c){var on=sel.indexOf(c.getAttribute("data-id"))>-1,b=c.querySelector(".tg");c.classList.toggle("sel-on",on);b.setAttribute("aria-pressed",on);b.textContent=on?"✓ 選択済み（解除する）":"＋ 見学候補に追加する"});
+ var n=sel.length;
+ [].forEach.call(document.querySelectorAll(".cnt"),function(e){e.textContent="("+n+")"});
+ document.getElementById("vn").textContent=n;document.getElementById("vbn").textContent=n;
+ document.getElementById("vbar").classList.toggle("show",n>0);
+ document.getElementById("vgo").classList.toggle("off",n===0);
+ document.getElementById("vempty").style.display=n?"none":"block";
+ var ul=document.getElementById("vlist");ul.innerHTML="";
+ sel.forEach(function(id){var c=document.querySelector('.pcard[data-id="'+id+'"]');var li=document.createElement("li");li.textContent=c.getAttribute("data-name");var x=document.createElement("button");x.type="button";x.setAttribute("aria-label","削除");x.textContent="×";x.onclick=function(){toggle(id)};li.appendChild(x);ul.appendChild(li)});
+}
+function toggle(id){var i=sel.indexOf(id);if(i>-1)sel.splice(i,1);else sel.push(id);save();render()}
+cards.forEach(function(c){c.querySelector(".tg").addEventListener("click",function(){toggle(c.getAttribute("data-id"))})});
+[].forEach.call(document.querySelectorAll(".tabs button"),function(b){b.addEventListener("click",function(){
+ [].forEach.call(document.querySelectorAll(".tabs button"),function(x){x.classList.toggle("on",x===b)});
+ var f=b.getAttribute("data-f"),shown=0;
+ cards.forEach(function(c){var ok=f==="all"||c.getAttribute("data-area")===f;c.hidden=!ok;if(ok)shown++});
+ document.getElementById("nodata").style.display=shown?"none":"block"})});
+[].forEach.call(document.querySelectorAll('a[href="#select"],a[href="#reason"],a[href="#consult"],a[href="#shop"]'),function(){});
+var hb=document.querySelector(".hb .btn.fill");function hrefs(){if(hb)hb.setAttribute("href",sel.length>0?"visit.html":"list.html")}document.addEventListener("click",function(){setTimeout(hrefs,0)});hrefs();
+render();
+})();
+</script>
+<script>
+(function(){
+var SEL=".stage h2,.stage h3,.close-box h2";
+function chars(el){var out=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n;
+ while(n=w.nextNode()){var t=n.nodeValue;for(var i=0;i<t.length;i++){if(/\s/.test(t[i]))continue;var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);var b=r.getBoundingClientRect();if(b.width>0)out.push({n:n,i:i,top:b.top,r:r})}}return out}
+function hasOrphan(el){var c=chars(el);if(c.length<3)return false;var lines=[],cur=null;
+ c.forEach(function(x){if(!cur||Math.abs(x.top-cur.top)>6){cur={top:x.top,items:[x]};lines.push(cur)}else cur.items.push(x)});
+ for(var k=1;k<lines.length;k++){var L=lines[k];if(L.items.length<=1){var a=lines[k-1].items[lines[k-1].items.length-1],b=L.items[0];
+  var rg=document.createRange();rg.setStart(a.n,a.i+1);rg.setEnd(b.n,b.i);if(!rg.cloneContents().querySelector("br"))return true}}return false}
+function fitOne(el){el.style.letterSpacing="";el.style.fontSize="";if(!hasOrphan(el))return;
+ var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),ls=parseFloat(cs.letterSpacing)||0,k;
+ for(k=1;k<=10;k++){el.style.letterSpacing=(ls-fs*0.012*k)+"px";if(!hasOrphan(el))return}
+ for(k=1;k<=7;k++){el.style.fontSize=(fs*(1-0.02*k))+"px";if(!hasOrphan(el))return}}
+function run(){var m=window.innerWidth<=700;[].forEach.call(document.querySelectorAll(SEL),function(el){if(m)fitOne(el);else{el.style.letterSpacing="";el.style.fontSize=""}})}
+var tm;function sched(){clearTimeout(tm);tm=setTimeout(run,80)}
+run();window.addEventListener("resize",sched);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run)})();
+</script>
+<script>
+(function(){var g=document.querySelector(".gal .gs");if(!g)return;[].forEach.call(document.querySelectorAll(".gal .gb button"),function(b){b.addEventListener("click",function(){g.scrollBy({left:parseInt(b.getAttribute("data-d"),10)*(g.clientWidth*0.8),behavior:"smooth"})})})})();
+</script>
+<script>
+(function(){
+var pin=document.getElementById("pin");
+if(pin){var sl=[].slice.call(pin.querySelectorAll(".ps")),inn=pin.querySelector(".pin-in"),num=pin.querySelector(".pnum"),bar=pin.querySelector(".pbar i"),cur=-1;
+ function upd(){
+  if(window.innerWidth<=1000){sl.forEach(function(x){x.classList.add("on")});return}
+  var r=pin.getBoundingClientRect(),top=parseFloat(getComputedStyle(inn).top)||0,total=pin.offsetHeight-inn.offsetHeight,p=Math.min(.9999,Math.max(0,(top-r.top)/total)),i=Math.floor(p*sl.length);
+  if(i!==cur){cur=i;sl.forEach(function(x,k){x.classList.toggle("on",k===i);x.classList.toggle("past",k<i)});num.textContent="0"+(i+1);bar.style.width=((i+1)/sl.length*100)+"%"}}
+ upd();window.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd)}
+var ah=document.querySelector(".ah");
+if(ah){var im=[].slice.call(ah.querySelectorAll(".as")),en=["YOKOHAMA","KAWASAKI","MACHIDA","SHONAN"],ja=["横浜","川崎","町田","湘南"],k=0,e=document.getElementById("ahEn"),j=document.getElementById("ahJa"),b=ah.querySelector(".pbar i");
+ function show(x){im[k].classList.remove("on");k=(x+im.length)%im.length;im[k].classList.add("on");e.textContent=en[k];j.textContent=ja[k];}
+ 
+ if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))setInterval(function(){show(k+1)},2500)}
+})();
+</script>
+</body>
+</html>

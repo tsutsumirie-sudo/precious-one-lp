@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>見学希望の受付｜プレシャスワン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body>
+<div id="hdr"></div>
+<main>
+<div class="wrap">
+  <p class="crumb"><a href="index.html">TOP</a>　/　<a href="list.html">厳選物件一覧</a>　/　見学希望の受付</p>
+  <div class="head"><span class="wm" data-w="1" aria-hidden="true">VISIT</span>
+    <h1>見学希望物件の確認・お申し込み</h1>
+    <p>選んだ物件を確認して、希望日時とご連絡先を入力してください。1軒でも複数軒でも、このページで申し込みが完了します。</p>
+  </div>
+  <div class="box">
+    <h2>見学希望の物件</h2>
+    <ul class="sel-list" id="list"></ul>
+    <div class="empty" id="empty" hidden>見学候補が選ばれていません。物件一覧から、見学したい物件を選んでください。</div>
+    <div class="ctarow" style="margin-top:var(--s1)"><a class="cta2 soft" href="list.html">ほかの物件を追加する<i aria-hidden="true">＋</i></a></div>
+  </div>
+  <form class="box form" id="f" novalidate>
+    <h2>希望日時・ご連絡先</h2>
+    <div class="fld"><label class="req">第1希望日・時間帯</label><div class="two"><input type="date" id="d1" aria-label="第1希望日"><select id="t1" aria-label="第1希望の時間帯"><option value="">時間帯を選ぶ</option><option>10:00〜12:00</option><option>12:00〜15:00</option><option>15:00〜18:00</option><option>18:00〜20:00</option></select></div></div>
+    <div class="fld"><label class="opt">第2希望日・時間帯</label><div class="two"><input type="date" id="d2" aria-label="第2希望日"><select id="t2" aria-label="第2希望の時間帯"><option value="">時間帯を選ぶ</option><option>10:00〜12:00</option><option>12:00〜15:00</option><option>15:00〜18:00</option><option>18:00〜20:00</option></select></div></div>
+    <div class="fld"><label class="req" for="nm">氏名</label><input type="text" id="nm" autocomplete="name"></div>
+    <div class="fld"><label class="req" for="tl">電話番号</label><input type="tel" id="tl" autocomplete="tel"></div>
+    <div class="fld"><label class="req" for="ml">メールアドレス</label><input type="email" id="ml" autocomplete="email"></div>
+    <div class="fld"><label class="opt" for="ms">その他のご希望・相談事項</label><textarea id="ms"></textarea></div>
+    <label class="agree"><input type="checkbox" id="ag"><span>個人情報の取り扱いに同意します。<span class="note">（プライバシーポリシーの内容は、確定後に追記します）</span></span></label>
+    <p class="err" id="er" role="alert"></p>
+    <div class="notice">同日の複数見学や、予約日時の確定を保証するものではありません。担当スタッフが販売状況・距離・希望日時を確認し、見学日程をご案内します。</div>
+    <div><button class="cta2" type="submit" id="sb"><span>見学希望を申し込む（対象<span class="vn">0</span>件）</span><i aria-hidden="true">→</i></button></div>
+    <p class="note">※この画面は、デザイン確認用の見本です。入力内容は、どこにも送信されません。</p>
+  </form>
+</div>
+</main>
+<div id="ftr"></div>
+<script src="sub.js"></script>
+<script>
+(function(){
+var ul=document.getElementById("list"),em=document.getElementById("empty"),sb=document.getElementById("sb");
+function paint(){var a=PR.get();ul.innerHTML="";
+ a.forEach(function(id){var li=document.createElement("li");li.innerHTML='<div class="ph"></div><div><b>'+PR.name(id)+'</b><small>'+PR.property[id].address+'</small></div>';var b=document.createElement("button");b.type="button";b.textContent="削除";b.onclick=function(){PR.toggle(id)};li.appendChild(b);ul.appendChild(li)});
+ em.hidden=a.length>0;sb.disabled=a.length===0;sb.classList.toggle("off",a.length===0)}
+document.addEventListener("pr:change",paint);paint();
+var f=document.getElementById("f");
+f.addEventListener("submit",function(e){e.preventDefault();var er=document.getElementById("er"),m=[];
+ if(!PR.get().length)m.push("見学したい物件を選んでください。");
+ if(!document.getElementById("d1").value||!document.getElementById("t1").value)m.push("第1希望の日付と時間帯を入力してください。");
+ if(!document.getElementById("nm").value.trim())m.push("氏名を入力してください。");
+ if(!document.getElementById("tl").value.trim())m.push("電話番号を入力してください。");
+ var ml=document.getElementById("ml").value.trim();if(!ml||ml.indexOf("@")<1)m.push("メールアドレスを正しく入力してください。");
+ if(!document.getElementById("ag").checked)m.push("個人情報の取り扱いへの同意にチェックしてください。");
+ if(m.length){er.textContent=m.join(" ");return}
+ try{sessionStorage.setItem("prcs_done",JSON.stringify({t:"visit",n:PR.get().length}))}catch(x){}
+ location.href="done.html"})
+})();
+</script>
+</body>
+</html>

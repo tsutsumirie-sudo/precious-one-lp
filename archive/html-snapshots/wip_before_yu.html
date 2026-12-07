@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>プレシャスワン LP 制作中</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Barlow:wght@500;600;700;800&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* 案B：背景の写真は画面に固定。その上に「白い枠」と「同じ大きさの写真」を交互に置く。差し色は渋めのオレンジ */
+:root{
+  --bg:#ffffff; --fg:#1c1b19; --mute:#77736c; --line:#e1dfda; --soft:#f6f4f0;
+  --ac:#cf6d22; --ac2:#a9541a; --ac-soft:#fbeede;
+  --s1:24px; --s2:48px; --s3:96px;
+  --sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+  --latin:"Barlow","DIN Alternate","DIN 1451 Std","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#2a2723;color:var(--fg);font-family:var(--sans);font-weight:400;line-height:2.25;letter-spacing:.07em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1360px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:60}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.logo img{height:42px;width:auto}
+.nav{display:flex;gap:32px;margin-left:auto;font-size:13px}
+.nav a{position:relative;padding:4px 0}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:hover::after{transform:scaleX(1)}
+.hb{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:12px;font-weight:500;padding:11px 18px;border:1px solid var(--fg);transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+.btn:hover{background:var(--fg);color:#fff}
+.btn.fill{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.fill:hover{background:var(--ac2);border-color:var(--ac2)}
+.cnt{font-family:var(--latin)}
+
+/* 固定の背景写真：どこまでスクロールしても残る */
+.bgfix{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;background:#2b2b2b}
+.bgfix img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center;opacity:0;transform:scale(1.04);transition:opacity 1.6s ease,transform 7s ease-out}
+.bgfix img.on{opacity:1;transform:scale(1)}
+.bgfix::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,12,6,.6) 0%,rgba(18,12,6,.26) 48%,rgba(18,12,6,0) 80%),linear-gradient(0deg,rgba(18,12,6,.55),transparent 52%)}
+.dots{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:0;display:flex;gap:10px}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:1px solid #fff;background:transparent;cursor:pointer}
+.dots button.on{background:#fff}
+
+/* hero */
+.fv{position:relative;z-index:1;color:#fff;min-height:calc(100vh - 72px);display:flex;align-items:stretch}
+.fv .wrap{width:100%;padding-top:88px;padding-bottom:72px}
+.fv-l{max-width:780px}
+.fv-r{margin-top:44px;max-width:640px}
+.area{font-family:var(--latin);font-size:13px;letter-spacing:.18em;color:rgba(255,255,255,.92);margin:0 0 var(--s1);display:flex;gap:14px;align-items:center}
+.fv h1{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;font-size:clamp(34px,5vw,68px);line-height:1;letter-spacing:.06em;margin:0;display:inline-block;background:var(--ac);color:#fff;padding:.62em .8em .66em;max-width:100%;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.fv h1 span{display:block}
+.fv h1 .t1{font-size:.8em;line-height:1.5;white-space:nowrap}
+.fv h1 .t2{white-space:nowrap}
+.fv h1 .c{font-weight:inherit;margin-right:-.5em}
+.fv h1 .t2{font-size:1.5em;line-height:1.3;margin:.04em 0 .02em}
+.fv h1 .t2 i{font-style:normal;font-size:.36em;margin-left:.18em;vertical-align:.1em;letter-spacing:.1em}
+.fv h1 .t3{font-size:.8em;line-height:1.5}
+.fv .sub{font-size:clamp(15px,1.4vw,17px);font-weight:500;line-height:2.2;letter-spacing:.09em;margin:0 0 var(--s1)}
+.fv .lead{line-height:2.2;font-size:14px;color:rgba(255,255,255,.94);margin:0 0 var(--s2)}
+.micro{display:block;font-size:13px;color:rgba(255,255,255,.9);margin-bottom:12px}
+.fv .btn.cta{gap:18px;padding:8px 8px 8px 30px;font-size:14px;border-radius:999px;background:#fff;color:var(--fg);border:0;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.fv .btn.cta i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ac);color:#fff;font-style:normal;font-family:var(--latin);font-size:18px;transition:transform .3s}
+.fv .btn.cta:hover{background:#fff;color:var(--ac2)}
+.fv .btn.cta:hover i{transform:translateY(3px)}
+
+/* concept：白い枠と写真を、同じ大きさで交互に */
+.stage{position:relative;z-index:1;padding:var(--s3) 0}
+.stage .wrap{max-width:1240px}
+.row{display:grid;grid-template-columns:1fr 1fr;column-gap:0;row-gap:0;margin-bottom:var(--s3)}
+.stage .wrap>div:nth-of-type(1){--rh:440px}
+.stage .wrap>div:nth-of-type(2){--rh:600px}
+.stage .wrap>div:nth-of-type(3){--rh:540px}
+.frame{background:var(--bg);padding:56px 48px;min-height:var(--rh,540px);display:flex;flex-direction:column;justify-content:center;position:relative}
+.shot{position:relative;min-height:var(--rh,540px);background:#3a3631;overflow:hidden;margin:0}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot span{position:absolute;left:0;bottom:0;background:rgba(255,255,255,.92);padding:8px 14px;font-family:var(--latin);font-size:11px;letter-spacing:.18em;color:var(--mute)}
+.label{display:flex;align-items:center;gap:12px;font-family:var(--latin);font-weight:600;font-size:13px;letter-spacing:.24em;color:var(--mute);margin:0 0 var(--s1);text-transform:uppercase}
+.frame h2{font-weight:700;font-size:clamp(34px,4.1vw,55px);line-height:1.5;letter-spacing:.05em;margin:0 0 40px;color:var(--ac)}
+.frame h3{font-weight:700;font-size:clamp(21px,2.3vw,30px);line-height:1.75;margin:0 0 28px;letter-spacing:.06em}
+.frame p{margin:0 0 22px;font-size:16px;line-height:2.3}
+.frame .close{font-weight:700;margin:20px 0 0}
+.frame .close .em{white-space:nowrap}
+.frame .em{font-size:1.3em;color:var(--ac);line-height:1.6}
+.pain{list-style:none;margin:8px 0 0;padding:0}
+.pain li{position:relative;padding:20px 0 20px 44px;font-size:16px;line-height:2.2}
+.frame.quad{padding:0;background:#26221e}
+.quad .pain{display:grid;grid-template-columns:1fr 1fr;height:100%;margin:0}
+.quad .pain li{padding:80px 26px 36px;font-size:16px;line-height:2.1;display:flex;align-items:flex-start;background:linear-gradient(rgba(30,26,22,.58),rgba(30,26,22,.7)),var(--ph) center/cover}
+.quad .pain li::before{left:26px;top:30px}
+.quad .pain li:nth-child(1){--ph:url(q1.jpg)}
+.quad .pain li:nth-child(2){--ph:url(q2.jpg)}
+.quad .pain li:nth-child(3){--ph:url(q3.jpg)}
+.quad .pain li:nth-child(4){--ph:url(q4.jpg)}
+.pain li::before{content:"";position:absolute;left:0;top:1.55em;width:26px;height:26px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23cf6d22'/%3E%3Cpath d='M6.5 12.5l3.8 3.8 7.2-8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.frame.dark{background:linear-gradient(rgba(30,26,22,.78),rgba(30,26,22,.84)),url(p_fv_a.jpg) center/cover;color:#fff}
+.frame.dark .label{color:#f0a366}
+.row.rev .stack{order:2}
+.stack{display:flex;flex-direction:column;min-width:0;min-height:var(--rh,540px)}
+.stack .frame{flex:1;min-height:0}
+
+.wide{background:var(--bg);padding:72px 60px 64px;position:relative}
+.wide-ph{display:block;width:calc(100% + 120px);max-width:none;margin:0 -60px var(--s3);height:clamp(200px,24vw,320px);object-fit:cover}
+.wide h3{font-weight:700;font-size:clamp(22px,2.6vw,32px);margin:0 0 36px;letter-spacing:.03em}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;min-width:780px;border-collapse:collapse;font-size:15px}
+th,td{padding:22px 22px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.7}
+thead th{font-weight:500;font-size:13px;letter-spacing:.08em;color:var(--mute);border-bottom:1px solid var(--fg);padding-bottom:16px}
+tbody th{font-weight:700;width:20%;white-space:nowrap}
+.hl{background:var(--ac-soft)}
+thead th.hl{color:#fff;background:var(--ac)}
+.m{font-family:var(--latin);font-weight:600;margin-right:8px;color:var(--ac2)}
+.d{font-family:var(--latin);color:#a9a59d;margin-right:8px}
+
+/* 03 セレクト基準：見出しの白枠＋写真と白枠をくっつけた2×2 */
+.sel-head{background:var(--bg);padding:72px 60px 64px;margin:var(--s3) 0 var(--s2);position:relative}
+.sel-head h2{font-weight:700;font-size:clamp(30px,3.6vw,48px);line-height:1.55;letter-spacing:.05em;margin:0 0 var(--s2);color:var(--ac)}
+.sel-head h2 .e{font-size:1.3em}
+.sel-head p{margin:0;font-size:16px;line-height:2.3;max-width:640px}
+.sel-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2) 0}
+.sel{display:flex;flex-direction:column;background:var(--bg);min-width:0}
+.sel img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.sel .tx{position:relative;padding:40px 40px 44px 120px;flex:1}
+.sel .n{position:absolute;left:40px;top:0;width:56px;padding:12px 0 32px;background:var(--ac);color:#fff;font-family:var(--latin);font-weight:700;font-size:26px;line-height:1.2;letter-spacing:.04em;text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 16px),0 100%)}
+.sel h3{font-weight:700;font-size:clamp(19px,1.9vw,24px);line-height:1.7;letter-spacing:.04em;margin:0 0 16px}
+.sel p{margin:0;font-size:15px;line-height:2.2}
+.sel-note{margin:var(--s1) 0 0;color:#cfcac2;font-size:13px}
+@media (max-width:1000px){
+  .sel-head{padding:56px 24px 48px;margin-top:var(--s2)}
+  .sel-grid{grid-template-columns:1fr;gap:var(--s1)}
+  .sel .tx{padding:36px 24px 36px 96px}
+  .sel .n{left:20px;width:50px;font-size:22px}
+}
+
+/* 見出しの英字：薄く大きく、枠の幅いっぱい。上から少し空ける */
+.frame,.wide,.sel-head{overflow:hidden}
+.frame>*:not(.wm),.wide>*:not(.wm),.sel-head>*:not(.wm){position:relative;z-index:1}
+.wm{position:absolute;left:0;z-index:0;font-family:var(--latin);font-weight:800;line-height:.8;letter-spacing:0;white-space:nowrap;color:rgba(28,27,25,.055);pointer-events:none;user-select:none;margin:0}
+.wm.top{top:24px}
+.wm.bot{bottom:-.1em}
+.frame.has-wm{padding-top:112px}
+.frame.has-wm:first-of-type{padding-bottom:96px}
+.wide.has-wm,.sel-head.has-wm{padding-top:128px}
+
+/* ===== 04以降 ===== */
+.sec{margin-top:var(--s3)}
+.sel-head .lead2{margin:0;font-size:16px;line-height:2.3;max-width:640px}
+.tabs{display:flex;flex-wrap:wrap;gap:0;margin:0 0 var(--s2);background:var(--bg);padding:0}
+.tabs button{flex:1 1 0;min-width:84px;font:inherit;font-weight:700;font-size:15px;letter-spacing:.08em;padding:20px 12px;border:0;border-right:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.tabs button:last-child{border-right:0}
+.tabs button.on{background:var(--ac);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--fg);outline-offset:-4px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1)}
+.pcard{background:var(--bg);display:flex;flex-direction:column;min-width:0;outline:3px solid transparent;outline-offset:-3px;transition:outline-color .2s}
+.pcard.sel-on{outline-color:var(--ac)}
+.pcard .ph{position:relative}
+.pcard .ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pcard .st{position:absolute;left:0;top:16px;background:var(--ac);color:#fff;font-size:13px;font-weight:700;padding:2px 14px 2px 12px;letter-spacing:.08em;line-height:1.9}
+.pcard .bd{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pcard .ar{font-size:13px;color:var(--mute);letter-spacing:.1em;margin:0;line-height:1.8}
+.pcard h3{font-size:19px;line-height:1.7;margin:0;font-weight:700;letter-spacing:.04em}
+.pcard .pr{font-family:var(--latin);font-weight:700;font-size:38px;line-height:1.2;color:var(--ac);margin:4px 0 0;letter-spacing:.01em}
+.pcard .pr small{font-size:15px;font-weight:700;margin-left:4px;font-family:var(--sans)}
+.pcard .sp{font-size:13px;line-height:1.9;margin:0;color:#4b4a46}
+.pcard ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.pcard li{font-size:12.5px;background:var(--ac-soft);color:var(--ac2);padding:1px 10px;line-height:1.9}
+.pcard .bt{margin-top:auto;padding-top:14px;display:grid;gap:8px}
+.pcard .bt a,.pcard .bt button{font:inherit;font-weight:700;font-size:14px;letter-spacing:.06em;padding:13px 12px;text-align:center;cursor:pointer;display:block;border:1px solid var(--fg);background:var(--bg);color:var(--fg)}
+.pcard .bt a:hover{background:var(--fg);color:#fff}
+.pcard .bt button{background:var(--bg);border-color:var(--ac);color:var(--ac2)}
+.pcard .bt button:hover{background:var(--ac-soft)}
+.pcard.sel-on .bt button{background:var(--ac);color:#fff}
+.nodata{display:none;color:#fff;margin:var(--s1) 0 0}
+.askbox{background:var(--bg);margin-top:var(--s2);padding:56px 48px;display:grid;grid-template-columns:7fr 5fr;gap:var(--s2);align-items:center}
+.askbox h3{font-size:clamp(20px,2.2vw,28px);line-height:1.7;margin:0 0 16px;font-weight:700}
+.askbox p{margin:0 0 12px;font-size:15px;line-height:2.2}
+.askbox .act{text-align:center}
+.micro2{display:block;font-size:13px;color:var(--mute);margin-bottom:12px}
+.cta2{display:inline-flex;align-items:center;gap:16px;background:var(--ac);color:#fff;font-weight:700;font-size:15px;letter-spacing:.06em;padding:8px 8px 8px 30px;border-radius:999px;transition:background .25s}
+.cta2 i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ac);font-style:normal;font-family:var(--latin);font-weight:700;font-size:18px}
+.cta2:hover{background:var(--ac2)}
+.cta2.w{background:#fff;color:var(--fg)}
+.cta2.w i{background:var(--ac);color:#fff}
+.cta2.w:hover{background:var(--ac-soft)}
+.dk{background:linear-gradient(rgba(30,26,22,.8),rgba(30,26,22,.86)),url(p_fv_a.jpg) center/cover;color:#fff}
+/* 05 */
+.matome{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.matome .frame{min-height:0}
+.steps{list-style:none;margin:var(--s1) 0 0;padding:0;counter-reset:st}
+.steps li{position:relative;padding:14px 0 14px 60px;font-size:16px;line-height:2;counter-increment:st}
+.steps li::before{content:counter(st);position:absolute;left:0;top:14px;width:40px;height:40px;border-radius:50%;background:var(--ac);color:#fff;font-family:var(--latin);font-weight:700;font-size:20px;display:grid;place-items:center;line-height:1}
+.steps b{display:block;font-weight:700}
+.small{font-size:13px!important;color:var(--mute);line-height:2!important}
+.visit{background:var(--bg);margin-top:var(--s1);padding:36px 48px 40px}
+.visit h3{font-size:20px;margin:0 0 6px}
+.visit .vl{list-style:none;margin:var(--s1) 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.visit .vl li{display:flex;align-items:center;gap:10px;background:var(--ac-soft);padding:6px 6px 6px 16px;font-size:14px;font-weight:700}
+.visit .vl button{font:inherit;border:0;background:var(--ac);color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;line-height:1}
+.visit .empty{color:var(--mute);font-size:14px;margin:var(--s1) 0}
+.visit .go{display:inline-block;background:var(--ac);color:#fff;font-weight:700;padding:16px 32px;letter-spacing:.06em}
+.visit .go.off{background:#bdb9b1;pointer-events:none}
+/* 06 */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1) 0}
+.rcard{position:relative;background:var(--bg);padding:48px 40px 44px 120px;min-width:0;border-bottom:1px solid var(--line)}
+.rcard .n{position:absolute;left:40px;top:0;width:56px;padding:12px 0 32px;background:var(--ac);color:#fff;font-family:var(--latin);font-weight:700;font-size:26px;line-height:1.2;text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 16px),0 100%)}
+.rcard h3{font-size:clamp(18px,1.8vw,22px);line-height:1.7;margin:0 0 14px;font-weight:700}
+.rcard p{margin:0;font-size:15px;line-height:2.2}
+.cta-line{text-align:center;margin-top:var(--s2);color:#fff}
+.cta-line .micro2{color:#e7e2d9}
+/* 07 */
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.vcard{background:var(--bg);padding:48px 44px;display:flex;flex-direction:column;gap:14px}
+.vcard h3{margin:0;font-size:19px;line-height:1.7}
+.vcard p{margin:0;font-size:15px;line-height:2.2}
+.vcard a{margin-top:auto;font-size:13px;color:var(--ac2);text-decoration:underline;text-underline-offset:4px}
+.vcard+.vcard{border-left:1px solid var(--line)}
+/* 08 */
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.ccard{padding:36px 30px 40px;border:1px solid rgba(255,255,255,.18);margin:0 -1px -1px 0;min-width:0}
+.ccard b{display:block;font-size:17px;margin:0 0 10px;color:#f0a366}
+.ccard p{margin:0;font-size:14.5px;line-height:2.1}
+/* 09 */
+.shop{display:grid;grid-template-columns:1fr 1fr}
+.shop .frame{min-height:0}
+.shop dl{margin:var(--s1) 0 0;display:grid;grid-template-columns:8.5em 1fr;gap:10px 16px;font-size:15px;line-height:2}
+.shop dt{font-weight:700;color:var(--ac2)}
+.shop dd{margin:0}
+.shop .sbtn{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--s2)}
+.shop .sbtn a{padding:14px 26px;font-weight:700;letter-spacing:.06em;font-size:15px;border:1px solid var(--fg)}
+.shop .sbtn a.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.tel{white-space:nowrap}
+.shop .shot{min-height:420px}
+.shop-top{min-height:0}
+.shop{grid-template-columns:1fr!important}
+.shop .sp2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2) var(--s3);align-items:start}
+.shop .sp2 .l p:first-child{margin-top:0}
+.shop .sp2 dl{margin-top:0}
+@media (max-width:1000px){.shop .sp2{grid-template-columns:1fr;gap:var(--s1)}}
+.shop-top h2{margin:0}
+.gal{margin:0 0 var(--s1)}
+.gal .gs{padding-top:var(--s1)}
+@media (max-width:1000px){.shop .shot{min-height:0;aspect-ratio:4/3;width:100%}}
+/* 10 */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:fl}
+.flow li{position:relative;padding:24px 22px 8px 0;counter-increment:fl}
+.flow li::before{content:counter(fl);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ac);color:#fff;font-family:var(--latin);font-weight:700;font-size:22px;line-height:1;margin-bottom:16px}
+.flow li::after{content:"";position:absolute;left:52px;right:8px;top:46px;height:2px;background:var(--ac-soft)}
+.flow li:last-child::after{display:none}
+.flow b{display:block;font-size:16px;line-height:1.7;margin-bottom:8px}
+.flow p{margin:0;font-size:14px;line-height:2.1}
+.wide.plain{padding-bottom:56px}
+/* 11 */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 56px 24px 52px;position:relative;font-weight:700;font-size:16px;line-height:1.9}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";position:absolute;left:0;top:22px;font-family:var(--latin);font-weight:700;font-size:26px;color:var(--ac);line-height:1.5}
+.faq summary::after{content:"+";position:absolute;right:8px;top:18px;font-family:var(--latin);font-size:30px;color:var(--ac);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 56px 28px 52px;font-size:15px;line-height:2.2;position:relative}
+.faq details p::before{content:"A";position:absolute;left:0;top:-2px;font-family:var(--latin);font-weight:700;font-size:26px;color:var(--mute);line-height:1.5}
+/* 12,13 */
+.close-box{background:var(--bg);padding:88px 48px;text-align:center}
+.close-box h2{font-size:clamp(26px,3.4vw,44px);line-height:1.6;margin:0 0 var(--s2);font-weight:700;color:var(--ac)}
+.close-box p{margin:0 auto var(--s1);max-width:640px;font-size:16px;line-height:2.3;text-align:left}
+.close-box .ctas{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:var(--s2) 0 var(--s1)}
+.close-box .back{display:block;margin-top:var(--s1);font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:4px}
+.ft{background:#1a1816;color:#d8d3ca;padding:64px 0 140px;margin-top:var(--s3);position:relative;z-index:1}
+.ft .wrap{max-width:1240px}
+.ft b{display:block;font-size:18px;color:#fff;margin-bottom:12px}
+.ft p{margin:0;font-size:14px;line-height:2.2}
+.ft a{text-decoration:underline;text-underline-offset:4px}
+.ft .links{margin-top:24px;display:flex;flex-wrap:wrap;gap:24px;font-size:13px}
+/* 見学候補バー */
+.vbar{position:fixed;left:50%;transform:translate(-50%,0);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;display:none;align-items:center;gap:20px;background:var(--fg);color:#fff;padding:8px 8px 8px 28px;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.4);font-size:14px;font-weight:700;white-space:nowrap}
+.vbar.show{display:flex}
+.vbar b{font-family:var(--latin);font-size:22px;color:#f0a366;margin:0 4px}
+.vbar a{background:var(--ac);color:#fff;padding:12px 24px;border-radius:999px}
+@media (max-width:1000px){
+  .pgrid{grid-template-columns:1fr 1fr}
+  .askbox,.matome,.shop,.vgrid{grid-template-columns:1fr}
+  .askbox{padding:40px 24px}
+  .vcard+.vcard{border-left:0;border-top:1px solid var(--line)}
+  .rgrid{grid-template-columns:1fr}
+  .rcard{padding:44px 24px 36px 96px}
+  .rcard .n{left:20px;width:50px;font-size:22px}
+  .cgrid{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr}
+  .flow li{padding:8px 0 20px 64px}
+  .flow li::before{position:absolute;left:0;top:8px;margin:0}
+  .flow li::after{left:21px;right:auto;top:56px;bottom:0;width:2px;height:auto}
+  .visit{padding:28px 24px 32px}
+  .close-box{padding:56px 24px}
+}
+@media (max-width:620px){
+  .pgrid,.cgrid{grid-template-columns:1fr}
+  .tabs button{flex:1 1 40%;border-bottom:1px solid var(--line)}
+  .vbar{gap:12px;padding-left:20px;font-size:13px;max-width:calc(100vw - 16px)}
+  .shop dl{grid-template-columns:1fr;gap:0}
+  .shop dd{margin-bottom:10px}
+}
+
+.next{position:relative;z-index:1;background:#2a2723;padding:48px 0 130px;color:#cfcac2;font-size:12px;letter-spacing:.1em}
+
+.sw{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;gap:2px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 6px 24px rgba(0,0,0,.25);font:500 12px/1 "Zen Kaku Gothic New",sans-serif}
+.sw{max-width:calc(100vw - 16px);overflow-x:auto}
+.sw a{padding:10px 12px;border-radius:999px;color:#222;white-space:nowrap}
+.sw a.on{background:var(--ac);color:#fff}
+
+@media (max-width:1000px){
+  .nav{display:none}
+  .hb{margin-left:auto}
+  .fv .wrap{padding-top:48px;padding-bottom:40px}
+  .fv-r{max-width:none;margin-top:32px}
+}
+@media (max-width:700px){
+  .fv-l{max-width:none}
+  .fv .wrap{display:grid;grid-template-columns:min-content;justify-content:start}
+  .fv h1{font-size:min(7.3vw,40px)}
+  .fv-r{margin-top:28px}
+  .fv-r .btn.cta{white-space:normal;max-width:100%}
+  .bgfix img{object-position:70% center}
+  .stage{padding:64px 0 72px}
+  .row{grid-template-columns:1fr;gap:16px;margin-bottom:56px}
+  .row.rev .stack{order:0}
+  .frame{min-height:0;padding:48px 28px}
+  .shot{min-height:0;aspect-ratio:4/3}
+  .wide{padding:56px 24px 40px}
+  .wide-ph{width:calc(100% + 48px);margin:0 -24px var(--s2)}
+}
+@media (max-width:620px){
+  .hb .btn:not(.tel){display:none}
+  .quad .pain{grid-template-columns:1fr}
+  .quad .pain li{padding:76px 26px 32px}
+  .quad .pain li::before{left:26px;top:28px}
+  .sw a{padding:10px 8px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+
+/* ===== 書体・大きさの見直し（FVは対象外）：新ゴに近い書体／見出し120%・太め／本文は一段大きく ===== */
+.stage,.ft,.vbar{font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif}
+.stage h2,.stage h3,.stage .sel-head h2,.close-box h2{font-weight:800}
+.frame h2{font-size:clamp(35px,4.4vw,63px);letter-spacing:.02em}
+.sel-head h2{font-size:clamp(33px,4.3vw,58px)}
+.frame h3{font-size:clamp(24px,2.3vw,31px);letter-spacing:.02em}
+.frame{padding-left:40px;padding-right:40px}
+.wide h3{font-size:clamp(26px,3.1vw,38px)}
+.sel h3{font-size:clamp(21px,2.3vw,29px);font-weight:800}
+.rcard h3{font-size:clamp(20px,2.2vw,26px);font-weight:800}
+.askbox h3{font-size:clamp(22px,2.6vw,34px)}
+.close-box h2{font-size:clamp(28px,4.1vw,53px)}
+#visit .frame h2{font-size:clamp(24px,2.8vw,37px)!important}
+#consult .frame h2{font-size:clamp(26px,3.8vw,50px)!important}
+#shop .frame h2{font-size:clamp(24px,2.8vw,37px)!important}
+.vcard h3{font-size:23px;font-weight:800}
+.flow b{font-size:19px;font-weight:800}
+.ccard b{font-size:20px;font-weight:800}
+.visit h3{font-size:24px;font-weight:800}
+.pcard h3{font-size:23px;font-weight:800}
+.faq summary{font-size:19px;font-weight:800}
+.frame p,.pain li,.sel-head p,.lead2,.close-box p,.steps li{font-size:18px}
+.sel p,.rcard p,.vcard p,.askbox p,.faq details p,.shop dl{font-size:17px}
+.flow p,.ccard p{font-size:16px}
+.pcard .sp,.small,.sel-note,.ft p{font-size:15px!important}
+.pcard .ar,.pcard li{font-size:14px}
+.tabs button{font-size:17px;font-weight:800}
+table{font-size:16px}
+thead th{font-size:14px}
+.pcard .bt a,.pcard .bt button,.visit .go,.cta2,.shop .sbtn a{font-size:16px}
+.micro2{font-size:14px}
+.pcard .pr::before{content:"販売価格";display:inline-block;background:var(--fg);color:#fff;font:800 12px "Zen Kaku Gothic New",sans-serif;padding:2px 10px;margin-right:10px;vertical-align:middle;letter-spacing:.06em}
+@media (max-width:700px){
+  .frame{padding-left:28px;padding-right:28px}
+  .frame h2{font-size:35px}
+  .sel-head h2{font-size:30px}
+  .close-box h2{font-size:27px}
+  .frame h3{font-size:24px}
+  #visit .frame h2,#shop .frame h2{font-size:25px!important}
+  #consult .frame h2{font-size:28px!important}
+  .frame p,.pain li,.sel-head p,.lead2,.close-box p{font-size:17px}
+}
+
+/* 物件カード：参考デザインの罫線・番号のあしらい */
+.pcard .cp{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--fg);padding-bottom:4px;margin-bottom:6px}
+.pcard .cp .lb{font-family:var(--latin);font-weight:800;font-size:16px;letter-spacing:.16em;line-height:1.2;padding-bottom:4px;border-right:1px solid var(--fg);padding-right:18px;margin-right:auto}
+.pcard .cp .big{font-family:var(--latin);font-weight:800;font-size:64px;line-height:.82;color:rgba(207,109,34,.32);letter-spacing:.02em}
+.pcard table.spec{width:100%;min-width:0;border-collapse:collapse;margin:8px 0 4px;font-size:15px}
+.pcard .spec th,.pcard .spec td{padding:9px 10px;border-top:1px solid var(--fg);border-bottom:1px solid var(--fg);line-height:1.6;vertical-align:middle;text-align:left}
+.pcard .spec tr+tr th,.pcard .spec tr+tr td{border-top:1px solid var(--line)}
+.pcard .spec th{width:5.6em;white-space:nowrap;font-weight:800;font-size:14px;border-right:1px solid var(--fg);background:var(--soft);letter-spacing:.06em}
+.pcard .spec td.pr{font-family:var(--latin);font-weight:700;font-size:34px;line-height:1.2;color:var(--ac);margin:0}
+.pcard .spec td.pr small{font-family:inherit;font-size:15px;margin-left:4px;font-weight:800}
+.pcard ul.pts{list-style:none;margin:10px 0 0;padding:0;display:block}
+.pcard ul.pts li{display:block;background:none;color:var(--fg);padding:5px 0;font-size:14.5px;line-height:1.8;border-bottom:1px dotted #bdb9b1}
+.pcard ul.pts li b{font-family:var(--latin);font-weight:800;color:var(--ac);margin-right:10px;font-size:15px}
+.pcard .pr::before{content:none!important}
+
+/* 4ステップ：枠に入れて、下向きの三角でつなぐ */
+.steps{list-style:none;margin:var(--s1) 0 0;padding:0;counter-reset:st;display:grid;gap:30px}
+.steps li{position:relative;counter-increment:st;background:#fff;color:var(--fg);padding:18px 22px 18px 76px;font-size:17px;line-height:1.9}
+.steps li::before{content:counter(st);position:absolute;left:20px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:0;background:var(--ac);color:#fff;font-family:var(--latin);font-weight:800;font-size:24px;display:grid;place-items:center;line-height:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:36px;top:100%;border-left:17px solid transparent;border-right:17px solid transparent;border-top:15px solid #fff}
+.steps b{display:block;font-weight:800;font-size:18px}
+
+/* ギャラリー：横にスクロール */
+.gal{margin-top:var(--s1);position:relative}
+.gal .gh{display:flex;align-items:center;justify-content:space-between;background:var(--bg);padding:20px 28px}
+.gal .gh b{font-size:20px;font-weight:800}
+.gal .gh span{font-size:13px;color:var(--mute)}
+.gal .gb{display:flex;gap:8px}
+.gal .gb button{width:44px;height:44px;border:1px solid var(--fg);background:var(--bg);color:var(--fg);font-size:18px;cursor:pointer;font-family:var(--latin);font-weight:700}
+.gal .gb button:hover{background:var(--fg);color:#fff}
+.gal .gs{display:flex;gap:var(--s1);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:var(--s1) 0 8px;scrollbar-color:var(--ac) transparent}
+.gal figure{margin:0;flex:0 0 min(420px,78vw);scroll-snap-align:start;background:var(--bg)}
+.gal figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gal figcaption{padding:12px 16px;font-size:14px;line-height:1.7}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="いい家みつかるプレシャスワン"><img src="logo.jpg" alt="いい家みつかるプレシャスワン"></a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="#select">厳選物件</a><a href="#reason">選ばれる理由</a><a href="#consult">住まいの相談</a><a href="#shop">店舗・アクセス</a>
+    </nav>
+    <div class="hb">
+      <a class="btn fill" href="#select">見学予約 <span class="cnt">(0)</span></a>
+      <a class="btn" href="#shop">来店予約</a>
+      <a class="btn tel" href="tel:0120054410">電話相談</a>
+    </div>
+  </div>
+</header>
+
+<div class="bgfix">
+  <div class="slides">
+    <img data-slide src="p_fv_b.jpg" alt="木と黒の外壁の住宅（仮のイメージ写真）" class="on">
+    <img data-slide src="p_ext2.jpg" alt="白い外壁の住宅（仮のイメージ写真）">
+    <img data-slide src="p_fv_a.jpg" alt="夕暮れに明かりの灯る住宅（仮のイメージ写真）">
+    <img data-slide src="p_s4.jpg" alt="夕暮れの切妻屋根の住宅（仮のイメージ写真）">
+    <img data-slide src="p_s5.jpg" alt="白い外壁のバルコニーのある住宅（仮のイメージ写真）">
+  </div>
+</div>
+<div class="dots"><button type="button" data-dot aria-label="写真1" class="on"></button><button type="button" data-dot aria-label="写真2"></button><button type="button" data-dot aria-label="写真3"></button><button type="button" data-dot aria-label="写真4"></button><button type="button" data-dot aria-label="写真5"></button></div>
+
+<main id="top">
+<section class="fv" aria-label="ファーストビュー">
+  <div class="wrap">
+    <div class="fv-l">
+      <p class="area">横浜・川崎・町田・湘南エリアを中心に厳選</p>
+      <h1><span class="t1">建売っぽくない<b class="c">、</b></span><span class="t2">建売住宅<i>を</i></span><span class="t3">集めました。</span></h1>
+    </div>
+    <div class="fv-r">
+      <p class="sub">見た目も、居心地も。<br>まるで注文住宅のようなデザインを、建売住宅という選択肢で。<br>完成済みならではの安心・価格バランスを両立。</p>
+      <p class="lead">ひと目で惹かれる外観。光が差し込む開放的なリビング。<br>プレシャスワンが扱う物件の中から、「こんな家に住みたい」と思える建売住宅だけを集めました。</p>
+      <span class="micro">＼ まずは気になるエリアの物件をチェック ／</span>
+      <a class="btn cta" href="#select">厳選されたデザイン建売を見る<i aria-hidden="true">↓</i></a>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="concept">
+  <div class="wrap">
+    <div class="row">
+      <div class="frame has-wm">
+        <span class="wm top" data-w="1" aria-hidden="true">CONCEPT</span>
+        <h2>建売だからって、<br>こだわりを<br>諦めない。</h2>
+        <p>せっかく家を買うなら、心から「好き」と思える家に住みたい！<br>でも、いざ探し始めると、こんな壁にぶつかりませんか？</p>
+        <span class="wm bot" data-w=".7" aria-hidden="true">WORRIES</span>
+      </div>
+      <figure class="shot"><img src="p_kit.jpg" alt="木と白で整えたキッチン（仮のイメージ写真）"><span>PHOTO（仮）</span></figure>
+    </div>
+
+    <div class="row rev">
+      <div class="stack"><div class="frame dark quad">
+        <ul class="pain">
+          <li><span>建売住宅は外観も間取りも似たり寄ったりで、ピンとこない。</span></li>
+          <li><span>注文住宅に憧れるけれど、土地探しや打ち合わせの手間、入居までの時間、予算オーバーが不安。</span></li>
+          <li><span>おしゃれなだけでなく、家事のしやすさや収納など毎日の暮らしやすさも譲れない。</span></li>
+          <li><span>家を買った後も、旅行や趣味、子どもの教育資金にゆとりを残したい。</span></li>
+        </ul>
+      </div>
+      </div>
+      <figure class="shot"><img src="p_int_b.jpg" alt="革のソファのあるリビング（仮のイメージ写真）"><span>PHOTO（仮）</span></figure>
+    </div>
+
+    <div class="row">
+      <div class="frame has-wm">
+        <span class="wm top" data-w="1" aria-hidden="true">ANSWER</span>
+        <h3>そんな方に知ってほしいのが、<br><span class="em">「建売っぽくない、<br>建売住宅」</span>という選択肢です。</h3>
+        <p>注文住宅のような外観や空間のこだわりを持ちながら、土地探しや何ヶ月もの打ち合わせは不要。完成済みの住まいなら、写真や図面だけでは分からない空間の広がりや光の入り方、素材の質感も、購入前にご自身の目で直接確かめられます。</p>
+        <p class="close">注文住宅だけが、こだわりのある家を手に入れる方法ではありません。<br>あなたの<span class="em">「こんな家に住みたい」</span>を、まずは<span class="em">建売住宅から</span>探してみませんか？</p>
+      </div>
+      <figure class="shot"><img src="p_ext2.jpg" alt="明るい外観の住宅（仮のイメージ写真）"><span>PHOTO（仮）</span></figure>
+    </div>
+
+    <div class="wide has-wm">
+      <span class="wm top" data-w="1" aria-hidden="true">COMPARISON</span>
+      <h3>3つの選択肢を比べると</h3>
+      <div class="tw" tabindex="0" role="region" aria-label="住宅の比較表">
+        <table>
+          <thead><tr><th scope="col">比較項目</th><th scope="col" class="hl">厳選デザイン建売（本特集）</th><th scope="col">注文住宅</th><th scope="col">一般的な建売住宅</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">デザイン・個性</th><td class="hl"><span class="m">◎</span>注文住宅のような設計・意匠</td><td><span class="m">◎</span>自由に設計できる</td><td><span class="d">△</span>画一的な物件が多い</td></tr>
+            <tr><th scope="row">予算の分かりやすさ</th><td class="hl"><span class="m">◎</span>総額が明確で資金計画が立てやすい</td><td><span class="d">△</span>追加費用で膨らみやすい</td><td><span class="m">◎</span>総額が明確</td></tr>
+            <tr><th scope="row">入居までの手間・時間</th><td class="hl"><span class="m">◎</span>比較的スムーズに入居可能</td><td><span class="d">△</span>土地探し〜打ち合わせが長い</td><td><span class="m">◎</span>比較的スムーズ</td></tr>
+            <tr><th scope="row">実物の確認</th><td class="hl"><span class="m">◎</span>実際の空間・質感を体感して選べる</td><td><span class="d">△</span>完成まで実物を見られない</td><td><span class="m">◎</span>現地で広さや光を確認できる</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sel-head has-wm" id="select-top">
+      <span class="wm top" data-w="1" aria-hidden="true">SELECT</span>
+      <h2>どんな家でもいいわけじゃない。<br>私たちが選ぶ、<span class="e">4つの基準。</span></h2>
+      <p>「写真映えするだけ」ではなく、住み始めてからの毎日が心地よいこと。<br>プレシャスワン独自の視点で、デザインと暮らしやすさの両面から住まいを厳選しています。</p>
+    </div>
+    <div class="sel-grid">
+      <div class="sel"><img src="s1.jpg" alt="木と黒の外壁の住宅（仮のイメージ写真）"><div class="tx"><span class="n">01</span><h3>街並みに映える、個性ある外観</h3><p>素材や色の組み合わせ、飽きのこない美しいフォルム。帰宅するたびに「自分の家が好き」と感じられる外観デザイン。</p></div></div>
+      <div class="sel"><img src="s2.jpg" alt="大きな窓のある開放的なリビング（仮のイメージ写真）"><div class="tx"><span class="n">02</span><h3>光と視線が抜ける、開放的な空間設計</h3><p>吹き抜け、勾配天井、大きな窓など。平米数だけでは測れない「広さの体感」と明るさにこだわった空間。</p></div></div>
+      <div class="sel"><img src="s3.jpg" alt="照明とキッチンのある空間（仮のイメージ写真）"><div class="tx"><span class="n">03</span><h3>毎日触れる細部・素材へのこだわり</h3><p>温もりある木目や石材調のアクセント、照明計画、デザイン性の高いキッチンや造作。ふと目に入る場所にも心地よさを。</p></div></div>
+      <div class="sel"><img src="s4.jpg" alt="並んで料理をする二人（仮のイメージ写真）"><div class="tx"><span class="n">04</span><h3>デザインと両立する、現実的な暮らしやすさ</h3><p>家事動線、パントリーやウォークインクローゼットなどの収納計画、家族の距離感。暮らしのストレスを減らす間取り工夫。</p></div></div>
+    </div>
+    <p class="sel-note">※仕様や特徴は物件ごとに異なります。</p>
+
+    <!-- 04 -->
+    <div class="sec" id="select">
+      <div class="sel-head has-wm" style="margin:0 0 var(--s2)">
+        <span class="wm top" data-w="1" aria-hidden="true">PROPERTY</span>
+        <h2>あなたの好きな街で、<br>好きな家を。</h2>
+        <p class="lead2">ご希望のエリアから、気になるデザイン住宅をお探しください。<br>気になる物件は「見学候補」に追加して、まとめて見学予約ができます。</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="エリアで絞り込む">
+        <button type="button" class="on" data-f="all">すべて</button><button type="button" data-f="yokohama">横浜</button><button type="button" data-f="kawasaki">川崎</button><button type="button" data-f="machida">町田</button><button type="button" data-f="shonan">湘南</button>
+      </div>
+      <div class="pgrid">
+      <article class="pcard" data-area="yokohama" data-id="p1" data-name="横浜市都筑区 木と黒が映える、光の抜ける家">
+        <div class="ph"><img src="p_fv_b.jpg" alt="木と黒が映える、光の抜ける家（仮のイメージ写真）"><span class="st">販売中</span></div>
+        <div class="bd">
+          <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">01</span></div>
+          <p class="ar">横浜市都筑区</p><h3>木と黒が映える、光の抜ける家</h3>
+          <table class="spec"><tbody>
+            <tr><th>価格</th><td class="pr">5,480<small>万円</small></td></tr>
+            <tr><th>間取り</th><td>4LDK</td></tr>
+            <tr><th>建物面積</th><td>105.2㎡</td></tr>
+            <tr><th>土地面積</th><td>128.0㎡</td></tr>
+            <tr><th>所在地</th><td>横浜市都筑区</td></tr>
+          </tbody></table>
+          <ul class="pts"><li><b>#01</b>吹き抜けリビング</li><li><b>#02</b>造作キッチン</li><li><b>#03</b>パントリー</li></ul>
+          <div class="bt"><a href="#p1d" onclick="return false">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
+        </div>
+      </article>
+      <article class="pcard" data-area="yokohama" data-id="p2" data-name="横浜市港北区 白い外壁と大きな窓の家">
+        <div class="ph"><img src="p_ext2.jpg" alt="白い外壁と大きな窓の家（仮のイメージ写真）"><span class="st">完成済</span></div>
+        <div class="bd">
+          <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">02</span></div>
+          <p class="ar">横浜市港北区</p><h3>白い外壁と大きな窓の家</h3>
+          <table class="spec"><tbody>
+            <tr><th>価格</th><td class="pr">4,980<small>万円</small></td></tr>
+            <tr><th>間取り</th><td>3LDK＋S</td></tr>
+            <tr><th>建物面積</th><td>98.6㎡</td></tr>
+            <tr><th>土地面積</th><td>110.5㎡</td></tr>
+            <tr><th>所在地</th><td>横浜市港北区</td></tr>
+          </tbody></table>
+          <ul class="pts"><li><b>#01</b>大開口の窓</li><li><b>#02</b>ウォークインクローゼット</li><li><b>#03</b>広いバルコニー</li></ul>
+          <div class="bt"><a href="#p2d" onclick="return false">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
+        </div>
+      </article>
+      <article class="pcard" data-area="kawasaki" data-id="p3" data-name="川崎市宮前区 夕暮れに灯る、切妻屋根の家">
+        <div class="ph"><img src="p_s4.jpg" alt="夕暮れに灯る、切妻屋根の家（仮のイメージ写真）"><span class="st">販売中</span></div>
+        <div class="bd">
+          <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">03</span></div>
+          <p class="ar">川崎市宮前区</p><h3>夕暮れに灯る、切妻屋根の家</h3>
+          <table class="spec"><tbody>
+            <tr><th>価格</th><td class="pr">5,280<small>万円</small></td></tr>
+            <tr><th>間取り</th><td>4LDK</td></tr>
+            <tr><th>建物面積</th><td>101.4㎡</td></tr>
+            <tr><th>土地面積</th><td>120.3㎡</td></tr>
+            <tr><th>所在地</th><td>川崎市宮前区</td></tr>
+          </tbody></table>
+          <ul class="pts"><li><b>#01</b>勾配天井</li><li><b>#02</b>木目のアクセント</li><li><b>#03</b>家事動線</li></ul>
+          <div class="bt"><a href="#p3d" onclick="return false">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
+        </div>
+      </article>
+      <article class="pcard" data-area="machida" data-id="p4" data-name="町田市 緑に囲まれた、ゆとりの平屋風の家">
+        <div class="ph"><img src="s1.jpg" alt="緑に囲まれた、ゆとりの平屋風の家（仮のイメージ写真）"><span class="st">建築中</span></div>
+        <div class="bd">
+          <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">04</span></div>
+          <p class="ar">町田市</p><h3>緑に囲まれた、ゆとりの平屋風の家</h3>
+          <table class="spec"><tbody>
+            <tr><th>価格</th><td class="pr">4,680<small>万円</small></td></tr>
+            <tr><th>間取り</th><td>3LDK</td></tr>
+            <tr><th>建物面積</th><td>92.1㎡</td></tr>
+            <tr><th>土地面積</th><td>135.2㎡</td></tr>
+            <tr><th>所在地</th><td>町田市</td></tr>
+          </tbody></table>
+          <ul class="pts"><li><b>#01</b>庭と一体のリビング</li><li><b>#02</b>深い軒</li><li><b>#03</b>収納たっぷり</li></ul>
+          <div class="bt"><a href="#p4d" onclick="return false">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
+        </div>
+      </article>
+      <article class="pcard" data-area="shonan" data-id="p5" data-name="藤沢市 テラスで暮らす、白いデザインの家">
+        <div class="ph"><img src="p_s5.jpg" alt="テラスで暮らす、白いデザインの家（仮のイメージ写真）"><span class="st">完成済</span></div>
+        <div class="bd">
+          <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">05</span></div>
+          <p class="ar">藤沢市</p><h3>テラスで暮らす、白いデザインの家</h3>
+          <table class="spec"><tbody>
+            <tr><th>価格</th><td class="pr">6,180<small>万円</small></td></tr>
+            <tr><th>間取り</th><td>4LDK</td></tr>
+            <tr><th>建物面積</th><td>110.8㎡</td></tr>
+            <tr><th>土地面積</th><td>132.6㎡</td></tr>
+            <tr><th>所在地</th><td>藤沢市</td></tr>
+          </tbody></table>
+          <ul class="pts"><li><b>#01</b>ルーフバルコニー</li><li><b>#02</b>石材調の外壁</li><li><b>#03</b>スタディスペース</li></ul>
+          <div class="bt"><a href="#p5d" onclick="return false">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
+        </div>
+      </article>
+      <article class="pcard" data-area="shonan" data-id="p6" data-name="鎌倉市 夕景が似合う、陰影のある家">
+        <div class="ph"><img src="p_fv_a.jpg" alt="夕景が似合う、陰影のある家（仮のイメージ写真）"><span class="st">販売中</span></div>
+        <div class="bd">
+          <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">06</span></div>
+          <p class="ar">鎌倉市</p><h3>夕景が似合う、陰影のある家</h3>
+          <table class="spec"><tbody>
+            <tr><th>価格</th><td class="pr">5,880<small>万円</small></td></tr>
+            <tr><th>間取り</th><td>3LDK＋書斎</td></tr>
+            <tr><th>建物面積</th><td>104.0㎡</td></tr>
+            <tr><th>土地面積</th><td>118.9㎡</td></tr>
+            <tr><th>所在地</th><td>鎌倉市</td></tr>
+          </tbody></table>
+          <ul class="pts"><li><b>#01</b>照明計画</li><li><b>#02</b>アイランドキッチン</li><li><b>#03</b>ウッドデッキ</li></ul>
+          <div class="bt"><a href="#p6d" onclick="return false">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
+        </div>
+      </article>
+      </div>
+      <p class="nodata" id="nodata">このエリアの掲載物件は、準備中です。</p>
+      <p class="sel-note">※掲載内容は仮のサンプルです。価格・間取り・写真は、確定した情報に差し替えます。</p>
+      <div class="askbox">
+        <div>
+          <h3>「このエリアで別のテイストも見てみたい」<br>「建売と注文住宅で迷っている」方へ</h3>
+          <p>掲載中の物件以外にも、未公開物件や建築予定のデザイン建売をご案内できます。</p>
+          <p>また、「もう少し間取りにこだわりたい」という方には、土地探しからの注文住宅との比較相談も可能です。ご希望のエリアやデザイン、ご予算をお気軽にご相談ください。</p>
+        </div>
+        <div class="act"><span class="micro2">＼ 希望の条件やテイストをお伝えいただくだけでOK ／</span><a class="cta2" href="#shop">自分好みの住まいを相談する<i aria-hidden="true">→</i></a></div>
+      </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="sec" id="visit">
+      <div class="matome">
+        <div class="frame has-wm">
+          <span class="wm top" data-w="1" aria-hidden="true">VISIT</span>
+          <h2>1軒ずつ問い合わせる<br>手間は不要。<br>気になるデザイン住宅を、<br>まとめて比較見学。</h2>
+          <p>不動産探しで意外と大変なのが、物件ごとに別の不動産会社へ連絡し、何度も同じ希望を伝えること。</p>
+          <p>プレシャスワンの「おまとめ見学」なら、<b>テイストの異なる複数物件も、1つの窓口でまとめてご予約</b>いただけます。</p>
+          <p>「木の温もりがある家」と「ホテルライクな吹き抜けの家」など、実物を見比べることで、写真だけでは気づかなかった光の入り方や居心地、ご自身にとって譲れない条件がはっきり見えてきます。もちろん、「まずは気になる1軒だけ見たい」というご相談も大歓迎です。</p>
+        </div>
+        <div class="frame dk" style="min-height:0">
+          <p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#f0a366">おまとめ見学の4ステップ</p>
+          <ol class="steps" style="color:#fff">
+            <li><b>気になる物件を選ぶ</b>1軒から複数軒まで選択できます。</li>
+            <li><b>フォームから希望日時を送信</b>入力はかんたん1分です。</li>
+            <li><b>担当スタッフから、効率的な見学ルート・日程をご案内</b></li>
+            <li><b>実際の住まいを比較見学</b></li>
+          </ol>
+          <p class="small" style="color:#cfcac2;margin:var(--s1) 0 0">※販売状況や物件間の距離により、同日に見学できない場合があります。現地集合・店舗集合など、ご希望に合わせて調整いたします。</p>
+        </div>
+      </div>
+      <div class="visit" aria-live="polite">
+        <h3>見学候補リスト</h3>
+        <p class="small" style="margin:0">上の物件の「見学候補に追加する」で、ここに入ります。</p>
+        <ul class="vl" id="vlist"></ul>
+        <p class="empty" id="vempty">まだ物件が選ばれていません。</p>
+        <a class="go off" href="#visit" id="vgo">選択した<span id="vn">0</span>件の見学予約へ進む</a>
+        <p class="small" style="margin:12px 0 0"><a href="#select" style="text-decoration:underline;text-underline-offset:4px">物件一覧へ戻る ↑</a></p>
+      </div>
+    </div>
+
+    <!-- 06 -->
+    <div class="sec" id="reason">
+      <div class="sel-head has-wm" style="margin:0 0 var(--s2)">
+        <span class="wm top" data-w="1" aria-hidden="true">REASON</span>
+        <h2>家だけでなく、<br>家を買った後の暮らしまで。</h2>
+        <p class="lead2">理想の住まいに出会うことはゴールではなく、新しい暮らしのスタートです。プレシャスワンは、物件を売ることよりも「お客様が納得して、無理なく暮らし続けられるか」を大切にしています。</p>
+      </div>
+      <div class="rgrid">
+        <div class="rcard"><span class="n">1</span><h3>家を探す前に、まずは無理のない資金計画から。</h3><p>気に入った家を見つけてから住宅ローンや諸費用を知り、「やっぱり予算オーバーだった...」と家探しが振り出しに戻ってしまうケースは少なくありません。私たちは最初に家計やご希望を整理し、「いくら借りられるか」ではなく「将来の暮らしを楽しみながら無理なく返していけるか」を基準に予算の目安を明確にします。</p></div>
+        <div class="rcard"><span class="n">2</span><h3>今、買うべきではないときも正直にお伝えします。</h3><p>私たちが目指すのは、今すぐ契約していただくことではありません。ライフプランや返済計画に不安がある場合は、ファイナンシャルプランナーへの相談をご提案したり、「今は時期を待った方が安心です」と正直にお伝えしたりすることもあります。ご納得いただけるタイミングまで、焦らず一緒に考えます。</p></div>
+        <div class="rcard"><span class="n">3</span><h3>複数の住宅会社・選択肢から、中立に比較提案。</h3><p>特定の住宅や買い方に縛られず、お客様の「好き」と「暮らしやすさ」を軸に幅広い物件をご提案します。周辺の生活環境や地域の特徴まで踏まえながら、「デザイン建売にするか」「土地から探して注文住宅にするか」「中古・マンションも視野に入れるか」までフラットに比較できます。</p></div>
+        <div class="rcard"><span class="n">4</span><h3>不動産屋さんより気軽に。モザイクモール港北内の相談窓口。</h3><p>「いきなり不動産会社へ行くのは緊張する」という方でも立ち寄りやすいよう、センター北駅徒歩2分のモザイクモール港北4Fに店舗を構えています。お買い物のついでや、お子様の習い事の合間など、日常の延長線で気軽にご相談いただけます。</p></div>
+      </div>
+      <div class="cta-line"><span class="micro2">＼ まずは30分だけ話を聞いてみる、も大歓迎です ／</span><a class="cta2" href="#shop">住まい・資金計画について相談する<i aria-hidden="true">→</i></a></div>
+    </div>
+
+    <!-- 07 -->
+    <div class="sec" id="voice">
+      <div class="sel-head has-wm" style="margin:0 0 var(--s2)">
+        <span class="wm top" data-w="1" aria-hidden="true">VOICE</span>
+        <h2>「この家にしてよかった」の声には、<br>納得の理由があります。</h2>
+        <p class="lead2">実際にプレシャスワンを通じて住まいを選ばれたお客様の事例をご紹介します。</p>
+      </div>
+      <div class="vgrid">
+        <div class="vcard"><h3>横浜市・L様（建売購入事例）</h3><p>好みに合うデザインの建売住宅との出会いに加え、担当者の誠実で親身な対応が購入を後押しした事例。</p><a href="https://www.prcs-one.com/customer/299931/" target="_blank" rel="noopener">公式サイトで詳しく見る ↗</a></div>
+        <div class="vcard"><h3>横浜市都筑区・H様（購入事例）</h3><p>住宅のデザインや収納、庭の魅力に惹かれ、担当者の素早い対応と誠実さにも安心感を持たれた事例。</p><a href="https://www.prcs-one.com/customer/" target="_blank" rel="noopener">公式サイトで詳しく見る ↗</a></div>
+      </div>
+    </div>
+
+    <!-- 08 -->
+    <div class="sec" id="consult">
+      <div class="frame dk has-wm" style="min-height:0">
+        <span class="wm top" data-w="1" aria-hidden="true" style="color:rgba(255,255,255,.07)">CONSULT</span>
+        <h2 style="color:#fff">「家を買いたい」だけじゃない。<br>住まいに関すること、まとめてご相談ください。</h2>
+        <p style="color:#e7e2d9">デザイン建売を見てみて「やっぱり間取りから自由に作りたい」と感じた方も、今の住まいの売却や住み替えが絡む方も。プレシャスワンは住まい選びのあらゆる選択肢をワンストップでサポートします。</p>
+        <div class="cgrid" style="margin-top:var(--s2)">
+          <div class="ccard"><b>新築・分譲住宅</b><p>デザイン性と暮らしやすさを両立した住まい探し</p></div>
+          <div class="ccard"><b>注文住宅・土地探し</b><p>「建売か注文か迷っている」段階からの比較や、土地探し・家づくりのご相談</p></div>
+          <div class="ccard"><b>マンション・中古住宅</b><p>エリアや立地を優先した、戸建て以外の選択肢のご検討</p></div>
+          <div class="ccard"><b>不動産売却・査定</b><p>現在の住まいの価値把握や売却のご相談</p></div>
+          <div class="ccard"><b>住み替え</b><p>売却と購入のタイミング・資金計画をトータルでサポート</p></div>
+          <div class="ccard"><b>住宅ローン・資金計画</b><p>事前審査や無理のない返済計画・FP相談のご紹介</p></div>
+        </div>
+        <p style="color:#e7e2d9;margin:var(--s2) 0 0">「まだ何から決めるべきか分からない」という段階から、どうぞお気軽にお聞かせください。</p>
+        <div style="margin-top:var(--s2)"><span class="micro2" style="color:#e7e2d9">＼ 建売・注文・住み替え、どれが合うか整理するところから ／</span><a class="cta2 w" href="#shop">住まいの総合相談を予約する<i aria-hidden="true">→</i></a></div>
+      </div>
+    </div>
+
+    <!-- 09 -->
+    <div class="sec" id="shop">
+      <div class="shop-top frame has-wm">
+          <span class="wm top" data-w="1" aria-hidden="true">SHOP</span>
+          <h2>お買い物のついでに<br>寄れる、<br>住まいの相談窓口。</h2>
+      </div>
+
+      <div class="gal" aria-label="プレシャスワンの写真ギャラリー">
+        <div class="gh"><div><b>プレシャスワンの写真</b><br><span>横にスクロールして、ご覧いただけます。※仮のイメージ写真です。実際の店舗・接客の写真に差し替えます。</span></div><div class="gb"><button type="button" data-d="-1" aria-label="前へ">←</button><button type="button" data-d="1" aria-label="次へ">→</button></div></div>
+        <div class="gs" tabindex="0">
+          <figure><img src="p_cozy.jpg" alt="店内のイメージ（仮）"><figcaption>店内・相談スペース（仮）</figcaption></figure>
+          <figure><img src="p_living3.jpg" alt="ご相談風景のイメージ（仮）"><figcaption>ご相談の様子（仮）</figcaption></figure>
+          <figure><img src="p_kit.jpg" alt="物件見学のイメージ（仮）"><figcaption>物件見学（仮）</figcaption></figure>
+          <figure><img src="s2.jpg" alt="住まいのイメージ（仮）"><figcaption>住まいの空間（仮）</figcaption></figure>
+          <figure><img src="s4.jpg" alt="暮らしのイメージ（仮）"><figcaption>暮らしのイメージ（仮）</figcaption></figure>
+          <figure><img src="p_bed.jpg" alt="寝室のイメージ（仮）"><figcaption>空間の質感（仮）</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="shop">
+        <div class="frame sp2">
+          <div class="l"><p>家探しを始めるにも、まだ不動産会社へ行くのは少し気が引ける。そんな方でも、もっと気軽にご相談いただける場所でありたいと考えています。</p>
+          <p>プレシャスワンは、センター北駅から徒歩2分の<b>モザイクモール港北4F</b>にあります。週末のお買い物やご家族のお出かけ、お子様の習い事の送り迎えの合間など、「ちょっと話を聞いてみたい」と思ったタイミングで気軽にお立ち寄りください。<b>予約なしでのご来店も歓迎しています。</b>お待たせせずじっくりご相談されたい方は、事前の来店予約をご利用ください。</p></div>
+          <div class="r"><dl>
+            <dt>店舗名</dt><dd>いい家みつかるプレシャスワン株式会社</dd>
+            <dt>所在地</dt><dd>〒224-0003 神奈川県横浜市都筑区中川中央1丁目31-1<br>モザイクモール港北4F</dd>
+            <dt>アクセス</dt><dd>横浜市営地下鉄ブルーライン・グリーンライン「センター北駅」徒歩2分</dd>
+            <dt>営業時間</dt><dd>10:00〜20:00（定休日なし）</dd>
+            <dt>フリーダイヤル</dt><dd><a href="tel:0120054410" class="tel" style="font-family:var(--latin);font-weight:700;font-size:22px">0120-054-410</a></dd>
+          </dl>
+          <div class="sbtn"><a class="p" href="#shop">来店予約をする</a><a href="tel:0120054410">お電話で相談する</a></div>
+          <span class="micro2" style="margin-top:12px">＼ 当日のご予約・お買い物ついでのお立ち寄りもOK ／</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 10 -->
+    <div class="sec" id="flow">
+      <div class="wide has-wm plain">
+        <span class="wm top" data-w="1" aria-hidden="true">FLOW</span>
+        <h3>何から始めればいいか分からなくても、大丈夫。</h3>
+        <ol class="flow">
+          <li><b>初回相談</b><p>来店・お電話・見学。家探しのきっかけや、「こんな暮らしがしたい」というイメージ・ご不安をお聞かせください。</p></li>
+          <li><b>資金計画・予算の整理</b><p>家計や将来のライフプランを踏まえ、無理のない予算の目安を明確にします。</p></li>
+          <li><b>エリア・条件の整理</b><p>ご希望の街、好みのデザイン、建売・注文などの選択肢を一緒に整理します。</p></li>
+          <li><b>物件のご提案・おまとめ見学</b><p>気になる住まいを実物で比較し、空間や周辺環境を体感します。</p></li>
+          <li><b>お申し込み・ご契約・お引き渡し</b><p>すべてにご納得いただいたうえで、手続きからご入居まで伴走します。</p></li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="sec" id="faq">
+      <div class="wide has-wm faq">
+        <span class="wm top" data-w="1" aria-hidden="true">FAQ</span>
+        <h3>よくあるご質問</h3>
+        <details><summary>まだ家を買うか決めていませんが、相談や見学をしてもいいですか？</summary><p>もちろんです。購入時期や予算がまだ決まっていない段階から、ご希望の整理や「今の家賃と比べてどうなるか」といったご相談だけでも歓迎しています。</p></details>
+        <details><summary>見学や相談をしたら、しつこく営業されませんか？</summary><p>無理な営業や、購入を急かすことはいたしません。今すぐ購入すべきではないと判断した場合は正直にお伝えし、お客様のペースで納得いただけるまでサポートします。</p></details>
+        <details><summary>建売住宅と注文住宅、どちらが自分たちに合うか分かりません。</summary><p>ご予算、入居したい時期、デザインのこだわりなどをお伺いし、両方のメリット・デメリットを比較しながら最適な選択肢をご提案します。建売を見学した後に、土地探し・注文住宅のご相談へ切り替えることも可能です。</p></details>
+        <details><summary>1軒だけの見学や、複数物件をまとめて見学することはできますか？</summary><p>はい、1軒だけでも複数軒まとめてでもお申し込みいただけます。ご希望の物件に合わせて、担当スタッフが効率的な見学日程をご案内します。</p></details>
+        <details><summary>掲載されている物件以外にも紹介してもらえますか？</summary><p>はい。ご希望のエリア・予算・好みのテイストをお聞かせいただければ、掲載前の物件や取り扱い可能なデザイン住宅をご提案します。</p></details>
+        <details><summary>予約なしで店舗に行っても大丈夫ですか？子ども連れでも行けますか？</summary><p>予約なしでもお立ち寄りいただけますが、お待たせせずご案内できる事前予約もおすすめです。お子様連れでのご来店・見学も大歓迎です。</p></details>
+        <details><summary>住宅ローンや頭金に不安があります。相談できますか？</summary><p>物件探しより前の資金計画を大切にしています。住宅ローンの事前審査のサポートや、必要に応じてファイナンシャルプランナーへのご相談もご案内可能です。</p></details>
+      </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="sec">
+      <div class="close-box">
+        <h2>建売という言葉だけで、<br>理想の住まいを諦めない。</h2>
+        <p>実際に訪れてみると、写真には写りきらない、その家の魅力があります。「気になる物件を実際に見てみたい」「まずは自分たちに合う予算やエリアから整理したい」という方は、ぜひお気軽にご相談ください。</p>
+        <p>モザイクモール港北へのお買い物ついでに、これからの暮らしについてお話ししませんか？</p>
+        <div class="ctas"><a class="cta2" href="#shop">店舗での相談を予約する<i aria-hidden="true">→</i></a><a class="cta2 w" style="border:1px solid var(--fg)" href="tel:0120054410">お電話：<span style="font-family:var(--latin);font-size:20px">0120-054-410</span>（10:00〜20:00）<i aria-hidden="true">☎</i></a></div>
+        <span class="micro2">予約なしでのご来店も歓迎しています。</span>
+        <a class="back" href="#select">厳選物件一覧をもう一度見る ↑</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="ft" id="company">
+  <div class="wrap">
+    <b>いい家みつかるプレシャスワン株式会社</b>
+    <p>〒224-0003 神奈川県横浜市都筑区中川中央1丁目31-1 モザイクモール港北4F<br>センター北駅（横浜市営地下鉄ブルーライン）徒歩2分<br>営業時間：10:00〜20:00／定休日なし<br>フリーダイヤル：<a href="tel:0120054410">0120-054-410</a><br>宅地建物取引業免許：神奈川県知事 (2) 第30515号</p>
+    <div class="links"><a href="https://www.prcs-one.com/" target="_blank" rel="noopener">公式サイト ↗</a><a href="#company">会社概要</a><a href="#company">プライバシーポリシー</a></div>
+  </div>
+</footer>
+<div class="vbar" id="vbar"><span>見学候補<b id="vbn">0</b>件</span><a href="#visit">見学予約へ進む</a></div>
+
+
+<script>
+(function(){var s=[].slice.call(document.querySelectorAll("[data-slide]")),d=[].slice.call(document.querySelectorAll("[data-dot]")),i=0,t;
+function go(n){s[i].classList.remove("on");if(d[i])d[i].classList.remove("on");i=(n+s.length)%s.length;s[i].classList.add("on");if(d[i])d[i].classList.add("on")}
+function start(){t=setInterval(function(){go(i+1)},5500)}
+d.forEach(function(b,k){b.addEventListener("click",function(){clearInterval(t);go(k);start()})});
+if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))start();})();
+</script>
+<script>
+(function(){var h=document.querySelector(".fv h1");if(!h)return;var t1=h.querySelector(".t1"),t2=h.querySelector(".t2");
+function fit(){t1.style.display="inline-block";t1.style.fontSize="";var w2=t2.getBoundingClientRect().width,w1=t1.getBoundingClientRect().width,f=parseFloat(getComputedStyle(t1).fontSize);if(w1>0)t1.style.fontSize=(f*w2/w1)+"px";t1.style.display="block"}
+fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
+</script>
+<script>
+(function(){function fit(){[].forEach.call(document.querySelectorAll(".wm"),function(e){var p=e.parentNode,t=p.clientWidth*parseFloat(e.getAttribute("data-w")||1);e.style.fontSize="100px";var w=e.getBoundingClientRect().width;if(w>0)e.style.fontSize=(100*t/w)+"px";if(e.classList.contains("top")){var h=e.getBoundingClientRect().height;p.style.paddingTop=(24+h*.82)+"px"}})}
+fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
+</script>
+<script>
+(function(){
+var KEY="prcs_visit_list",sel=[];
+try{sel=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){sel=[]}
+var cards=[].slice.call(document.querySelectorAll(".pcard"));
+var ids=cards.map(function(c){return c.getAttribute("data-id")});
+sel=sel.filter(function(x){return ids.indexOf(x)>-1});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(e){}}
+function render(){
+ cards.forEach(function(c){var on=sel.indexOf(c.getAttribute("data-id"))>-1,b=c.querySelector(".tg");c.classList.toggle("sel-on",on);b.setAttribute("aria-pressed",on);b.textContent=on?"✓ 選択済み（解除する）":"＋ 見学候補に追加する"});
+ var n=sel.length;
+ [].forEach.call(document.querySelectorAll(".cnt"),function(e){e.textContent="("+n+")"});
+ document.getElementById("vn").textContent=n;document.getElementById("vbn").textContent=n;
+ document.getElementById("vbar").classList.toggle("show",n>0);
+ document.getElementById("vgo").classList.toggle("off",n===0);
+ document.getElementById("vempty").style.display=n?"none":"block";
+ var ul=document.getElementById("vlist");ul.innerHTML="";
+ sel.forEach(function(id){var c=document.querySelector('.pcard[data-id="'+id+'"]');var li=document.createElement("li");li.textContent=c.getAttribute("data-name");var x=document.createElement("button");x.type="button";x.setAttribute("aria-label","削除");x.textContent="×";x.onclick=function(){toggle(id)};li.appendChild(x);ul.appendChild(li)});
+}
+function toggle(id){var i=sel.indexOf(id);if(i>-1)sel.splice(i,1);else sel.push(id);save();render()}
+cards.forEach(function(c){c.querySelector(".tg").addEventListener("click",function(){toggle(c.getAttribute("data-id"))})});
+[].forEach.call(document.querySelectorAll(".tabs button"),function(b){b.addEventListener("click",function(){
+ [].forEach.call(document.querySelectorAll(".tabs button"),function(x){x.classList.toggle("on",x===b)});
+ var f=b.getAttribute("data-f"),shown=0;
+ cards.forEach(function(c){var ok=f==="all"||c.getAttribute("data-area")===f;c.hidden=!ok;if(ok)shown++});
+ document.getElementById("nodata").style.display=shown?"none":"block"})});
+[].forEach.call(document.querySelectorAll('a[href="#select"],a[href="#reason"],a[href="#consult"],a[href="#shop"]'),function(){});
+var hb=document.querySelector(".hb .btn.fill");if(hb)hb.setAttribute("href","#visit");
+render();
+})();
+</script>
+<script>
+(function(){
+var SEL=".stage h2,.stage h3,.close-box h2";
+function chars(el){var out=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n;
+ while(n=w.nextNode()){var t=n.nodeValue;for(var i=0;i<t.length;i++){if(/\s/.test(t[i]))continue;var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);var b=r.getBoundingClientRect();if(b.width>0)out.push({n:n,i:i,top:b.top,r:r})}}return out}
+function hasOrphan(el){var c=chars(el);if(c.length<3)return false;var lines=[],cur=null;
+ c.forEach(function(x){if(!cur||Math.abs(x.top-cur.top)>6){cur={top:x.top,items:[x]};lines.push(cur)}else cur.items.push(x)});
+ for(var k=1;k<lines.length;k++){var L=lines[k];if(L.items.length<=1){var a=lines[k-1].items[lines[k-1].items.length-1],b=L.items[0];
+  var rg=document.createRange();rg.setStart(a.n,a.i+1);rg.setEnd(b.n,b.i);if(!rg.cloneContents().querySelector("br"))return true}}return false}
+function fitOne(el){el.style.letterSpacing="";el.style.fontSize="";if(!hasOrphan(el))return;
+ var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),ls=parseFloat(cs.letterSpacing)||0,k;
+ for(k=1;k<=10;k++){el.style.letterSpacing=(ls-fs*0.012*k)+"px";if(!hasOrphan(el))return}
+ for(k=1;k<=7;k++){el.style.fontSize=(fs*(1-0.02*k))+"px";if(!hasOrphan(el))return}}
+function run(){var m=window.innerWidth<=700;[].forEach.call(document.querySelectorAll(SEL),function(el){if(m)fitOne(el);else{el.style.letterSpacing="";el.style.fontSize=""}})}
+var tm;function sched(){clearTimeout(tm);tm=setTimeout(run,80)}
+run();window.addEventListener("resize",sched);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run)})();
+</script>
+<script>
+(function(){var g=document.querySelector(".gal .gs");if(!g)return;[].forEach.call(document.querySelectorAll(".gal .gb button"),function(b){b.addEventListener("click",function(){g.scrollBy({left:parseInt(b.getAttribute("data-d"),10)*(g.clientWidth*0.8),behavior:"smooth"})})})})();
+</script>
+</body>
+</html>

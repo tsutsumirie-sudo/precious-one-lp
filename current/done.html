@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>受付完了｜プレシャスワン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body>
+<div id="hdr"></div>
+<main>
+<div class="wrap">
+  <div class="box done" style="padding:80px 24px">
+    <div class="ico" aria-hidden="true">✓</div>
+    <h2 id="dh" style="color:var(--ac)">受付が完了しました</h2>
+    <p id="d1">お申し込みありがとうございます。内容を確認のうえ、担当スタッフよりご連絡いたします。</p>
+    <p class="notice" style="text-align:left;max-width:640px;margin:0 auto var(--s1)">この画面は「受付完了」です。見学・来店の日時は、まだ確定していません。担当スタッフが、販売状況やご希望を確認し、日程をご案内します。</p>
+    <p class="note" style="text-align:left">※デザイン確認用の見本画面です。実際の受付には、つながっていません。</p>
+    <div class="ctarow" style="justify-content:center"><a class="cta2" href="index.html">TOPページへ戻る<i aria-hidden="true">→</i></a><a class="cta2 soft" href="list.html">厳選物件一覧へ戻る<i aria-hidden="true">→</i></a></div>
+  </div>
+</div>
+</main>
+<div id="ftr"></div>
+<script src="sub.js"></script>
+<script>
+(function(){var d=null;try{d=JSON.parse(sessionStorage.getItem("prcs_done")||"null")}catch(e){}
+if(d&&d.t==="visit"){document.getElementById("dh").textContent="見学希望の受付が完了しました";document.getElementById("d1").textContent="対象の物件は"+d.n+"件です。担当スタッフが、見学ルートと日程を確認して、ご連絡いたします。"}
+if(d&&d.t==="store"){document.getElementById("dh").textContent="来店予約の受付が完了しました"}})();
+</script>
+</body>
+</html>

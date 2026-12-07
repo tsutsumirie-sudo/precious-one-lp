@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>プレシャスワン LP 案A 高級感</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@300;400;500&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* 案A：白ベースに、深緑・エンジ・黄土色の3色で引き締める。細い明朝体と細線、大きな写真 */
+:root{
+  --bg:#ffffff; --bg2:#f4f2ec; --fg:#1b1a18; --mute:#5a564e; --line:rgba(27,26,24,.14);
+  --green:#1f4a3a; --green2:#173a2d; --engi:#7a2430; --ochre:#b58a3c;
+  --s1:24px; --s2:48px; --s3:96px; --s4:140px;
+  --serif:"Shippori Mincho","Noto Serif JP","Hiragino Mincho ProN",serif;
+  --sans:"Noto Sans JP","Hiragino Sans",sans-serif;
+  --latin:"Cormorant Garamond","Times New Roman",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:400;line-height:2.25;letter-spacing:.08em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:60}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:32px;height:76px}
+.logo img{height:44px;width:auto}
+.nav{display:flex;gap:30px;margin-left:auto;font-size:14px;letter-spacing:.14em}
+.nav a{padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
+.nav a:hover{color:var(--engi);border-color:var(--engi)}
+.hb{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:12px;letter-spacing:.14em;padding:11px 20px;border:1px solid var(--green);color:var(--green);transition:background .3s,color .3s,border-color .3s;white-space:nowrap}
+.btn:hover{background:var(--green);color:#fff}
+.btn.fill{background:var(--green);color:#fff}
+.btn.fill:hover{background:var(--engi);border-color:var(--engi)}
+.cnt{font-family:var(--latin);font-size:15px;letter-spacing:.04em}
+
+/* hero：写真は暗めにして、文字を読みやすく */
+.fv{position:relative;min-height:max(600px,min(calc(100svh - 76px),780px));display:flex;align-items:flex-end;overflow:hidden;background:#10231c;color:#fff}
+.fv .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.6s ease,transform 7s ease-out}
+.fv .slides img.on{opacity:1;transform:scale(1)}
+.dots{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:36px;z-index:3;display:flex;gap:10px}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:1px solid #fff;background:transparent;cursor:pointer}
+.dots button.on{background:#fff}
+.fv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,26,20,.7) 0%,rgba(10,26,20,.3) 55%,rgba(10,26,20,.32) 100%),linear-gradient(0deg,rgba(10,26,20,.7),transparent 58%)}
+.fv .wrap{position:relative;z-index:2;width:100%;padding-top:80px;padding-bottom:64px}
+.fv-r{max-width:560px}
+@media (min-width:1000px){.fv{align-items:stretch}.fv .wrap{align-items:stretch}.fv-l{align-self:start}.fv-r{align-self:end}}
+.fv .sub,.fv .lead,.cn p.close{text-wrap:pretty}
+.eyebrow{display:flex;align-items:center;font-size:13px;letter-spacing:.2em;color:#ecd08e;margin:0 0 var(--s1)}
+.fv h1{font-family:var(--serif);font-weight:500;font-size:min(82px,max(6.7vw,34px),calc((100vw - 40px)/9));white-space:nowrap;line-height:1.5;letter-spacing:.08em;margin:0 0 var(--s2);text-wrap:balance}
+.fv .sub{font-family:var(--serif);font-size:clamp(16px,1.5vw,18px);line-height:2.2;margin:0 0 var(--s1);letter-spacing:.12em}
+.fv .lead{line-height:2.2;font-size:14px;color:rgba(255,255,255,.94);margin:0 0 var(--s2)}
+.micro{display:block;font-size:13px;letter-spacing:.14em;color:rgba(255,255,255,.88);margin-bottom:14px}
+.fv .btn{padding:18px 36px;font-size:14px;background:var(--engi);border-color:var(--engi);color:#fff}
+.fv .btn:hover{background:#fff;color:var(--engi);border-color:#fff}
+@media (min-width:1000px){.fv .wrap{display:grid;grid-template-columns:8fr 4fr;gap:48px}.fv h1{margin-bottom:0}.fv .eyebrow{margin-bottom:var(--s1)}}
+.scroll{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:40px;z-index:2;font-family:var(--latin);font-size:13px;letter-spacing:.3em;writing-mode:vertical-rl;color:#fff}
+.scroll::after{content:"";display:block;width:1px;height:64px;background:var(--ochre);margin:14px auto 0}
+
+/* concept */
+.cn{position:relative;padding:var(--s4) 0 0;background:var(--bg);overflow:hidden}
+.cn .wm{font-family:var(--latin);font-weight:500;font-size:min(14vw,200px);line-height:1;letter-spacing:.04em;color:rgba(31,74,58,.06);white-space:nowrap;margin:0 0 var(--s2);user-select:none}
+.cn .wrap{position:relative}
+.cn-g{display:flex;flex-direction:column;gap:var(--s2)}
+.cn .top{display:grid;grid-template-columns:1fr;gap:var(--s2)}
+.cn .topimg{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:60% center}
+.cn .topt h2{margin-bottom:var(--s2)}
+.cn .topt p{margin:0;max-width:640px}
+@media (min-width:980px){
+  .cn .top{grid-template-columns:5.6fr 6.4fr;gap:72px;align-items:center}
+  .cn .topimg{order:2;aspect-ratio:4/3;object-position:72% center}
+  .cn-g>.pain,.cn-g>.sol{width:max(60vw,640px);max-width:100%;margin-left:auto;margin-right:auto}
+}
+.label{display:flex;align-items:center;font-family:var(--latin);font-weight:600;font-size:14px;letter-spacing:.3em;color:var(--engi);margin:0 0 22px}
+.cn h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.3vw,55px);line-height:1.65;letter-spacing:.08em;margin:0 0 var(--s2);text-wrap:balance;color:var(--engi)}
+.close .em{white-space:nowrap}
+.cn .em{font-size:1.3em;color:var(--engi);line-height:1.7}
+.cn p{margin:0 0 var(--s1);font-size:16px;line-height:2.3}
+.pain{list-style:none;margin:0;padding:52px 56px 48px;background:linear-gradient(rgba(28,31,33,.82),rgba(28,31,33,.88)),url(p_ext2.jpg) center/cover;color:#fff;display:grid;grid-template-columns:1fr;gap:28px}
+.pain li{position:relative;padding-left:40px;font-size:16px;line-height:2.2;color:rgba(255,255,255,.96)}
+.pain li::before{content:"";position:absolute;left:0;top:.42em;width:24px;height:24px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.5' y='1.5' width='21' height='21' fill='none' stroke='%23d9b673' stroke-width='1.8'/%3E%3Cpath d='M6.5 12.5l3.8 3.8 7.2-8' fill='none' stroke='%23d9b673' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.sol{position:relative;background:linear-gradient(rgba(31,74,58,.93),rgba(31,74,58,.9)),url(p_kit.jpg) center/cover;color:#fff;padding:56px 56px 52px;margin:0;display:grid;grid-template-columns:1fr;gap:var(--s1)}
+.sol::before{content:"";position:absolute;left:50%;top:calc(var(--s2) / -2 - 12px);width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-top:24px solid var(--engi);transform:translateX(-50%)}
+.sol::after{content:"”";position:absolute;right:28px;top:-6px;font-family:var(--serif);font-size:120px;line-height:1;color:rgba(255,255,255,.12)}
+.sol strong{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(20px,2.1vw,26px);line-height:2.1;letter-spacing:.12em;margin:0;color:#fff}
+.cn .sol .em{color:#ecd08e}
+.cn .sol p{color:rgba(255,255,255,.92);font-size:15px;line-height:2.3;margin:0}
+.cn p.close{font-family:var(--serif);font-size:clamp(18px,2vw,24px);line-height:2.4;letter-spacing:.12em;text-align:center;max-width:920px;margin:var(--s3) auto 0}
+.band{margin-top:var(--s3);height:clamp(220px,30vw,420px);overflow:hidden}
+.band img{width:100%;height:100%;object-fit:cover}
+
+/* comparison */
+.cmp{margin-top:var(--s3);padding-bottom:var(--s3)}
+.cmp h3{font-family:var(--serif);font-weight:500;font-size:clamp(20px,2.2vw,26px);letter-spacing:.14em;margin:0 0 var(--s2);color:var(--green2)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;min-width:780px;border-collapse:collapse;font-size:15px}
+th,td{padding:22px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.7}
+thead th{font-weight:500;color:var(--mute);font-size:13px;letter-spacing:.16em;border-bottom:1px solid var(--fg)}
+tbody th{font-weight:500;font-family:var(--serif);letter-spacing:.1em;width:20%;white-space:nowrap}
+td.hl{background:rgba(31,74,58,.07)}
+thead th.hl{background:var(--green);color:#fff;border-bottom:3px solid var(--ochre)}
+td .m{font-family:var(--latin);font-weight:600;font-size:20px;color:var(--engi);margin-right:8px}
+td .d{font-family:var(--latin);font-size:20px;color:#a7a39a;margin-right:8px}
+
+.next{padding:56px 0 130px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:13px;letter-spacing:.16em;background:var(--bg2)}
+
+/* switcher */
+.sw{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;gap:2px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 6px 24px rgba(0,0,0,.25);font:500 12px/1 "Noto Sans JP",sans-serif;letter-spacing:.04em}
+.sw{max-width:calc(100vw - 16px);overflow-x:auto}
+.sw a{padding:10px 12px;border-radius:999px;color:#222;white-space:nowrap}
+.sw a.on{background:var(--green);color:#fff}
+
+@media (max-width:980px){
+  .nav{display:none}
+  .hd .wrap{gap:12px}
+  .hb{margin-left:auto}
+}
+@media (max-width:620px){
+  .hb .btn:not(.tel){display:none}
+  .logo img{height:38px}
+  .fv{min-height:640px}
+  .fv .wrap{padding-bottom:56px}
+  .scroll{display:none}
+  :root{--s3:64px;--s4:96px}
+  .sol{padding:40px 24px 36px}
+  .pain{padding:36px 24px;gap:28px}
+  .sw a{padding:10px 8px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+a:focus-visible{outline:2px solid var(--engi);outline-offset:3px}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="いい家みつかるプレシャスワン"><img src="logo.jpg" alt="いい家みつかるプレシャスワン"></a>
+    <nav class="nav" aria-label="メインメニュー">
+      <a href="#select">厳選物件</a><a href="#reason">選ばれる理由</a><a href="#consult">住まいの相談</a><a href="#shop">店舗・アクセス</a>
+    </nav>
+    <div class="hb">
+      <a class="btn fill" href="#select">見学予約 <span class="cnt">(0)</span></a>
+      <a class="btn" href="#shop">来店予約</a>
+      <a class="btn tel" href="tel:0120054410">電話相談</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="fv" aria-label="ファーストビュー">
+  <div class="slides">
+    <img data-slide src="p_fv_a.jpg" alt="夕暮れに明かりの灯る住宅（仮のイメージ写真）" class="on">
+    <img data-slide src="p_ext2.jpg" alt="白い外壁の住宅（仮のイメージ写真）">
+    <img data-slide src="p_fv_b.jpg" alt="木と黒の外壁の住宅（仮のイメージ写真）">
+    <img data-slide src="p_s4.jpg" alt="夕暮れの切妻屋根の住宅（仮のイメージ写真）">
+    <img data-slide src="p_s5.jpg" alt="白い外壁のバルコニーのある住宅（仮のイメージ写真）">
+  </div>
+  <div class="dots"><button type="button" data-dot aria-label="写真1" class="on"></button><button type="button" data-dot aria-label="写真2"></button><button type="button" data-dot aria-label="写真3"></button><button type="button" data-dot aria-label="写真4"></button><button type="button" data-dot aria-label="写真5"></button></div>
+  <div class="wrap">
+    <div class="fv-l">
+    <p class="eyebrow">横浜・川崎・町田・湘南エリアを中心に厳選</p>
+    <h1>建売っぽくない、<br>建売住宅を<br>集めました。</h1>
+    </div>
+    <div class="fv-r">
+    <p class="sub">見た目も、居心地も。<br>まるで注文住宅のようなデザインを、建売住宅という選択肢で。<br>完成済みならではの安心・価格バランスを両立。</p>
+    <p class="lead">ひと目で惹かれる外観。光が差し込む開放的なリビング。<br>プレシャスワンが扱う物件の中から、「こんな家に住みたい」と思える建売住宅だけを集めました。</p>
+    <span class="micro">＼ まずは気になるエリアの物件をチェック ／</span>
+    <a class="btn" href="#select">厳選されたデザイン建売を見る</a>
+    </div>
+  </div>
+</section>
+
+<section class="cn" id="concept">
+  <div class="wrap">
+    <div class="wm" aria-hidden="true">CONCEPT</div>
+    <div class="cn-g">
+      <div class="top">
+        <img class="topimg" src="p_int_a.jpg" alt="光の入るリビングの室内（仮のイメージ写真）">
+        <div class="topt">
+          <h2>建売だからって、<br>こだわりを<br>諦めない。</h2>
+          <p>せっかく家を買うなら、心から「好き」と思える家に住みたい！<br>でも、いざ探し始めると、こんな壁にぶつかりませんか？</p>
+        </div>
+      </div>
+      <ul class="pain">
+          <li>建売住宅は外観も間取りも似たり寄ったりで、ピンとこない。</li>
+          <li>注文住宅に憧れるけれど、土地探しや打ち合わせの手間、入居までの時間、予算オーバーが不安。</li>
+          <li>おしゃれなだけでなく、家事のしやすさや収納など毎日の暮らしやすさも譲れない。</li>
+          <li>家を買った後も、旅行や趣味、子どもの教育資金にゆとりを残したい。</li>
+        </ul>
+      <div class="sol">
+        <strong>そんな方に知ってほしいのが、<br><span class="em">「建売っぽくない、<br>建売住宅」</span>という選択肢です。</strong>
+        <p>注文住宅のような外観や空間のこだわりを持ちながら、土地探しや何ヶ月もの打ち合わせは不要。完成済みの住まいなら、写真や図面だけでは分からない空間の広がりや光の入り方、素材の質感も、購入前にご自身の目で直接確かめられます。</p>
+      </div>
+    </div>
+    <p class="close">注文住宅だけが、こだわりのある家を手に入れる方法ではありません。<br>あなたの<span class="em">「こんな家に住みたい」</span>を、まずは<span class="em">建売住宅から</span>探してみませんか？</p>
+  </div>
+
+  <div class="band"><img src="p_s4.jpg" alt="夕暮れの切妻屋根の住宅（仮のイメージ写真）"></div>
+
+  <div class="wrap">
+    <div class="cmp">
+      <h3>3つの選択肢を比べると</h3>
+      <div class="tw" tabindex="0" role="region" aria-label="住宅の比較表">
+        <table>
+          <thead><tr><th scope="col">比較項目</th><th scope="col" class="hl">厳選デザイン建売（本特集）</th><th scope="col">注文住宅</th><th scope="col">一般的な建売住宅</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">デザイン・個性</th><td class="hl"><span class="m">◎</span>注文住宅のような設計・意匠</td><td><span class="m">◎</span>自由に設計できる</td><td><span class="d">△</span>画一的な物件が多い</td></tr>
+            <tr><th scope="row">予算の分かりやすさ</th><td class="hl"><span class="m">◎</span>総額が明確で資金計画が立てやすい</td><td><span class="d">△</span>追加費用で膨らみやすい</td><td><span class="m">◎</span>総額が明確</td></tr>
+            <tr><th scope="row">入居までの手間・時間</th><td class="hl"><span class="m">◎</span>比較的スムーズに入居可能</td><td><span class="d">△</span>土地探し〜打ち合わせが長い</td><td><span class="m">◎</span>比較的スムーズ</td></tr>
+            <tr><th scope="row">実物の確認</th><td class="hl"><span class="m">◎</span>実際の空間・質感を体感して選べる</td><td><span class="d">△</span>完成まで実物を見られない</td><td><span class="m">◎</span>現地で広さや光を確認できる</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="select"></div>
+</main>
+
+<nav class="sw" aria-label="方向性の切り替え">
+  <a href="index.html">一覧</a><a class="on" href="a.html">A 高級感</a><a href="b.html">B おしゃれ</a><a href="c.html">C 親しみやすさ</a>
+</nav>
+<script>
+(function(){var s=[].slice.call(document.querySelectorAll("[data-slide]")),d=[].slice.call(document.querySelectorAll("[data-dot]")),i=0,t;
+function go(n){s[i].classList.remove("on");if(d[i])d[i].classList.remove("on");i=(n+s.length)%s.length;s[i].classList.add("on");if(d[i])d[i].classList.add("on")}
+function start(){t=setInterval(function(){go(i+1)},5500)}
+d.forEach(function(b,k){b.addEventListener("click",function(){clearInterval(t);go(k);start()})});
+if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))start();})();
+</script>
+</body>
+</html>
