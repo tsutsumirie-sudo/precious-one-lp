@@ -232,15 +232,16 @@ ul.pts li{padding:3px 0;line-height:1.7}
 
 /* 詳細ギャラリー：中央のサムネイルと大きな写真を連動 */
 .property-gallery{width:100%;min-width:0;display:grid;grid-template-rows:minmax(320px,1fr) auto;gap:8px}
-.gallery-main{position:relative;min-width:0;overflow:hidden;background:#fff;touch-action:pan-y}
-.gallery-large{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.gallery-thumbs{position:relative;display:flex;gap:8px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.gallery-main{position:relative;min-width:0;overflow:hidden;background:transparent;touch-action:pan-y}
+.gallery-large{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gallery-thumbs{position:relative;display:flex;gap:8px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
 .gallery-thumbs::before,.gallery-thumbs::after{content:"";flex:0 0 calc((100% - 16px)/3)}
-.gallery-thumb{flex:0 0 calc((100% - 16px)/3);scroll-snap-align:center;position:relative;display:block;padding:0;border:3px solid transparent;background:#fff;aspect-ratio:4/3;cursor:pointer;overflow:hidden;min-width:0}
+.gallery-thumb{flex:0 0 calc((100% - 16px)/3);scroll-snap-align:center;position:relative;display:block;padding:0;border:0;background:transparent;aspect-ratio:4/3;cursor:pointer;overflow:hidden;min-width:0}
 .gallery-thumb img{display:block;width:100%;height:100%;object-fit:cover}
-.gallery-thumb[aria-pressed="true"]{border-color:var(--ac)}
+.gallery-thumb[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ac)}
+.gallery-thumbs::-webkit-scrollbar{display:none}
 .gallery-thumb:focus-visible,.gallery-arrow:focus-visible{outline:3px solid var(--ac2);outline-offset:-3px}
-.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:1;width:40px;height:48px;padding:0;border:0;background:rgba(255,255,255,.9);color:#222;font-size:32px;line-height:1;cursor:pointer}
+.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:1;width:40px;height:48px;padding:0;border:0;background:transparent;color:#fff;text-shadow:none;font-size:32px;line-height:1;cursor:pointer}
 .gallery-arrow[hidden]{display:none}.gallery-prev{left:8px}.gallery-next{right:8px}
 .gallery-count{position:absolute;bottom:8px;right:8px;background:rgba(255,255,255,.9);padding:2px 10px;font-size:13px;color:#333}
 .property-gallery:has(.gallery-empty){grid-template-rows:minmax(320px,1fr)}
@@ -252,3 +253,23 @@ ul.pts li{padding:3px 0;line-height:1.7}
 /* 区画図は切り抜かず全体を表示 */
 .pcard .ph.has-diagram{background:#fff}
 .pcard .ph.has-photo.has-diagram img{object-fit:contain;padding:12px;box-sizing:border-box}
+
+/* 写真切り替え矢印はサムネイル列の両端に固定 */
+.gallery-rail{position:relative;min-width:0;padding:0}
+.gallery-rail .gallery-arrow{width:30px;height:72px;font-size:48px}
+.gallery-rail .gallery-prev{left:0}
+.gallery-rail .gallery-next{right:0}
+
+/* 詳細リンクをカード全体へ広げ、候補ボタンは独立して操作 */
+.pcard{position:relative;isolation:isolate}
+.pcard .card-detail-link::after{content:"";position:absolute;inset:0;z-index:3;cursor:pointer}
+.pcard .tg{position:relative;z-index:4}
+.pcard .card-detail-link:focus-visible::after{outline:3px solid var(--ac2);outline-offset:-3px;border-radius:inherit}
+
+/* 表示位置：丸い点、選択中は横長の丸 */
+.gallery-pagination{position:absolute;bottom:8px;right:8px;display:flex;align-items:center;justify-content:center;gap:1.4px;padding:0;background:transparent;box-sizing:border-box}
+.gallery-dot{display:flex;align-items:center;justify-content:center;flex:0 1 12px;min-width:7px;width:12px;height:24px;padding:0;border:0;background:transparent;cursor:pointer}
+.gallery-dot::before{content:"";display:block;width:7px;height:7px;box-sizing:border-box;border:0;border-radius:999px;background:rgba(255,255,255,.5);box-shadow:none}
+.gallery-dot[aria-current="true"]{flex:0 0 30px;width:30px}
+.gallery-dot[aria-current="true"]::before{width:24px;height:7px;background:rgba(255,255,255,.8)}
+.gallery-dot:focus-visible{outline:2px solid var(--ac2);outline-offset:1px;border-radius:12px}

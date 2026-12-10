@@ -3,15 +3,17 @@
 window.mountPropertyGallery=function(root,photos,name){
  photos=photos||[];root.className='property-gallery';root.setAttribute('aria-label',name+'の写真ギャラリー');
  if(!photos.length){var empty=document.createElement('div');empty.className='ph gallery-empty';root.appendChild(empty);return;}
- var active=0,main=document.createElement('div'),large=document.createElement('img'),prev=document.createElement('button'),next=document.createElement('button'),counter=document.createElement('span'),strip=document.createElement('div');
+ var active=0,main=document.createElement('div'),large=document.createElement('img'),prev=document.createElement('button'),next=document.createElement('button'),counter=document.createElement('div'),strip=document.createElement('div'),rail=document.createElement('div');
+ rail.className='gallery-rail';
  main.className='gallery-main';large.className='gallery-large';large.decoding='async';main.appendChild(large);
- function arrow(button,label,text,step){button.type='button';button.className='gallery-arrow '+(step<0?'gallery-prev':'gallery-next');button.setAttribute('aria-label',label);button.textContent=text;button.hidden=photos.length<2;button.addEventListener('click',function(){show(active+step)});main.appendChild(button)}
- arrow(prev,'前の写真','‹',-1);arrow(next,'次の写真','›',1);counter.className='gallery-count';counter.setAttribute('aria-live','polite');main.appendChild(counter);
- strip.className='gallery-thumbs';strip.setAttribute('aria-label','写真を選択');root.appendChild(main);root.appendChild(strip);
+ function arrow(button,label,text,step){button.type='button';button.className='gallery-arrow '+(step<0?'gallery-prev':'gallery-next');button.setAttribute('aria-label',label);button.textContent=text;button.hidden=photos.length<2;button.addEventListener('click',function(){show(active+step)});rail.appendChild(button)}
+ arrow(prev,'前の写真','‹',-1);arrow(next,'次の写真','›',1);counter.className='gallery-pagination';counter.setAttribute('role','group');counter.setAttribute('aria-label','写真の表示位置');main.appendChild(counter);
+ var dots=photos.slice(0,5).map(function(photo,index){var dot=document.createElement('button');dot.type='button';dot.className='gallery-dot';dot.setAttribute('aria-label',(index+1)+'枚目の写真を表示');dot.addEventListener('click',function(){show(dot.photoIndex)});counter.appendChild(dot);return dot});
+ strip.className='gallery-thumbs';strip.setAttribute('aria-label','写真を選択');root.appendChild(main);rail.appendChild(strip);root.appendChild(rail);
  var thumbs=[],frame=0;
  photos.forEach(function(photo,index){var b=document.createElement('button'),im=document.createElement('img');b.type='button';b.className='gallery-thumb';b.setAttribute('aria-label',(index+1)+'枚目：'+(photo.alt||name));im.alt='';im.src=photo.image;im.loading='lazy';im.decoding='async';b.appendChild(im);b.addEventListener('click',function(){show(index)});strip.appendChild(b);thumbs.push(b)});
  function paint(index){
-  active=index;var photo=photos[active];large.src=photo.image;large.alt=photo.alt||name+'の写真';counter.textContent=(active+1)+' / '+photos.length;
+  active=index;var photo=photos[active];large.src=photo.image;large.alt=photo.alt||name+'の写真';var dotStart=Math.max(0,Math.min(active-2,photos.length-dots.length));dots.forEach(function(dot,i){dot.photoIndex=dotStart+i;dot.setAttribute('aria-label',(dot.photoIndex+1)+'枚目の写真を表示');dot.setAttribute('aria-current',dot.photoIndex===active?'true':'false')});
   thumbs.forEach(function(b,i){b.setAttribute('aria-pressed',String(i===active))});
  }
  function centerOffset(index){var box=strip.getBoundingClientRect(),thumb=thumbs[index].getBoundingClientRect();return strip.scrollLeft+thumb.left-box.left+thumb.width/2-strip.clientWidth/2;}

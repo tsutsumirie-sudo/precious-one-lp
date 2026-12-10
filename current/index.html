@@ -1090,6 +1090,12 @@ body{background:#46413b}
 /* エリア絞り込み：hidden のカードは表示しない */
 .pcard[hidden]{display:none!important}
 .pcard .cover-temporary{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(255,255,255,.95);color:#333;padding:3px 12px;font-size:14px;font-weight:700;letter-spacing:normal;line-height:1.6}
+
+/* 詳細リンクをカード全体へ広げ、候補ボタンは独立して操作 */
+.pcard{position:relative;isolation:isolate}
+.pcard .card-detail-link::after{content:"";position:absolute;inset:0;z-index:3;cursor:pointer}
+.pcard .tg{position:relative;z-index:4}
+.pcard .card-detail-link:focus-visible::after{outline:3px solid var(--ac2);outline-offset:-3px;border-radius:inherit}
 </style>
 </head>
 <body>
@@ -1225,7 +1231,7 @@ body{background:#46413b}
             <tr><th>土地面積</th><td>230.18㎡</td></tr>
           </tbody></table>
           <ul class="pts"><li><b>#01</b>LDK39.5帖</li><li><b>#02</b>ルーフバルコニー33.88帖</li><li><b>#03</b>シューズクローゼット・WIC</li></ul>
-          <div class="bt"><a href="detail.html#p1">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
+          <div class="bt"><a class="card-detail-link" href="detail.html#p1">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
         </div>
       </article>
       <article class="pcard" data-area="yokohama" data-id="p2" data-name="菊名5丁目">
@@ -1241,7 +1247,7 @@ body{background:#46413b}
             <tr><th>土地面積</th><td>155.11㎡</td></tr>
           </tbody></table>
           <ul class="pts"><li><b>#01</b>LDK28.59帖</li><li><b>#02</b>開放的な鉄骨階段</li><li><b>#03</b>駐車スペース2台</li></ul>
-          <div class="bt"><a href="detail.html#p2">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
+          <div class="bt"><a class="card-detail-link" href="detail.html#p2">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
         </div>
       </article>
       <article class="pcard" data-area="kawasaki" data-id="p3" data-name="片平4丁目 2号棟">
@@ -1257,7 +1263,7 @@ body{background:#46413b}
             <tr><th>土地面積</th><td>132.80㎡</td></tr>
           </tbody></table>
           <ul class="pts"><li><b>#01</b>LDK18.7帖・3面採光</li><li><b>#02</b>シューズインクローゼット</li><li><b>#03</b>水回りの動線良好</li></ul>
-          <div class="bt"><a href="detail.html#p3">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
+          <div class="bt"><a class="card-detail-link" href="detail.html#p3">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
         </div>
       </article>
       <article class="pcard" data-area="machida" data-id="p4" data-name="山崎町 2号棟">
@@ -1273,7 +1279,7 @@ body{background:#46413b}
             <tr><th>土地面積</th><td>125.31㎡</td></tr>
           </tbody></table>
           <ul class="pts"><li><b>#01</b>LDK19.27帖</li><li><b>#02</b>太陽光発電・蓄電システム</li><li><b>#03</b>SIC・2階水回り</li></ul>
-          <div class="bt"><a href="detail.html#p4">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
+          <div class="bt"><a class="card-detail-link" href="detail.html#p4">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
         </div>
       </article>
       <article class="pcard" data-area="shonan" data-id="p5" data-name="片瀬5丁目">
@@ -1289,7 +1295,7 @@ body{background:#46413b}
             <tr><th>土地面積</th><td>172.28㎡</td></tr>
           </tbody></table>
           <ul class="pts"><li><b>#01</b>駐車3台可</li><li><b>#02</b>ガス衣類乾燥機「乾太くん」</li><li><b>#03</b>タッチレス水栓・浴室TV</li></ul>
-          <div class="bt"><a href="detail.html#p5">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
+          <div class="bt"><a class="card-detail-link" href="detail.html#p5">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
         </div>
       </article>
       <article class="pcard" data-area="shonan" data-id="p6" data-name="長谷1丁目">
@@ -1305,7 +1311,7 @@ body{background:#46413b}
             <tr><th>土地面積</th><td>351.49㎡</td></tr>
           </tbody></table>
           <ul class="pts"><li><b>#01</b>敷地351.49㎡</li><li><b>#02</b>木の軒天と開放的な空間</li><li><b>#03</b>駐車場あり</li></ul>
-          <div class="bt"><a href="detail.html#p6">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
+          <div class="bt"><a class="card-detail-link" href="detail.html#p6">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
         </div>
       </article>
       </div>
