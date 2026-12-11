@@ -273,3 +273,7 @@ ul.pts li{padding:3px 0;line-height:1.7}
 .gallery-dot[aria-current="true"]{flex:0 0 30px;width:30px}
 .gallery-dot[aria-current="true"]::before{width:24px;height:7px;background:rgba(255,255,255,.8)}
 .gallery-dot:focus-visible{outline:2px solid var(--ac2);outline-offset:1px;border-radius:12px}
+
+/* 物件カードの札：種別（新築戸建・土地）＋状態（完成済・建築中・建築条件なし） */
+.pcard .st .st-kind{display:inline-block;margin:-2px 10px -2px -12px;padding:2px 10px 2px 12px;background:#fff;color:#2b1d05;font-weight:700}
+.pcard .st.st-land{background:#ffae02;color:#2b1d05!important}

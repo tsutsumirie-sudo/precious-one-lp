@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>物件詳細｜プレシャスワン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body>
+<div id="hdr"></div>
+<main>
+<div class="wrap">
+  <p class="crumb"><a href="index.html">TOP</a>　/　<a href="list.html" id="back1">厳選物件一覧</a>　/　<span id="crumbn">物件</span></p>
+  <div class="head"><span class="wm" data-w="1" aria-hidden="true">DETAIL</span>
+    <h1 id="dt">物件のキャッチコピーが入ります</h1>
+    <p id="dl">所在地が入ります。物件の魅力・デザイン・空間・暮らしの説明が入ります。</p>
+  </div>
+  <div class="dgrid detail-top">
+    <div class="detail-photos">
+      <div id="property-gallery"></div>
+    </div>
+    <aside class="dside">
+      <div class="box" style="margin:0">
+        <table class="spec"><tbody>
+          <tr><th>販売価格</th><td class="pr">—</td></tr>
+          <tr><th>間取り</th><td>—</td></tr>
+          <tr><th>建物面積</th><td>—</td></tr>
+          <tr><th>土地面積</th><td>—</td></tr>
+          <tr><th>販売状況</th><td>—</td></tr>
+        </tbody></table>
+        <div class="act" style="display:grid;gap:8px;margin-top:var(--s1)">
+          <button type="button" id="tg" style="background:var(--ac-soft);color:var(--ac2)">＋ 見学候補に追加する</button>
+          <a id="go" href="visit.html" style="background:var(--ac);color:#fff">見学予約へ進む（<span class="vn">0</span>件）</a>
+          <a href="list.html" id="back2">物件一覧へ戻る</a>
+        </div>
+        <p class="note" style="margin:12px 0 0">1件だけ見学したい場合も、その物件を候補に追加して、見学予約へ進みます。</p>
+      </div>
+    </aside>
+  </div>
+      <div class="ph plan" id="drawing" role="group" aria-label="図面"></div>
+      <p class="note" style="margin-top:8px;color:#5a564e">※写真・図面はご提供資料および掲載元の物件情報に基づきます。完成予想パースは実際と異なる場合があります。</p>
+
+  <div class="box" style="margin-top:var(--s1)">
+    <h2>物件概要</h2>
+    <table class="spec"><tbody>
+      <tr><th>所在地</th><td>—</td></tr><tr><th>交通</th><td>—</td></tr><tr><th>周辺環境</th><td>—</td></tr>
+      <tr><th>構造・規模</th><td>—</td></tr><tr><th>引渡し時期</th><td>—</td></tr><tr><th>販売条件</th><td>—</td></tr><tr><th>取引態様</th><td>—</td></tr>
+    </tbody></table>
+  </div>
+  <div class="box">
+    <h2>ほかの厳選物件</h2>
+    <div class="others" id="others"></div>
+  </div>
+</div>
+</main>
+<div id="ftr"></div>
+<script src="sub.js"></script>
+<script src="property-gallery.js"></script>
+<script>
+(function(){
+var id=(location.hash||"#p1").slice(1);if(!PR.area[id])id="p1";
+function paint(){var on=PR.has(id),b=document.getElementById("tg");b.textContent=on?"✓ 選択済み（解除する）":"＋ 見学候補に追加する";b.style.background=on?"var(--ac)":"var(--ac-soft)";b.style.color=on?"#fff":"var(--ac2)";
+ var n=PR.get().length;document.getElementById("go").classList.toggle("off",n===0)}
+document.getElementById("crumbn").textContent=PR.name(id);
+var p=PR.property[id];
+document.title=p.name+"｜プレシャスワン";
+document.getElementById("dt").textContent=p.name;
+document.getElementById("dl").textContent=p.address+"。"+p.catch;
+var values=[p.price+"万円",p.layout,p.building,p.land,{sale:"販売中",done:"完成済",build:"建築中"}[p.status],p.address,p.access,p.environment,p.structure,p.handover,p.note||"詳細はお問い合わせください。","確認中"];
+[].forEach.call(document.querySelectorAll(".dside .spec td,.box .spec td"),function(td,i){td.textContent=values[i]||"—"});
+mountPropertyGallery(document.getElementById("property-gallery"),p.photos,p.name);
+var drawing=document.getElementById("drawing");
+drawing.classList.add("floor-plans");
+p.floors.forEach(function(floor){
+ var figure=document.createElement("figure"),caption=document.createElement("figcaption");
+ caption.textContent=floor.caption||(floor.label+" 平面図 （"+floor.label+"の総合面積："+floor.area+"㎡）");
+ figure.appendChild(caption);
+ if(floor.image){var img=document.createElement("img");img.src=floor.image;img.alt=p.name+" "+floor.label+" 平面図";img.loading="lazy";figure.appendChild(img)}
+ else{var empty=document.createElement("p");empty.className="floor-empty";empty.textContent="図面準備中";figure.appendChild(empty)}
+ drawing.appendChild(figure);
+});
+document.getElementById("tg").addEventListener("click",function(){PR.toggle(id)});
+var o=document.getElementById("others");PR.ids.forEach(function(x){if(x===id)return;var a=document.createElement("a");a.href="detail.html#"+x;a.innerHTML='<div class="ph"></div><p>'+PR.name(x)+'</p>';a.addEventListener("click",function(){setTimeout(function(){location.reload()},0)});o.appendChild(a)});
+window.addEventListener("hashchange",function(){location.reload()});
+document.addEventListener("pr:change",paint);paint();
+})();
+</script>
+</body>
+</html>

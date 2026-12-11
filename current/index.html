@@ -60,6 +60,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .fv h1 .t2{white-space:nowrap}
 .fv h1 .c{font-weight:inherit;margin-right:-.5em}
 .fv h1 .t2{font-size:1.5em;line-height:1.3;margin:.04em 0 .02em}
+.fv .lead br.fvsp{display:none}
 .fv h1 .t2 i{font-style:normal;font-size:.36em;margin-left:.18em;vertical-align:.1em;letter-spacing:.1em}
 .fv h1 .t3{font-size:.8em;line-height:1.5}
 .fv .sub{font-size:clamp(15px,1.4vw,17px);font-weight:500;line-height:2.2;letter-spacing:.09em;margin:0 0 var(--s1)}
@@ -923,7 +924,7 @@ body{background:#46413b}
 .frame .em,.cn .em{color:#d98e00}
 .pain.pq .ln{background:linear-gradient(#ffae02,#ffae02) left bottom/100% 3px no-repeat}
 .frame.dark{background:linear-gradient(rgba(70,62,52,.72),rgba(70,62,52,.82)),url(p_fv_a.jpg) center/cover}
-.frame.dk{background:linear-gradient(rgba(74,66,56,.9),rgba(74,66,56,.9)),url(p_fv_a.jpg) center/cover}
+.frame.dk{background:linear-gradient(rgba(75,54,33,.88),rgba(75,54,33,.9)),url(p_fv_a.jpg) center/cover}
 .dk .small,.frame.dk p{color:#f1ece3}
 .ft{background:#3a352f}
 .hb .btn:not(.fill):hover,.btn:hover{background:#2b1d05;color:#fff}
@@ -1096,6 +1097,159 @@ body{background:#46413b}
 .pcard .card-detail-link::after{content:"";position:absolute;inset:0;z-index:3;cursor:pointer}
 .pcard .tg{position:relative;z-index:4}
 .pcard .card-detail-link:focus-visible::after{outline:3px solid var(--ac2);outline-offset:-3px;border-radius:inherit}
+
+/* 物件カードの札：種別（新築戸建・土地）＋状態（完成済・建築中・建築条件なし） */
+.pcard .st .st-kind{display:inline-block;margin:-2px 10px -2px -12px;padding:2px 10px 2px 12px;background:#fff;color:#2b1d05;font-weight:700}
+.pcard .st.st-land{background:#ffae02;color:#2b1d05!important}
+
+/* 店舗紹介：文章と店舗情報を上下に並べる（文章 → 店舗情報 → ボタン） */
+.shop .sp2{grid-template-columns:1fr!important;gap:var(--s2)!important}
+.shop .sp2 .l{max-width:46em}
+.shop .sp2 .l p:last-child{margin-bottom:0}
+.shop .sp2 dl{grid-template-columns:9em 1fr;gap:0;border-top:1px solid #e3ddd1}
+.shop .sp2 dt,.shop .sp2 dd{padding:16px 0;border-bottom:1px solid #e3ddd1;margin:0}
+.shop .sp2 dt{padding-left:4px}
+@media (max-width:700px){
+  .shop .sp2 dl{grid-template-columns:1fr}
+  .shop .sp2 dt{padding:14px 0 0;border-bottom:0}
+  .shop .sp2 dd{padding:2px 0 14px}
+}
+
+/* 区切りの帯：ここからプレシャスワンの信頼パート */
+.trust-band .tb{position:relative;overflow:hidden;min-height:clamp(420px,46vw,600px);display:flex;align-items:flex-end;color:#fff;background:#4b3621}
+.trust-band .tb-img{position:absolute;top:0;right:0;left:auto;width:60%;height:100%;object-fit:cover;object-position:80% 35%}
+.trust-band .tb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#4b3621 0%,#4b3621 40%,rgba(75,54,33,.62) 50%,rgba(75,54,33,0) 64%)}
+.trust-band .tb-temp{position:absolute;top:16px;right:16px;z-index:2;background:rgba(255,255,255,.9);color:#2b1d05;font-size:12px;font-weight:700;padding:2px 10px;letter-spacing:.08em}
+.trust-band .tb-body{position:relative;z-index:1;padding:64px 60px 48px;width:100%}
+.trust-band .tb-label{display:block;font-family:var(--latin);font-weight:700;font-size:14px;letter-spacing:.24em;color:#ffc84d;margin-bottom:18px}
+.trust-band .tb-copy{margin:0 0 40px;font-weight:700;font-size:clamp(30px,3.8vw,50px);line-height:1.55;letter-spacing:.06em;color:#fff}
+.trust-band .tb-num{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0}
+.trust-band .tb-num li{display:flex;flex-direction:column;padding:0 26px 0 0;margin:0 26px 0 0;border-right:1px solid rgba(255,255,255,.35)}
+.trust-band .tb-num li:last-child{border-right:0;margin-right:0;padding-right:0}
+.trust-band .tb-num small{font-size:13px;letter-spacing:.1em;color:#e7e2d9;margin-bottom:2px}
+.trust-band .tb-num b{font-family:var(--latin);font-weight:700;font-size:clamp(44px,5vw,68px);line-height:1.1;color:#ffae02;display:inline}
+.trust-band .tb-num b.ja{font-family:inherit;font-size:clamp(30px,3.4vw,44px);line-height:1.6}
+.trust-band .tb-num span{font-size:18px;font-weight:700;margin-left:4px}
+.trust-band .tb-num li>b+span{display:inline}
+.trust-band .tb-num li{flex-direction:row;flex-wrap:wrap;align-items:baseline}
+.trust-band .tb-num li small{flex-basis:100%}
+.trust-band .tb-note{margin:24px 0 0;font-size:12px;color:#d8d3ca;line-height:1.7}
+@media (max-width:700px){
+  .trust-band .tb{min-height:0;flex-direction:column;align-items:stretch}
+  .trust-band .tb-img{position:relative;width:100%;height:56vw;object-position:60% 40%}
+  .trust-band .tb::after{display:none}
+  .trust-band .tb-body{background:#4b3621;padding:36px 28px 32px}
+  .trust-band .tb-copy{font-size:28px;margin-bottom:28px}
+  .trust-band .tb-num{display:grid;grid-template-columns:repeat(3,1fr)}
+  .trust-band .tb-num li{padding:0 10px;margin:0;border-right:1px solid rgba(255,255,255,.35)}
+  .trust-band .tb-num li:first-child{padding-left:0}
+  .trust-band .tb-num small{font-size:11px;letter-spacing:.02em;white-space:nowrap}
+  .trust-band .tb-num b{font-size:36px}
+  .trust-band .tb-num b.ja{font-size:24px;line-height:1.8}
+  .trust-band .tb-num span{font-size:14px}
+}
+
+/* 住まいの相談：背景を手元の相談写真に（仮） */
+#consult .frame.dk{background:linear-gradient(rgba(75,54,33,.84),rgba(75,54,33,.88)),url(consult-bg.jpg) center 40%/cover}
+
+/* REASONカードの「具体的には」（ヒアリングシートより） */
+.reason-all .rgrid{row-gap:0}
+.reason-all .rcard{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}
+.reason-all .rcard>p{margin-bottom:18px}
+@media (max-width:1100px){.reason-all .rcard{margin-bottom:16px}}
+.rcard .rmore{margin-top:0;border-top:1px dashed #e3ddd1;align-self:start}
+.rcard .rmore summary{list-style:none;cursor:pointer;padding:14px 28px 2px 0;position:relative;font-weight:700;font-size:14px;color:#c97e00;letter-spacing:.06em}
+.rcard .rmore summary::-webkit-details-marker{display:none}
+.rcard .rmore summary::after{content:"+";position:absolute;right:2px;top:8px;font-family:var(--latin);font-size:24px;color:#ffae02;transition:transform .2s}
+.rcard .rmore[open] summary::after{transform:rotate(45deg)}
+.rcard .rmore ul{list-style:none;margin:10px 0 0;padding:0}
+.rcard .rmore li{position:relative;padding-left:1.3em;font-size:14px;line-height:1.9;margin:0 0 8px}
+.rcard .rmore li::before{content:"";position:absolute;left:2px;top:.75em;width:7px;height:7px;border-radius:50%;background:#ffae02}
+
+
+
+/* WORRIESの見出しを、ANSWERの「見てほしい家があります。」と同じ大きさに（どの幅でも） */
+.cblock .cf h2{font-size:calc(clamp(24px,2.3vw,31px) * 1.3)!important;line-height:1.6;white-space:normal!important}
+.cblock .cf h2 br.sp{display:inline!important}
+@media (max-width:700px){.cblock .cf h2{font-size:min(31.2px,calc((100vw - 100px) / 12.4))!important}.stage .row.ans .frame h3{font-size:min(24px,calc((100vw - 100px) / 16.12))!important}.stage .row.ans .frame h3 .em{font-size:1.3em;white-space:nowrap}}
+/* WORRIES：悩みのコピーを白枠の中に入れて、見出しと重ならないように（枠は中身に合わせて伸びる） */
+.cblock .cf .pain.pq{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;width:auto!important;margin:auto 0 0!important;padding:40px 0 0!important;background:none!important}
+@media (max-width:1000px){.cblock .cf .pain.pq{margin-top:0!important;padding-top:28px!important}}
+/* WORRIES・ANSWERの白枠：文字の塊の上下の余白をそろえる（広すぎないように） */
+@media (min-width:1001px){.cblock .cf{padding-bottom:64px!important}}
+@media (max-width:1000px){.cblock .cf,.stage .row.ans .frame{padding-top:100px!important;padding-bottom:56px!important}.stage .row.ans .frame>*:last-child{margin-bottom:0}}
+@media (max-width:700px){.cblock .cf,.stage .row.ans .frame{padding-top:80px!important;padding-bottom:44px!important}}
+/* VISIT・CONSULT・SHOPの白枠も、文字の下の余白をWORRIES・ANSWERとそろえる（上の余白は透かし文字の処理で上限をそろえる） */
+#visit .frame.has-wm,#consult .frame.has-wm,#shop .frame.has-wm{padding-bottom:64px!important}
+#visit .frame.has-wm>*:last-child,#consult .frame.has-wm>*:last-child,#shop .frame.has-wm>*:last-child{margin-bottom:0}
+@media (max-width:1000px){#visit .frame.has-wm,#consult .frame.has-wm,#shop .frame.has-wm{padding-bottom:56px!important}}
+@media (max-width:700px){#visit .frame.has-wm,#consult .frame.has-wm,#shop .frame.has-wm{padding-bottom:44px!important}}
+/* コピーの拡大：指定のコピーは110%、「見学候補」の案内文は120%（行間も1.2倍） */
+.up11{font-size:1.1em}
+.pain.pq li>span{font-size:1.1em}
+.up12{font-size:1.2em}
+.ah-card .lead2{line-height:calc(1.6 * 1.2)}
+.ah-card .lead2 .big3{line-height:calc(1.3 * 1.2)}
+/* ANSWERの「こだわりを叶える方法は…」は、悩みのコピー（110%後）と同じ大きさ */
+.stage .row.ans{--h:clamp(24px,2.3vw,31px)}
+@media (max-width:1000px){.stage .row.ans{--h:clamp(19px,5vw,26px)}}
+@media (max-width:700px){.stage .row.ans{--h:clamp(15px,4.2vw,22px)}}
+@media (max-width:580px){.stage .row.ans{--h:max(13px,calc((100vw - 92px) / 19.4))}}
+.stage .row.ans .frame .close{font-size:calc(var(--h) * 1.25 * 1.1);line-height:1.6;margin-top:clamp(24px,2.4vw,36px)}
+/* スマホ：見学候補カードの下の余白が広すぎたので詰める */
+@media (max-width:700px){.ah-card .lead2{margin-bottom:0!important}.ah-card.has-wm{padding-bottom:36px!important}}
+/* 番号の旗マーク：理由カードと4つの基準で共通（幅80%・高さ85%、数字は01形式） */
+.rcard .n,.reason-all .rcard .n,.sct .n{width:44px;padding:7px 0 18px;font-size:24px;line-height:1.2;letter-spacing:.02em;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 11px),0 100%)}
+.reason-all .rcard{padding-top:66px}
+@media (max-width:700px){.rcard .n,.reason-all .rcard .n,.sct .n{width:40px;padding:6px 0 16px;font-size:22px}.reason-all .rcard{padding-top:62px}}
+/* 「具体的には」：文字を右に寄せ、丸の中に＋ */
+.rcard .rmore summary{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:14px 0 2px}
+.rcard .rmore summary::after{content:"";position:static;flex:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(#fff,#fff) center/10px 2px no-repeat,linear-gradient(#fff,#fff) center/2px 10px no-repeat,#ffae02;font-size:0;transition:transform .2s}
+/* FVのエリア名：B案と同じゴシックの太字 */
+.fv .area{font-family:var(--sans);font-weight:700}
+/* スマホ：FVはタイトルを中央に。コピーは左揃えのまま、かたまりを中央に置く（ボタンと「＼／」は中央） */
+@media (max-width:700px){
+  .fv .wrap{display:grid!important;grid-template-columns:min-content;justify-content:center}
+  .fv-l{display:flex;flex-direction:column;align-items:center;text-align:center}
+  /* タイトルの箱：文字ごと110%、縦はさらに110%（上下の余白を足す） */
+  .fv h1{font-size:min(8.03vw,44px)!important;padding-top:.91em!important;padding-bottom:.95em!important;width:100%;box-sizing:border-box;text-align:left;display:grid!important;grid-template-columns:max-content;justify-content:center;justify-items:start}
+  /* 下のコピーは箱と左右の幅をそろえる */
+  .fv-r{width:auto;max-width:none;text-align:left}
+  /* 箱の幅に合わせて、1行で収める（エリア名・＼／の行・ボタン） */
+  .fv .area{font-size:min(12.5px,3.3vw);letter-spacing:.12em;white-space:nowrap}
+  .fv-r .micro{font-size:min(12px,2.95vw);letter-spacing:0;white-space:nowrap}
+  /* ボタンはB案と同じ大きさ・形（箱より少し広くてよいので、画面の中央に置く） */
+  .fv-r .btn.cta{width:max-content!important;max-width:calc(100vw - 24px)!important;margin-left:50%!important;margin-right:-400px!important;transform:translateX(-50%);white-space:nowrap}
+  .fv-r .btn.cta i{flex:none}
+  .fv-r .micro{display:block;text-align:center}
+  .fv .lead{font-size:min(14px,3.55vw);letter-spacing:.02em}
+  .fv .lead br.fvsp{display:inline}
+  .fv-r .btn.cta{display:flex;width:fit-content;margin-left:auto;margin-right:auto}
+}
+/* ヘッダー：文字はゴシックで一段太く／ボタンの高さは80%／来店予約・電話相談は薄いグレーで罫線なし */
+.hd .nav,.hd .btn{font-family:var(--sans)}
+.hd .nav a{font-weight:500}
+.hd .btn{font-weight:700;height:41px;padding-top:0;padding-bottom:0}
+.hd .btn:not(.fill){background:#efede8;border-color:#efede8;color:var(--fg)}
+.hd .btn:not(.fill):hover{background:#2b1d05;border-color:#2b1d05;color:#fff}
+/* ヘッダー：PCは全表示／iPadはボタン3つ／スマホはハンバーガーメニュー */
+.menu-btn{display:none}
+.spm[hidden]{display:none}
+@media (max-width:620px){
+  .hd .wrap{gap:10px}
+  .hd .hb .btn:not(.tel){display:none}
+  .menu-btn{display:flex;flex-direction:column;justify-content:center;gap:6px;margin-left:0;flex:none;width:40px;height:41px;padding:0 8px;background:none;border:0;cursor:pointer}
+  .menu-btn span{display:block;height:2px;background:#2b1d05;transition:transform .25s,opacity .25s}
+  .hd.open .menu-btn span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .hd.open .menu-btn span:nth-child(2){opacity:0}
+  .hd.open .menu-btn span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  .spm{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.12);padding:8px 20px 24px;max-height:calc(100vh - 72px);overflow-y:auto}
+  .spm-nav a{display:block;padding:16px 4px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700}
+  .spm-btn{display:grid;gap:10px;margin-top:20px}
+  .spm-btn .btn{display:flex;justify-content:center;width:100%}
+}
+/* FV右下の、写真の枚数を示す丸の列は表示しない（写真の自動切り替えはそのまま） */
+.dots{display:none!important}
 </style>
 </head>
 <body>
@@ -1106,6 +1260,17 @@ body{background:#46413b}
       <a href="#select">厳選物件</a><a href="#reason">選ばれる理由</a><a href="#consult">住まいの相談</a><a href="#shop">店舗・アクセス</a>
     </nav>
     <div class="hb">
+      <a class="btn fill" href="#select">見学予約 <span class="cnt">(0)</span></a>
+      <a class="btn" href="reserve.html">来店予約</a>
+      <a class="btn tel" href="tel:0120054410">電話相談</a>
+    </div>
+    <button type="button" class="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="spm"><span></span><span></span><span></span></button>
+  </div>
+  <div class="spm" id="spm" hidden>
+    <nav class="spm-nav" aria-label="メニュー">
+      <a href="#select">厳選物件</a><a href="#reason">選ばれる理由</a><a href="#consult">住まいの相談</a><a href="#shop">店舗・アクセス</a>
+    </nav>
+    <div class="spm-btn">
       <a class="btn fill" href="#select">見学予約 <span class="cnt">(0)</span></a>
       <a class="btn" href="reserve.html">来店予約</a>
       <a class="btn tel" href="tel:0120054410">電話相談</a>
@@ -1129,12 +1294,13 @@ body{background:#46413b}
 <section class="fv" aria-label="ファーストビュー">
   <div class="wrap">
     <div class="fv-l">
-      <p class="area">横浜・川崎・町田・湘南エリアを中心に厳選</p>
+      <!-- 川崎：非表示 <p class="area">横浜・川崎・町田・湘南エリアを中心に厳選</p> -->
+      <p class="area">横浜・町田・湘南エリアを中心に厳選</p>
       <h1><span class="t1">建売っぽくない<b class="c">、</b></span><span class="t2">建売住宅<i>を</i></span><span class="t3">集めました。</span></h1>
     </div>
     <div class="fv-r">
       <p class="sub">注文住宅のようなデザインを、<br>建売住宅という選択肢で。</p>
-      <p class="lead">「これ、本当に建売？」と思わず二度見する家だけ。<br>外観の佇まいから光の入り方まで、私たちが本気で住みたいと思えた物件だけを集めました。</p>
+      <p class="lead">「これ、本当に建売？」と思わず<br class="fvsp">二度見する家だけ。<br>外観の佇まいから光の入り方まで、私たちが本気で住みたいと思えた物件だけを集めました。</p>
       <span class="micro">＼ まずは気になるエリアの物件をチェック ／</span>
       <a class="btn cta" href="#select">厳選されたデザイン建売を見る<i aria-hidden="true">↓</i></a>
     </div>
@@ -1146,21 +1312,21 @@ body{background:#46413b}
     <div class="cblock">
       <div class="frame has-wm cf">
         <span class="wm top" data-w="1" aria-hidden="true">WORRIES</span>
-        <h2>建売だからって、<br class="sp">こだわりを諦めない。</h2>
+        <h2><span class="up11">建売だからって、<br class="sp">こだわりを諦めない。</span></h2>
+        <ul class="pain pq">
+          <li><span><i class="ln">注文住宅は憧れるけど、</i><i class="ln">予算も打ち合わせも<br class="sp">大変そう。</i></span></li>
+          <li><span><i class="ln">かといって、</i><i class="ln">よくある建売には<br class="sp">ピンとこない。</i></span></li>
+        </ul>
       </div>
       <figure class="shot"><img src="plan.jpg" alt="間取り図に手を置いて考える様子" style="object-position:62% 50%"></figure>
-      <ul class="pain pq">
-        <li><span><i class="ln">注文住宅は憧れるけど、</i><i class="ln">予算も打ち合わせも<br class="sp">大変そう。</i></span></li>
-        <li><span><i class="ln">かといって、</i><i class="ln">よくある建売には<br class="sp">ピンとこない。</i></span></li>
-      </ul>
     </div>
 
     <div class="row ans">
       <div class="frame has-wm">
         <span class="wm top" data-w="1" aria-hidden="true">ANSWER</span>
-        <h3>そんな方にこそ<br><span class="em">見てほしい家があります。</span></h3>
-        <p>完成済みの建売なら、図面では分からない光の入り方も、床の質感も、買う前に自分の目で確かめられる。</p>
-        <p class="close">こだわりを叶える方法は、注文住宅だけじゃありません。</p>
+        <h3><span class="up11">そんな方にこそ<br><span class="em">見てほしい家があります。</span></span></h3>
+        <p><span class="up11">完成済みの建売なら、図面では分からない光の入り方も、床の質感も、買う前に自分の目で確かめられる。</span></p>
+        <p class="close">こだわりを叶える方法は、<br>注文住宅だけじゃありません。</p>
       </div>
       <figure class="shot"><img src="worries.jpg" alt="石の壁と木の天井のあるリビング" style="object-position:62% 50%"></figure>
     </div>
@@ -1183,13 +1349,13 @@ body{background:#46413b}
 
         <div class="sel-head has-wm sel-all" id="select-top">
       <span class="wm top" data-w=".5" aria-hidden="true">SELECT</span>
-      <div class="sel-t"><h2>どんな家でもいいわけじゃない。<br>私たちが選ぶ、<span class="e">4つの基準。</span></h2>
+      <div class="sel-t"><h2><span class="up11">どんな家でもいいわけじゃない。<br>私たちが選ぶ、<span class="e">4つの基準。</span></span></h2>
       <p>「写真映え」だけで選ぶと、<br class="sp">住んでから後悔することもあるから。<br>デザインと毎日の暮らしやすさ、<br class="sp">両方に納得できた家だけを並べています。</p></div>
     <div class="sel4">
-      <div class="sc"><div class="sci"><img src="s1.jpg" alt="木と黒の外壁の住宅（仮のイメージ写真）"></div><div class="sct"><span class="n">01</span><h3>帰るたび、好きになる外観。</h3><p>街並みにすっと馴染んで、でも埋もれない佇まい。</p></div></div>
-      <div class="sc"><div class="sci"><img src="s2.jpg" alt="大きな窓のある開放的なリビング（仮のイメージ写真）"></div><div class="sct"><span class="n">02</span><h3>数字では測れない、広さがある。</h3><p>平米数以上に広く感じる、窓の配置と光の抜け方。</p></div></div>
-      <div class="sc"><div class="sci"><img src="s3.jpg" alt="照明とキッチンのある空間（仮のイメージ写真）"></div><div class="sct"><span class="n">03</span><h3>細部まで、心が惹かれるもの。</h3><p>毎日触れる床やキッチン、夜の照明まで手抜きなし。</p></div></div>
-      <div class="sc"><div class="sci"><img src="s4.jpg" alt="並んで料理をする二人（仮のイメージ写真）"></div><div class="sct"><span class="n">04</span><h3>おしゃれだけで終わらない間取り。</h3><p>片付けやすさや家事のしやすさも、ちゃんと計算済み。</p></div></div>
+      <div class="sc"><div class="sci"><img src="feature-01.jpg" alt="夕暮れに窓の明かりが灯る、白い外壁の住まいの外観"></div><div class="sct"><span class="n">01</span><h3>帰るたび、好きになる外観。</h3><p>街並みにすっと馴染んで、でも埋もれない佇まい。</p></div></div>
+      <div class="sc"><div class="sci"><img src="feature-02.jpg" alt="木の梁と勾配天井の先に、大きな窓から景色が広がる奥行きのあるLDK"></div><div class="sct"><span class="n">02</span><h3>数字では測れない、広さがある。</h3><p>平米数以上に広く感じる、窓の配置と光の抜け方。</p></div></div>
+      <div class="sc"><div class="sci"><img src="feature-03.jpg" alt="間接照明が天井を照らす、木目調のキッチンと光沢のある床"></div><div class="sct"><span class="n">03</span><h3>細部まで、心が惹かれるもの。</h3><p>毎日触れる床やキッチン、夜の照明まで手抜きなし。</p></div></div>
+      <div class="sc"><div class="sci"><img src="feature-04.jpg" alt="オープン棚と作業スペースが広いキッチンで料理をする女性"></div><div class="sct"><span class="n">04</span><h3>おしゃれだけで終わらない間取り。</h3><p>片付けやすさや家事のしやすさも、ちゃんと計算済み。</p></div></div>
     </div>
     </div>
     <p class="sel-note">※仕様や特徴は物件ごとに異なります。</p>
@@ -1203,23 +1369,23 @@ body{background:#46413b}
       <div class="ah">
         <div class="ah-ph">
           <img class="as on" src="area_yokohama.jpg" alt="横浜みなとみらいの夕景">
-          <img class="as" src="area_kawasaki.jpg" alt="川崎駅前">
+          <!-- 川崎：非表示 <img class="as" src="area_kawasaki.jpg" alt="川崎駅前"> -->
           <img class="as" src="area_machida.jpg" alt="町田のモール前の広場">
           <img class="as" src="area_shonan.jpg" alt="湘南の海と富士山">
           <span class="ah-tag"><b id="ahEn">YOKOHAMA</b><em id="ahJa">横浜</em></span>
         </div>
         <div class="ah-card has-wm">
           <span class="wm top" data-w="1" aria-hidden="true">PROPERTY</span>
-          <h2>あなたの好きな街で、好きな家を。</h2>
-          <p class="lead2"><span class="l1"><span class="big3">気になる物件</span>は「見学候補」に追加して、</span><br class="ahb"><span class="l1"><span class="big3">まとめて予約</span>できます。</span></p>
+          <h2><span class="up11">あなたの好きな街で、好きな家を。</span></h2>
+          <p class="lead2"><span class="up12"><span class="l1"><span class="big3">気になる物件</span>は「見学候補」に追加して、</span><br class="ahb"><span class="l1"><span class="big3">まとめて予約</span>できます。</span></span></p>
         </div>
       </div>
       <div class="tabs" role="tablist" aria-label="エリアで絞り込む">
-        <button type="button" class="on" data-f="all">すべて</button><button type="button" data-f="yokohama">横浜</button><button type="button" data-f="kawasaki">川崎</button><button type="button" data-f="machida">町田</button><button type="button" data-f="shonan">湘南</button>
+        <button type="button" class="on" data-f="all">すべて</button><button type="button" data-f="yokohama">横浜</button><!-- 川崎：非表示 <button type="button" data-f="kawasaki">川崎</button> --><button type="button" data-f="machida">町田</button><button type="button" data-f="shonan">湘南</button>
       </div>
       <div class="pgrid">
       <article class="pcard" data-area="yokohama" data-id="p1" data-name="美しが丘4丁目">
-        <div class="ph"><img src="card-p1.jpg" alt="美しが丘4丁目の外観" loading="lazy"><span class="st st-done">完成済</span></div>
+        <div class="ph"><img src="card-p1.jpg" alt="美しが丘4丁目の外観" loading="lazy"><span class="st st-done"><span class="st-kind">新築戸建</span>完成済</span></div>
         <div class="bd">
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">01</span></div>
           <p class="ar">横浜市青葉区美しが丘4丁目付近</p><h3>美しが丘4丁目</h3>
@@ -1235,7 +1401,7 @@ body{background:#46413b}
         </div>
       </article>
       <article class="pcard" data-area="yokohama" data-id="p2" data-name="菊名5丁目">
-        <div class="ph"><img src="card-p2.jpg" alt="菊名5丁目の外観" loading="lazy"><span class="st st-done">完成済</span></div>
+        <div class="ph"><img src="card-p2.jpg" alt="菊名5丁目の外観" loading="lazy"><span class="st st-done"><span class="st-kind">新築戸建</span>完成済</span></div>
         <div class="bd">
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">02</span></div>
           <p class="ar">横浜市港北区菊名5丁目付近</p><h3>菊名5丁目</h3>
@@ -1250,8 +1416,9 @@ body{background:#46413b}
           <div class="bt"><a class="card-detail-link" href="detail.html#p2">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
         </div>
       </article>
-      <article class="pcard" data-area="kawasaki" data-id="p3" data-name="片平4丁目 2号棟">
-        <div class="ph"><img src="card-p3-temp.png" alt="片平4丁目の外観（仮）" loading="lazy"><span class="cover-temporary">仮</span><span class="st st-done">完成済</span></div>
+      <!-- 川崎：非表示（他社物件のため一旦外す 2026-12-11）
+<article class="pcard" data-area="kawasaki" data-id="p3" data-name="片平4丁目 2号棟">
+        <div class="ph"><img src="card-p3-temp.png" alt="片平4丁目の外観（仮）" loading="lazy"><span class="cover-temporary">仮</span><span class="st st-done"><span class="st-kind">新築戸建</span>完成済</span></div>
         <div class="bd">
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">03</span></div>
           <p class="ar">川崎市麻生区片平4丁目付近</p><h3>片平4丁目 2号棟</h3>
@@ -1266,10 +1433,11 @@ body{background:#46413b}
           <div class="bt"><a class="card-detail-link" href="detail.html#p3">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
         </div>
       </article>
+川崎：非表示ここまで -->
       <article class="pcard" data-area="machida" data-id="p4" data-name="山崎町 2号棟">
-        <div class="ph"><img src="s1.jpg" alt="緑に囲まれた、ゆとりの平屋風の家（仮のイメージ写真）"><span class="st st-done">完成済</span></div>
+        <div class="ph"><img src="s1.jpg" alt="緑に囲まれた、ゆとりの平屋風の家（仮のイメージ写真）"><span class="st st-done"><span class="st-kind">新築戸建</span>完成済</span></div>
         <div class="bd">
-          <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">04</span></div>
+          <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">03</span></div>
           <p class="ar">町田市山崎町付近</p><h3>山崎町 2号棟</h3>
           <table class="spec"><tbody>
             <tr><th>所在地</th><td class="pr place">町田市山崎町付近</td></tr>
@@ -1282,8 +1450,24 @@ body{background:#46413b}
           <div class="bt"><a class="card-detail-link" href="detail.html#p4">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
         </div>
       </article>
+      <article class="pcard" data-area="machida" data-id="p14" data-name="成瀬台3丁目 1号棟">
+        <div class="ph"><img src="photo-p14-1.jpg" alt="町田市成瀬台のモデルハウス外観"><span class="st st-done"><span class="st-kind">新築戸建</span>完成済</span></div>
+        <div class="bd">
+          <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">04</span></div>
+          <p class="ar">町田市成瀬台3丁目付近</p><h3>成瀬台3丁目 1号棟</h3>
+          <table class="spec"><tbody>
+            <tr><th>所在地</th><td class="pr place">町田市成瀬台3丁目付近</td></tr>
+            <tr><th>販売価格</th><td>7,480万円</td></tr>
+            <tr><th>間取り</th><td>3LDK</td></tr>
+            <tr><th>建物面積</th><td>109.00㎡</td></tr>
+            <tr><th>土地面積</th><td>235.16㎡</td></tr>
+          </tbody></table>
+          <ul class="pts"><li><b>#01</b>並列駐車2台可能</li><li><b>#02</b>太陽光発電・蓄電システム</li><li><b>#03</b>パントリー・WIC</li></ul>
+          <div class="bt"><a class="card-detail-link" href="detail.html#p14">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
+        </div>
+      </article>
       <article class="pcard" data-area="shonan" data-id="p5" data-name="片瀬5丁目">
-        <div class="ph"><img src="card-p5.jpg" alt="片瀬5丁目の外観" loading="lazy"><span class="st st-done">完成済</span></div>
+        <div class="ph"><img src="card-p5.jpg" alt="片瀬5丁目の外観" loading="lazy"><span class="st st-done"><span class="st-kind">新築戸建</span>完成済</span></div>
         <div class="bd">
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">05</span></div>
           <p class="ar">藤沢市片瀬5丁目付近</p><h3>片瀬5丁目</h3>
@@ -1299,7 +1483,7 @@ body{background:#46413b}
         </div>
       </article>
       <article class="pcard" data-area="shonan" data-id="p6" data-name="長谷1丁目">
-        <div class="ph"><img src="card-p6.jpg" alt="長谷1丁目の外観" loading="lazy"><span class="st st-done">完成済</span></div>
+        <div class="ph"><img src="card-p6.jpg" alt="長谷1丁目の外観" loading="lazy"><span class="st st-done"><span class="st-kind">新築戸建</span>完成済</span></div>
         <div class="bd">
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">06</span></div>
           <p class="ar">鎌倉市長谷1丁目付近</p><h3>長谷1丁目</h3>
@@ -1360,6 +1544,24 @@ body{background:#46413b}
       </div>
     </div>
 
+    <!-- 05.5 区切り：ここからプレシャスワンの信頼パート（写真は仮） -->
+    <div class="sec trust-band" id="about">
+      <div class="tb">
+        <img class="tb-img" src="band-trust.jpg" alt="明るい相談スペースで、間取り図を見せながら夫婦に説明する営業担当" loading="lazy">
+        <span class="tb-temp">仮写真</span>
+        <div class="tb-body">
+          <span class="tb-label">ABOUT PRECIOUS ONE</span>
+          <p class="tb-copy">家探しは、<br>家選びの前に<br class="sp">“人”選び。</p>
+          <ul class="tb-num">
+            <li><small>年間ご相談件数</small><b>600</b><span>件</span></li>
+            <li><small>年間ご契約件数</small><b>90</b><span>件</span></li>
+            <li><small>定休日</small><b class="ja">なし</b></li>
+          </ul>
+          <p class="tb-note">※件数は年間平均（自社調べ）。モザイクモール港北の休館日を除く。</p>
+        </div>
+      </div>
+    </div>
+
     <!-- 06 -->
     <div class="sec" id="reason">
       <div class="sel-head has-wm reason-all" style="margin:0 0 var(--s2)">
@@ -1367,10 +1569,10 @@ body{background:#46413b}
         <h2>家を買った後も、<br>好きな暮らしを続けられるように。</h2>
         <p class="lead2">家を買うことがゴールじゃないから。私たちが一番気にするのは、引っ越したあとも無理なく、楽しく暮らせるかどうかです。</p>
       <div class="rgrid">
-        <div class="rcard"><span class="n">1</span><h3>借りられる額より、無理なく返せる額。</h3><p>「気に入った家を見つけたのに、予算オーバーで振り出しに…」という遠回りをなくすために。まずは教育費や趣味まで含めた、無理のない予算づくりから。</p></div>
-        <div class="rcard"><span class="n">2</span><h3>「今は買わない」という選択も、大切に。</h3><p>今すぐ買ってほしいとは思っていません。「今は待つべき」と感じたら正直にそう伝えますし、必要なら FP への相談もご案内します。</p></div>
-        <div class="rcard"><span class="n">3</span><h3>あなたの「好き」を、家探しの条件に。</h3><p>建売も、注文住宅も、中古やマンションも。売りたい物件を推すのではなく、あなたの「好き」に合う選択肢をフラットに比べられます。</p></div>
-        <div class="rcard"><span class="n">4</span><h3>不動産屋さんより気軽に。</h3><p>不動産屋に入るのって、ちょっと緊張しますよね。だからお店はモザイクモール港北の 4F に。お買い物のついでに、ふらっと立ち寄れる場所です。</p></div>
+        <div class="rcard"><span class="n">01</span><h3>借りられる額より、無理なく返せる額。</h3><p>「気に入った家を見つけたのに、予算オーバーで振り出しに…」という遠回りをなくすために。まずは教育費や趣味まで含めた、無理のない予算づくりから。</p><details class="rmore"><summary>具体的には</summary><ul><li>初めてのご来店時に、自己資金や毎月の返済額からご相談します。</li><li>必要に応じて、お客さまの目の前で銀行の担当者に確認し、その場で解決することもあります。</li><li>資金面にご不安があるときは、プロのFPに相談できるよう調整します。</li></ul></details></div>
+        <div class="rcard"><span class="n">02</span><h3>「今は買わない」という選択も、大切に。</h3><p>今すぐ買ってほしいとは思っていません。「今は待つべき」と感じたら正直にそう伝えますし、必要なら FP への相談もご案内します。</p><details class="rmore"><summary>具体的には</summary><ul><li>個人事業主の方や法人化して間もない方に、確定申告書・決算書が2〜3年分そろってからの購入をご提案したことがあります。</li><li>車などほかのローンがある方に、返済が終わるタイミングでの購入をご提案したことがあります。</li></ul></details></div>
+        <div class="rcard"><span class="n">03</span><h3>あなたの「好き」を、家探しの条件に。</h3><p>建売も、注文住宅も、中古やマンションも。売りたい物件を推すのではなく、あなたの「好き」に合う選択肢をフラットに比べられます。</p><details class="rmore"><summary>具体的には</summary><ul><li>物件ごとに、良いところと気になるところの両方をお伝えします。</li><li>周辺の地図をつくったり、車で街を一緒に回ったりして、暮らしのイメージを共有します。</li><li>駅からの距離と予算のバランスなども、住んだあとの生活を想像しながら一緒に整理します。</li></ul></details></div>
+        <div class="rcard"><span class="n">04</span><h3>不動産屋さんより気軽に。</h3><p>不動産屋に入るのって、ちょっと緊張しますよね。だからお店はモザイクモール港北の 4F に。お買い物のついでに、ふらっと立ち寄れる場所です。</p><details class="rmore"><summary>具体的には</summary><ul><li>広めのキッズスペースがあり、受付や他のスタッフもお子さまと遊ぶので、ゆっくりご相談いただけます。</li><li>定休日はありません。火曜・水曜も営業しています（モザイクモール港北の休館日を除く）。</li><li>駐車場はモールのものをご利用いただけます。</li><li>「資料だけ見たい」「ローンのシミュレーションだけしたい」も歓迎です。</li></ul></details></div>
       </div>
       </div>
       <div class="cta-line"><span class="micro2">＼ まずは30分だけ話を聞いてみる、も大歓迎です ／</span><a class="cta2" href="reserve.html">住まい・資金計画について相談する<i aria-hidden="true">→</i></a></div>
@@ -1472,6 +1674,11 @@ body{background:#46413b}
         <details><summary>掲載物件以外にも紹介してもらえますか？</summary><p>はい。ご希望のエリアやテイストに合う未公開物件もご提案します。</p></details>
         <details><summary>予約なしや子ども連れでも大丈夫ですか？</summary><p>どちらも大歓迎です。お待たせしない事前予約もおすすめです。</p></details>
         <details><summary>住宅ローンや頭金が不安です。</summary><p>物件探しの前に、無理のない資金計画から整理します。事前審査や FP 相談もご案内できます。</p></details>
+        <details><summary>火曜・水曜も相談できますか？</summary><p>はい。定休日はなく、火曜・水曜も10:00〜20:00で営業しています（モザイクモール港北の休館日を除く）。平日がお休みの方も、お気軽にどうぞ。</p></details>
+        <details><summary>他の会社でローンを断られました。相談できますか？</summary><p>はい、ご相談ください。お勤めの形やご収入に合う金融機関を一緒に探します。状況によっては、借り入れしやすくなる時期を待つご提案をすることもあります。</p></details>
+        <details><summary>転勤が多いのですが、購入を考えても大丈夫ですか？</summary><p>転勤の可能性や家賃補助の有無も含めて、「今買う」「待つ」のどちらが合うかを一緒に考えます。将来の売却や賃貸を見据えた物件選びの考え方もご説明します。</p></details>
+        <details><summary>購入後のメンテナンスや手続きも相談できますか？</summary><p>はい。金融機関の手続きは担当者と連携して代行できます。建物の説明やお手入れの方法のほか、老後の備えまでFPにご相談いただける体制もあります。</p></details>
+        <details><summary>資料を見るだけ、ローンのシミュレーションだけでも行っていいですか？</summary><p>もちろんです。「ちょっと資料だけ」「シミュレーションだけ」でも、いつでもお待ちしています。</p></details>
       </div>
     </div>
 
@@ -1512,7 +1719,7 @@ function fit(){t1.style.display="inline-block";t1.style.fontSize="";var w2=t2.ge
 fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
 </script>
 <script>
-(function(){function fit(){[].forEach.call(document.querySelectorAll(".wm"),function(e){var p=e.parentNode,t=p.clientWidth*parseFloat(e.getAttribute("data-w")||1);e.style.fontSize="100px";var w=e.getBoundingClientRect().width;if(w>0)e.style.fontSize=(100*t/w)+"px";if(e.classList.contains("top")){var h=e.getBoundingClientRect().height;p.style.paddingTop=(24+h*.82)+"px"}})}
+(function(){function fit(){[].forEach.call(document.querySelectorAll(".wm"),function(e){var p=e.parentNode,t=p.clientWidth*parseFloat(e.getAttribute("data-w")||1);e.style.fontSize="100px";var w=e.getBoundingClientRect().width;if(w>0)e.style.fontSize=(100*t/w)+"px";if(e.classList.contains("top")){var h=e.getBoundingClientRect().height,pt=24+h*.82;if(p.classList.contains("frame")){var vw=window.innerWidth,cap=vw>1000?150:vw>700?100:80,hm=(cap-24)/.82;if(h>hm){e.style.fontSize=(parseFloat(e.style.fontSize)*hm/h)+"px";h=hm}pt=Math.min(24+h*.82,cap)}p.style.paddingTop=pt+"px"}})}
 fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
 </script>
 <script>
@@ -1520,7 +1727,7 @@ fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.re
 var KEY="prcs_visit_list",sel=[];
 try{sel=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){sel=[]}
 var cards=[].slice.call(document.querySelectorAll(".pcard"));
-var propertyNames={"p1":"美しが丘4丁目","p2":"菊名5丁目","p3":"片平4丁目 2号棟","p4":"山崎町 2号棟","p5":"片瀬5丁目","p6":"長谷1丁目","p7":"今宿東町 3号棟","p8":"田谷町 5号棟","p9":"高田東4丁目","p10":"中川8丁目 建築条件なし売地","p11":"北山田2丁目 建築条件なし売地","p12":"野川本町2丁目 分譲住宅","p13":"FIORE 宮崎台Ⅹ 分譲住宅・売地","p14":"成瀬台3丁目 1号棟","p15":"旭町1丁目 3号棟","p16":"鶴川4丁目 1号棟","p17":"大町5丁目"};
+var propertyNames={"p1":"美しが丘4丁目","p2":"菊名5丁目","p3":"片平4丁目 2号棟","p4":"山崎町 2号棟","p5":"片瀬5丁目","p6":"長谷1丁目","p7":"今宿東町 3号棟","p8":"田谷町 5号棟","p9":"高田東4丁目","p10":"中川8丁目 建築条件なし売地","p11":"北山田2丁目 建築条件なし売地","p12":"野川本町2丁目 分譲住宅","p13":"FIORE 宮崎台Ⅹ 分譲住宅","p14":"成瀬台3丁目 1号棟","p15":"旭町1丁目 3号棟","p16":"鶴川4丁目 1号棟","p17":"大町5丁目"};
 var ids=Object.keys(propertyNames);
 sel=(Array.isArray(sel)?sel:[]).filter(function(x){return ids.indexOf(x)>-1});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(e){}}
@@ -1543,7 +1750,7 @@ cards.forEach(function(c){c.querySelector(".tg").addEventListener("click",functi
  cards.forEach(function(c){var ok=f==="all"||c.getAttribute("data-area")===f;c.hidden=!ok;if(ok)shown++});
  document.getElementById("nodata").style.display=shown?"none":"block"})});
 [].forEach.call(document.querySelectorAll('a[href="#select"],a[href="#reason"],a[href="#consult"],a[href="#shop"]'),function(){});
-var hb=document.querySelector(".hb .btn.fill");function hrefs(){if(hb)hb.setAttribute("href",sel.length>0?"visit.html":"list.html")}document.addEventListener("click",function(){setTimeout(hrefs,0)});hrefs();
+var hb=document.querySelectorAll(".hb .btn.fill,.spm .btn.fill");function hrefs(){[].forEach.call(hb,function(x){x.setAttribute("href",sel.length>0?"visit.html":"list.html")})}document.addEventListener("click",function(){setTimeout(hrefs,0)});hrefs();
 render();
 })();
 </script>
@@ -1577,11 +1784,20 @@ if(pin){var sl=[].slice.call(pin.querySelectorAll(".ps")),inn=pin.querySelector(
   if(i!==cur){cur=i;sl.forEach(function(x,k){x.classList.toggle("on",k===i);x.classList.toggle("past",k<i)});num.textContent="0"+(i+1);bar.style.width=((i+1)/sl.length*100)+"%"}}
  upd();window.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd)}
 var ah=document.querySelector(".ah");
-if(ah){var im=[].slice.call(ah.querySelectorAll(".as")),en=["YOKOHAMA","KAWASAKI","MACHIDA","SHONAN"],ja=["横浜","川崎","町田","湘南"],k=0,e=document.getElementById("ahEn"),j=document.getElementById("ahJa"),b=ah.querySelector(".pbar i");
+if(ah){var im=[].slice.call(ah.querySelectorAll(".as")),en=["YOKOHAMA","MACHIDA","SHONAN"],ja=["横浜","町田","湘南"]/* 川崎：非表示 元は en=["YOKOHAMA","KAWASAKI","MACHIDA","SHONAN"],ja=["横浜","川崎","町田","湘南"] */,k=0,e=document.getElementById("ahEn"),j=document.getElementById("ahJa"),b=ah.querySelector(".pbar i");
  function show(x){im[k].classList.remove("on");k=(x+im.length)%im.length;im[k].classList.add("on");e.textContent=en[k];j.textContent=ja[k];}
  
  if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))setInterval(function(){show(k+1)},2500)}
 })();
+</script>
+
+<script>
+/* スマホ：ハンバーガーメニューの開閉 */
+(function(){var b=document.querySelector(".menu-btn"),m=document.getElementById("spm");if(!b||!m)return;
+function set(o){b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute("aria-label",o?"メニューを閉じる":"メニューを開く");m.hidden=!o;document.querySelector(".hd").classList.toggle("open",o)}
+b.addEventListener("click",function(){set(m.hidden)});
+[].forEach.call(m.querySelectorAll("a"),function(x){x.addEventListener("click",function(){set(false)})});
+window.addEventListener("resize",function(){if(innerWidth>620)set(false)});})();
 </script>
 </body>
 </html>
