@@ -1250,6 +1250,48 @@ body{background:#46413b}
 }
 /* FV右下の、写真の枚数を示す丸の列は表示しない（写真の自動切り替えはそのまま） */
 .dots{display:none!important}
+/* iPhone調整（2026-12-14）：間延びした余白を詰め、段落の最後の行に1〜2文字だけ残る改行を減らす */
+@media (max-width:700px){
+  :root{--s3:80px}
+  main p,main li,main dd,main td,main th,main figcaption,.ft p{text-wrap:pretty}
+}
+/* 区切りたくない語のまとまり（狭い画面で途中改行させない） */
+.nw{display:inline-block}
+/* iPhone調整：比較表は横スクロールをやめ、項目ごとのカードで縦に読ませる */
+@media (max-width:700px){
+  .tw{overflow:visible}
+  .tw table{min-width:0;font-size:15px}
+  .tw thead{display:none}
+  .tw tbody,.tw tr,.tw th,.tw td{display:block;width:auto}
+  .tw tr{margin:0 0 12px;border:1px solid var(--line)}
+  .tw .m,.tw .d{margin-right:4px}
+  .tw tr:last-child{margin-bottom:0}
+  .tw tbody th{padding:10px 12px;background:#f3efe6;border:0;font-size:15px;text-align:left}
+  .tw td{position:relative;padding:10px 12px 10px 124px;letter-spacing:0;border:0;border-top:1px solid var(--line);text-align:left;line-height:1.6}
+  .tw td::before{content:attr(data-l);position:absolute;left:12px;top:12px;font-size:12px;line-height:1.6;color:var(--mute);letter-spacing:0}
+  .tw td.hl{background:var(--pale)}
+  .tw td.hl::before{color:var(--ac2);font-weight:700}
+}
+/* iPhone調整：写真背景のパートからクリーム色のパートへの切り替わりの空きを詰める*/
+@media (max-width:700px){
+  .stage:not(.after){padding-bottom:40px}
+  .after.stage{padding-top:40px}
+  .after .wrap>.sec:first-child,.after>.wrap:first-child>*:first-child{margin-top:0}
+}
+/* iPhone調整：相談メニューのカードの上下の余白を詰める */
+@media (max-width:700px){
+  .ccard{padding:20px 20px 22px}
+  .ccard b{font-size:18px;margin-bottom:4px}
+  .ccard p{line-height:1.8}
+}
+/* iPhone調整：FAQの左右の余白を詰めて、質問文を横に広く使う */
+@media (max-width:700px){
+  .faq summary{padding:18px 34px 18px 32px;font-size:17px;line-height:1.75}
+  .faq summary::before{top:16px;font-size:22px}
+  .faq summary::after{right:0;top:12px;font-size:26px}
+  .faq details p{padding:0 4px 22px 32px;font-size:16px;line-height:2}
+  .faq details p::before{font-size:22px;top:-1px}
+}
 </style>
 </head>
 <body>
@@ -1338,10 +1380,10 @@ body{background:#46413b}
         <table>
           <thead><tr><th scope="col">比較項目</th><th scope="col" class="hl">厳選デザイン建売</th><th scope="col">注文住宅</th><th scope="col">一般的な建売</th></tr></thead>
           <tbody>
-            <tr><th scope="row">デザイン</th><td class="hl"><span class="m">◎</span>注文住宅クラスの意匠</td><td><span class="m">◎</span>自由に設計できる</td><td><span class="d">△</span>画一的になりがち</td></tr>
-            <tr><th scope="row">予算</th><td class="hl"><span class="m">◎</span>総額が明確で安心</td><td><span class="d">△</span>追加費用が出やすい</td><td><span class="m">◎</span>総額が明確</td></tr>
-            <tr><th scope="row">入居までの時間</th><td class="hl"><span class="m">◎</span>スムーズに入居可能</td><td><span class="d">△</span>打ち合わせが長い</td><td><span class="m">◎</span>スムーズ</td></tr>
-            <tr><th scope="row">実物確認</th><td class="hl"><span class="m">◎</span>空間・質感を体感できる</td><td><span class="d">△</span>完成まで見られない</td><td><span class="m">◎</span>現地で確認できる</td></tr>
+            <tr><th scope="row">デザイン</th><td data-l="厳選デザイン建売" class="hl"><span class="m">◎</span>注文住宅クラスの意匠</td><td data-l="注文住宅"><span class="m">◎</span>自由に設計できる</td><td data-l="一般的な建売"><span class="d">△</span>画一的になりがち</td></tr>
+            <tr><th scope="row">予算</th><td data-l="厳選デザイン建売" class="hl"><span class="m">◎</span>総額が明確で安心</td><td data-l="注文住宅"><span class="d">△</span>追加費用が出やすい</td><td data-l="一般的な建売"><span class="m">◎</span>総額が明確</td></tr>
+            <tr><th scope="row">入居までの時間</th><td data-l="厳選デザイン建売" class="hl"><span class="m">◎</span>スムーズに入居可能</td><td data-l="注文住宅"><span class="d">△</span>打ち合わせが長い</td><td data-l="一般的な建売"><span class="m">◎</span>スムーズ</td></tr>
+            <tr><th scope="row">実物確認</th><td data-l="厳選デザイン建売" class="hl"><span class="m">◎</span>空間・質感を体感できる</td><td data-l="注文住宅"><span class="d">△</span>完成まで見られない</td><td data-l="一般的な建売"><span class="m">◎</span>現地で確認できる</td></tr>
           </tbody>
         </table>
       </div>
@@ -1390,7 +1432,7 @@ body{background:#46413b}
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">01</span></div>
           <p class="ar">横浜市青葉区美しが丘4丁目付近</p><h3>美しが丘4丁目</h3>
           <table class="spec"><tbody>
-            <tr><th>所在地</th><td class="pr place">横浜市青葉区美しが丘4丁目付近</td></tr>
+            <tr><th>所在地</th><td class="pr place">横浜市青葉区<span class="nw">美しが丘4丁目付近</span></td></tr>
             <tr><th>販売価格</th><td>25,800万円</td></tr>
             <tr><th>間取り</th><td>3LDK</td></tr>
             <tr><th>建物面積</th><td>183.74㎡</td></tr>
@@ -1406,7 +1448,7 @@ body{background:#46413b}
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">02</span></div>
           <p class="ar">横浜市港北区菊名5丁目付近</p><h3>菊名5丁目</h3>
           <table class="spec"><tbody>
-            <tr><th>所在地</th><td class="pr place">横浜市港北区菊名5丁目付近</td></tr>
+            <tr><th>所在地</th><td class="pr place">横浜市港北区<span class="nw">菊名5丁目付近</span></td></tr>
             <tr><th>販売価格</th><td>14,800万円</td></tr>
             <tr><th>間取り</th><td>3LDK</td></tr>
             <tr><th>建物面積</th><td>143.77㎡</td></tr>
@@ -1423,7 +1465,7 @@ body{background:#46413b}
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">03</span></div>
           <p class="ar">川崎市麻生区片平4丁目付近</p><h3>片平4丁目 2号棟</h3>
           <table class="spec"><tbody>
-            <tr><th>所在地</th><td class="pr place">川崎市麻生区片平4丁目付近</td></tr>
+            <tr><th>所在地</th><td class="pr place">川崎市麻生区<span class="nw">片平4丁目付近</span></td></tr>
             <tr><th>販売価格</th><td>5,690万円</td></tr>
             <tr><th>間取り</th><td>4LDK＋SIC</td></tr>
             <tr><th>建物面積</th><td>101.85㎡</td></tr>
@@ -1440,7 +1482,7 @@ body{background:#46413b}
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">03</span></div>
           <p class="ar">町田市山崎町付近</p><h3>山崎町 2号棟</h3>
           <table class="spec"><tbody>
-            <tr><th>所在地</th><td class="pr place">町田市山崎町付近</td></tr>
+            <tr><th>所在地</th><td class="pr place">町田市<span class="nw">山崎町付近</span></td></tr>
             <tr><th>販売価格</th><td>3,880万円</td></tr>
             <tr><th>間取り</th><td>1LDK＋2S</td></tr>
             <tr><th>建物面積</th><td>89.70㎡</td></tr>
@@ -1456,7 +1498,7 @@ body{background:#46413b}
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">04</span></div>
           <p class="ar">町田市成瀬台3丁目付近</p><h3>成瀬台3丁目 1号棟</h3>
           <table class="spec"><tbody>
-            <tr><th>所在地</th><td class="pr place">町田市成瀬台3丁目付近</td></tr>
+            <tr><th>所在地</th><td class="pr place">町田市<span class="nw">成瀬台3丁目付近</span></td></tr>
             <tr><th>販売価格</th><td>7,480万円</td></tr>
             <tr><th>間取り</th><td>3LDK</td></tr>
             <tr><th>建物面積</th><td>109.00㎡</td></tr>
@@ -1472,7 +1514,7 @@ body{background:#46413b}
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">05</span></div>
           <p class="ar">藤沢市片瀬5丁目付近</p><h3>片瀬5丁目</h3>
           <table class="spec"><tbody>
-            <tr><th>所在地</th><td class="pr place">藤沢市片瀬5丁目付近</td></tr>
+            <tr><th>所在地</th><td class="pr place">藤沢市<span class="nw">片瀬5丁目付近</span></td></tr>
             <tr><th>販売価格</th><td>9,780万円</td></tr>
             <tr><th>間取り</th><td>2LDK＋S</td></tr>
             <tr><th>建物面積</th><td>139.94㎡</td></tr>
@@ -1488,7 +1530,7 @@ body{background:#46413b}
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">06</span></div>
           <p class="ar">鎌倉市長谷1丁目付近</p><h3>長谷1丁目</h3>
           <table class="spec"><tbody>
-            <tr><th>所在地</th><td class="pr place">鎌倉市長谷1丁目付近</td></tr>
+            <tr><th>所在地</th><td class="pr place">鎌倉市<span class="nw">長谷1丁目付近</span></td></tr>
             <tr><th>販売価格</th><td>34,800万円</td></tr>
             <tr><th>間取り</th><td>4SLDK</td></tr>
             <tr><th>建物面積</th><td>255.49㎡</td></tr>
@@ -1520,7 +1562,7 @@ body{background:#46413b}
           <h2>一軒だけじゃ、<br>分からないことがある。<br>気になる家を、<br>まとめて見学。</h2>
           <p>家探しで地味に疲れるのが、物件ごとに違う不動産会社へ連絡して、何度も同じ話をすること。</p>
           <p>プレシャスワンの「おまとめ見学」なら、<b>テイストの違う複数の家も、1つの窓口でまとめて回れます。</b></p>
-          <p>もちろん、「まずは1軒だけ」でも大歓迎です。</p>
+          <p>もちろん、「まずは1軒だけ」でも<span class="nw">大歓迎です。</span></p>
         </div>
         <div class="frame dk" style="min-height:0">
           <p style="margin:0 0 6px;font-weight:700;font-size:18px;color:#ffc84d">おまとめ見学の4ステップ</p>
@@ -1528,7 +1570,7 @@ body{background:#46413b}
             <li><b>気になる物件を選ぶ</b>1軒から複数軒まで選択できます。</li>
             <li><b>フォームから希望日時を送信</b>入力はかんたん1分です。</li>
             <li><b>担当スタッフから、効率的な見学ルート・日程をご案内</b></li>
-            <li><b>実際の住まいを比較見学</b></li>
+            <li><b>実際の住まいを<span class="nw">比較見学</span></b></li>
           </ol>
           <p class="small" style="color:#cfcac2;margin:var(--s1) 0 0">※販売状況や物件間の距離により、同日に見学できない場合があります。現地集合・店舗集合など、ご希望に合わせて調整いたします。</p>
         </div>
@@ -1586,8 +1628,8 @@ body{background:#46413b}
         <p class="lead2">実際にプレシャスワンを通じて住まいを選ばれたお客様の事例をご紹介します。</p>
       </div>
       <div class="vgrid">
-        <div class="vcard"><h3>横浜市・L様（建売購入事例）</h3><p>好みに合うデザインの建売住宅との出会いに加え、担当者の誠実で親身な対応が購入を後押しした事例。</p><a href="https://www.prcs-one.com/customer/299931/" target="_blank" rel="noopener">公式サイトで詳しく見る ↗</a></div>
-        <div class="vcard"><h3>横浜市都筑区・H様（購入事例）</h3><p>住宅のデザインや収納、庭の魅力に惹かれ、担当者の素早い対応と誠実さにも安心感を持たれた事例。</p><a href="https://www.prcs-one.com/customer/" target="_blank" rel="noopener">公式サイトで詳しく見る ↗</a></div>
+        <div class="vcard"><h3>横浜市・L様<span class="nw">（建売購入事例）</span></h3><p>好みに合うデザインの建売住宅との出会いに加え、担当者の誠実で親身な対応が購入を後押しした事例。</p><a href="https://www.prcs-one.com/customer/299931/" target="_blank" rel="noopener">公式サイトで詳しく見る ↗</a></div>
+        <div class="vcard"><h3>横浜市都筑区・H様<span class="nw">（購入事例）</span></h3><p>住宅のデザインや収納、庭の魅力に惹かれ、担当者の素早い対応と誠実さにも安心感を持たれた事例。</p><a href="https://www.prcs-one.com/customer/" target="_blank" rel="noopener">公式サイトで詳しく見る ↗</a></div>
       </div>
     </div>
 
@@ -1595,11 +1637,11 @@ body{background:#46413b}
     <div class="sec" id="consult">
       <div class="frame dk has-wm" style="min-height:0">
         <span class="wm top" data-w="1" aria-hidden="true" style="color:rgba(255,255,255,.07)">CONSULT</span>
-        <h2 style="color:#fff">建売だけじゃない。<br>住まいのこと、まとめて相談。</h2>
+        <h2 style="color:#fff">建売だけじゃない。<br><span class="nw">住まいのこと、</span><span class="nw">まとめて相談。</span></h2>
         <p style="color:#e7e2d9">住まい選びの選択肢を、まるごとサポートします。</p>
         <div class="cgrid" style="margin-top:var(--s2)">
           <div class="ccard"><b>新築・分譲住宅</b><p>好みに合う住まい探し</p></div>
-          <div class="ccard"><b>注文住宅・土地探し</b><p>土地からの家づくり、建売との比較</p></div>
+          <div class="ccard"><b>注文住宅・土地探し</b><p><span class="nw">土地からの家づくり、</span><span class="nw">建売との比較</span></p></div>
           <div class="ccard"><b>マンション・中古住宅</b><p>立地や条件に合う住宅選び</p></div>
           <div class="ccard"><b>不動産売却・査定</b><p>今の住まいの価値・売却相談</p></div>
           <div class="ccard"><b>住み替え</b><p>売却と購入のタイミング</p></div>
@@ -1634,7 +1676,7 @@ body{background:#46413b}
           <div class="l"><p>家探しを始めるにも、不動産会社へ行くのは少し気が引ける。そんな方でも、もっと気軽にご相談いただける場所でありたいと考えています。</p>
           <p>プレシャスワンは、センター北駅徒歩2分、<b>モザイクモール港北4F</b>。週末のお買い物や送り迎えのついでに、予約なしでもふらっとお立ち寄りいただけます。<b>予約なしでのご来店も歓迎しています。</b>お待たせせずじっくりご相談されたい方は、事前の来店予約をご利用ください。</p></div>
           <div class="r"><dl>
-            <dt>店舗名</dt><dd>いい家みつかるプレシャスワン株式会社</dd>
+            <dt>店舗名</dt><dd>いい家みつかる<span class="nw">プレシャスワン株式会社</span></dd>
             <dt>所在地</dt><dd>〒224-0003 神奈川県横浜市都筑区中川中央1丁目31-1<br>モザイクモール港北4F</dd>
             <dt>アクセス</dt><dd>横浜市営地下鉄ブルーライン・グリーンライン「センター北駅」徒歩2分</dd>
             <dt>営業時間</dt><dd>10:00〜20:00（定休日なし）</dd>
@@ -1653,7 +1695,7 @@ body{background:#46413b}
         <span class="wm top" data-w="1" aria-hidden="true">FLOW</span>
         <h3>何から始めればいいか分からなくても、大丈夫。</h3>
         <ol class="flow">
-          <li><b>初回相談</b><p>理想の暮らしやご不安をヒアリング</p></li>
+          <li><b>初回相談</b><p>理想の暮らしや<span class="nw">ご不安を</span><span class="nw">ヒアリング</span></p></li>
           <li><b>資金計画</b><p>将来のライフプランから無理のない予算を整理</p></li>
           <li><b>条件整理</b><p>エリアや好み、建売・注文の方向性を決定</p></li>
           <li><b>おまとめ見学</b><p>気になる家を実物で比較・体感</p></li>
@@ -1675,9 +1717,9 @@ body{background:#46413b}
         <details><summary>予約なしや子ども連れでも大丈夫ですか？</summary><p>どちらも大歓迎です。お待たせしない事前予約もおすすめです。</p></details>
         <details><summary>住宅ローンや頭金が不安です。</summary><p>物件探しの前に、無理のない資金計画から整理します。事前審査や FP 相談もご案内できます。</p></details>
         <details><summary>火曜・水曜も相談できますか？</summary><p>はい。定休日はなく、火曜・水曜も10:00〜20:00で営業しています（モザイクモール港北の休館日を除く）。平日がお休みの方も、お気軽にどうぞ。</p></details>
-        <details><summary>他の会社でローンを断られました。相談できますか？</summary><p>はい、ご相談ください。お勤めの形やご収入に合う金融機関を一緒に探します。状況によっては、借り入れしやすくなる時期を待つご提案をすることもあります。</p></details>
+        <details><summary>他の会社で<span class="nw">ローンを</span><span class="nw">断られました。</span><span class="nw">相談できますか？</span></summary><p>はい、ご相談ください。お勤めの形やご収入に合う金融機関を一緒に探します。状況によっては、借り入れしやすくなる時期を待つご提案をすることもあります。</p></details>
         <details><summary>転勤が多いのですが、購入を考えても大丈夫ですか？</summary><p>転勤の可能性や家賃補助の有無も含めて、「今買う」「待つ」のどちらが合うかを一緒に考えます。将来の売却や賃貸を見据えた物件選びの考え方もご説明します。</p></details>
-        <details><summary>購入後のメンテナンスや手続きも相談できますか？</summary><p>はい。金融機関の手続きは担当者と連携して代行できます。建物の説明やお手入れの方法のほか、老後の備えまでFPにご相談いただける体制もあります。</p></details>
+        <details><summary>購入後の<span class="nw">メンテナンスや</span><span class="nw">手続きも</span><span class="nw">相談できますか？</span></summary><p>はい。金融機関の手続きは担当者と連携して代行できます。建物の説明やお手入れの方法のほか、老後の備えまでFPにご相談いただける体制もあります。</p></details>
         <details><summary>資料を見るだけ、ローンのシミュレーションだけでも行っていいですか？</summary><p>もちろんです。「ちょっと資料だけ」「シミュレーションだけ」でも、いつでもお待ちしています。</p></details>
       </div>
     </div>
@@ -1719,7 +1761,7 @@ function fit(){t1.style.display="inline-block";t1.style.fontSize="";var w2=t2.ge
 fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
 </script>
 <script>
-(function(){function fit(){[].forEach.call(document.querySelectorAll(".wm"),function(e){var p=e.parentNode,t=p.clientWidth*parseFloat(e.getAttribute("data-w")||1);e.style.fontSize="100px";var w=e.getBoundingClientRect().width;if(w>0)e.style.fontSize=(100*t/w)+"px";if(e.classList.contains("top")){var h=e.getBoundingClientRect().height,pt=24+h*.82;if(p.classList.contains("frame")){var vw=window.innerWidth,cap=vw>1000?150:vw>700?100:80,hm=(cap-24)/.82;if(h>hm){e.style.fontSize=(parseFloat(e.style.fontSize)*hm/h)+"px";h=hm}pt=Math.min(24+h*.82,cap)}p.style.paddingTop=pt+"px"}})}
+(function(){function fit(){[].forEach.call(document.querySelectorAll(".wm"),function(e){var p=e.parentNode,t=p.clientWidth*parseFloat(e.getAttribute("data-w")||1);e.style.fontSize="100px";var w=e.getBoundingClientRect().width;if(w>0)e.style.fontSize=(100*t/w)+"px";if(e.classList.contains("top")){var h=e.getBoundingClientRect().height,pt=24+h*.82;if(p.classList.contains("frame")||window.innerWidth<=700){var vw=window.innerWidth,cap=vw>1000?150:vw>700?100:80,hm=(cap-24)/.82;if(h>hm){e.style.fontSize=(parseFloat(e.style.fontSize)*hm/h)+"px";h=hm}pt=Math.min(24+h*.82,cap)}p.style.paddingTop=pt+"px"}})}
 fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
 </script>
 <script>
@@ -1756,12 +1798,12 @@ render();
 </script>
 <script>
 (function(){
-var SEL=".stage h2,.stage h3,.close-box h2";
+var SEL=".stage h2,.stage h3,.close-box h2,.faq summary";
 function chars(el){var out=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n;
  while(n=w.nextNode()){var t=n.nodeValue;for(var i=0;i<t.length;i++){if(/\s/.test(t[i]))continue;var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);var b=r.getBoundingClientRect();if(b.width>0)out.push({n:n,i:i,top:b.top,r:r})}}return out}
 function hasOrphan(el){var c=chars(el);if(c.length<3)return false;var lines=[],cur=null;
  c.forEach(function(x){if(!cur||Math.abs(x.top-cur.top)>6){cur={top:x.top,items:[x]};lines.push(cur)}else cur.items.push(x)});
- for(var k=1;k<lines.length;k++){var L=lines[k];if(L.items.length<=1){var a=lines[k-1].items[lines[k-1].items.length-1],b=L.items[0];
+ for(var k=1;k<lines.length;k++){var L=lines[k];if(L.items.filter(function(x){return !/[、。，．！？」』）〕】・…ー]/.test(x.n.nodeValue[x.i])}).length<=1){var a=lines[k-1].items[lines[k-1].items.length-1],b=L.items[0];
   var rg=document.createRange();rg.setStart(a.n,a.i+1);rg.setEnd(b.n,b.i);if(!rg.cloneContents().querySelector("br"))return true}}return false}
 function fitOne(el){el.style.letterSpacing="";el.style.fontSize="";if(!hasOrphan(el))return;
  var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),ls=parseFloat(cs.letterSpacing)||0,k;
@@ -1798,6 +1840,24 @@ function set(o){b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute(
 b.addEventListener("click",function(){set(m.hidden)});
 [].forEach.call(m.querySelectorAll("a"),function(x){x.addEventListener("click",function(){set(false)})});
 window.addEventListener("resize",function(){if(innerWidth>620)set(false)});})();
+</script>
+<script>
+/* iPhone調整：本文・リスト・表・FAQの最後の行に1〜2文字だけ残る場合、字間を最大±0.05em調整して避ける（スマホのみ） */
+(function(){
+var SEL="main p,main li,main td,main dd,main .vcard h3,.faq summary";
+var P=/[、。，．！？」』）〕】・…ー\s]/;
+function lastLen(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,lines=[],cur=null;
+ while(n=w.nextNode()){for(var i=0;i<n.length;i++){var c=n.nodeValue[i];if(/\s/.test(c))continue;var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);var b=r.getClientRects()[0];if(!b||!b.width)continue;
+  if(!cur||Math.abs(b.top-cur.t)>6){cur={t:b.top,s:""};lines.push(cur)}cur.s+=c}}
+ if(lines.length<2)return 99;return lines[lines.length-1].s.replace(new RegExp(P.source,"g"),"").length}
+function fix(el){el.style.letterSpacing="";el.style.fontSize="";if(el.querySelector("p,li,div,table,h2,h3"))return;if(lastLen(el)>2)return;
+ var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),ls=parseFloat(cs.letterSpacing)||0,d=[-1,-2,-3,-4,-5,-6,1,2,3,4,5],f,k;
+ for(k=0;k<d.length;k++){el.style.letterSpacing=(ls+fs*0.01*d[k])+"px";if(lastLen(el)>2)return}
+ for(f=1;f<=3;f++){el.style.fontSize=(fs*(1-0.015*f))+"px";for(k=0;k<6;k++){el.style.letterSpacing=(ls-fs*0.01*k)+"px";if(lastLen(el)>2)return}}
+ el.style.letterSpacing="";el.style.fontSize=""}
+function run(){var m=window.innerWidth<=700;[].forEach.call(document.querySelectorAll(SEL),function(el){if(el.offsetParent===null)return;if(m)fix(el);else{el.style.letterSpacing="";el.style.fontSize=""}})}
+var tm;function sched(){clearTimeout(tm);tm=setTimeout(run,120)}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);else run();window.addEventListener("resize",sched);document.addEventListener("toggle",sched,true)})();
 </script>
 </body>
 </html>
