@@ -1257,21 +1257,6 @@ body{background:#46413b}
 }
 /* 区切りたくない語のまとまり（狭い画面で途中改行させない） */
 .nw{display:inline-block}
-/* iPhone調整：比較表は横スクロールをやめ、項目ごとのカードで縦に読ませる */
-@media (max-width:700px){
-  .tw{overflow:visible}
-  .tw table{min-width:0;font-size:15px}
-  .tw thead{display:none}
-  .tw tbody,.tw tr,.tw th,.tw td{display:block;width:auto}
-  .tw tr{margin:0 0 12px;border:1px solid var(--line)}
-  .tw .m,.tw .d{margin-right:4px}
-  .tw tr:last-child{margin-bottom:0}
-  .tw tbody th{padding:10px 12px;background:#f3efe6;border:0;font-size:15px;text-align:left}
-  .tw td{position:relative;padding:10px 12px 10px 124px;letter-spacing:0;border:0;border-top:1px solid var(--line);text-align:left;line-height:1.6}
-  .tw td::before{content:attr(data-l);position:absolute;left:12px;top:12px;font-size:12px;line-height:1.6;color:var(--mute);letter-spacing:0}
-  .tw td.hl{background:var(--pale)}
-  .tw td.hl::before{color:var(--ac2);font-weight:700}
-}
 /* iPhone調整：写真背景のパートからクリーム色のパートへの切り替わりの空きを詰める*/
 @media (max-width:700px){
   .stage:not(.after){padding-bottom:40px}
