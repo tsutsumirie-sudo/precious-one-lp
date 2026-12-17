@@ -1285,6 +1285,8 @@ body{background:#46413b}
 .swipe-hint span{font-size:12px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
 @keyframes swipe-finger{0%{transform:translateX(22px) rotate(-8deg)}50%{transform:translateX(-22px) rotate(-8deg)}100%{transform:translateX(22px) rotate(-8deg)}}
 @media (prefers-reduced-motion:reduce){.swipe-hint svg{animation:none}}
+/* 物件カード：写真が掲載棟だけのものでないときの注記 */
+.pcard .ph .photo-note{display:block;margin-top:6px;font-size:12px;line-height:1.6;color:var(--mute);letter-spacing:0}
 </style>
 </head>
 <body>
@@ -1470,7 +1472,7 @@ body{background:#46413b}
       </article>
 川崎：非表示ここまで -->
       <article class="pcard" data-area="machida" data-id="p4" data-name="山崎町 2号棟">
-        <div class="ph"><img src="s1.jpg" alt="緑に囲まれた、ゆとりの平屋風の家（仮のイメージ写真）"><span class="st st-done"><span class="st-kind">新築戸建</span>完成済</span></div>
+        <div class="ph"><img src="gallery-p4-01.jpg" alt="山崎町1〜4号棟の外観" loading="lazy"><span class="st st-done"><span class="st-kind">新築戸建</span>完成済</span><span class="photo-note">写真は1〜4号棟の外観です</span></div>
         <div class="bd">
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">03</span></div>
           <p class="ar">町田市山崎町付近</p><h3>山崎町 2号棟</h3>

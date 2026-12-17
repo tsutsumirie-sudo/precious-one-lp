@@ -280,3 +280,6 @@ ul.pts li{padding:3px 0;line-height:1.7}
 /* 縦長の写真（sub.js で "fit":"contain"）：切らずに全体を見せ、左右の空きは同じ写真をぼかして敷く */
 .gallery-main.is-contain::before{content:"";position:absolute;inset:-24px;background:var(--photo) center/cover no-repeat;filter:blur(18px) brightness(.7)}
 .gallery-main.is-contain .gallery-large{object-fit:contain}
+/* 掲載中の号棟と違う棟の写真に付ける注記 */
+.gallery-note{position:absolute;left:8px;top:8px;z-index:1;background:rgba(255,255,255,.92);color:#333;font-size:13px;line-height:1.6;padding:3px 10px;letter-spacing:normal}
+.gallery-note[hidden]{display:none}
