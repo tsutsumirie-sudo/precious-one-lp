@@ -1287,6 +1287,9 @@ body{background:#46413b}
 @media (prefers-reduced-motion:reduce){.swipe-hint svg{animation:none}}
 /* 物件カード：写真が掲載棟だけのものでないときの注記 */
 .pcard .ph .photo-note{display:block;margin-top:6px;font-size:12px;line-height:1.6;color:var(--mute);letter-spacing:0}
+/* 多棟販売の物件カード：販売中の号棟と、価格などがどの号棟のものかの注記 */
+.pcard .unit-note{margin:10px 0 0;font-size:13px;line-height:1.7;letter-spacing:0;color:#5a564e}
+.pcard .spec td small{font-size:12px;letter-spacing:0;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1471,18 +1474,18 @@ body{background:#46413b}
         </div>
       </article>
 川崎：非表示ここまで -->
-      <article class="pcard" data-area="machida" data-id="p4" data-name="山崎町 2号棟">
+      <article class="pcard" data-area="machida" data-id="p4" data-name="山崎町 2・3・5・6・7号棟">
         <div class="ph"><img src="gallery-p4-01.jpg" alt="山崎町1〜4号棟の外観" loading="lazy"><span class="st st-done"><span class="st-kind">新築戸建</span>完成済</span><span class="photo-note">写真は1〜4号棟の外観です</span></div>
         <div class="bd">
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">03</span></div>
-          <p class="ar">町田市山崎町付近</p><h3>山崎町 2号棟</h3>
+          <p class="ar">町田市山崎町付近</p><h3>山崎町 2・3・5・6・7号棟</h3>
           <table class="spec"><tbody>
             <tr><th>所在地</th><td class="pr place">町田市<span class="nw">山崎町付近</span></td></tr>
-            <tr><th>販売価格</th><td>3,880万円</td></tr>
+            <tr><th>販売価格</th><td>3,880万円<small>（2号棟）</small></td></tr>
             <tr><th>間取り</th><td>1LDK＋2S</td></tr>
             <tr><th>建物面積</th><td>89.70㎡</td></tr>
             <tr><th>土地面積</th><td>125.31㎡</td></tr>
-          </tbody></table>
+          </tbody></table><p class="unit-note">2・3・5・6・7号棟を販売中（全8棟）。<br>価格・間取り・面積は2号棟のものです。</p>
           <ul class="pts"><li><b>#01</b>LDK19.27帖</li><li><b>#02</b>太陽光発電・蓄電システム</li><li><b>#03</b>SIC・2階水回り</li></ul>
           <div class="bt"><a class="card-detail-link" href="detail.html#p4">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
         </div>
@@ -1764,7 +1767,7 @@ fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.re
 var KEY="prcs_visit_list",sel=[];
 try{sel=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){sel=[]}
 var cards=[].slice.call(document.querySelectorAll(".pcard"));
-var propertyNames={"p1":"美しが丘4丁目","p2":"菊名5丁目","p3":"片平4丁目 2号棟","p4":"山崎町 2号棟","p5":"片瀬5丁目","p6":"長谷1丁目","p7":"今宿東町 3号棟","p8":"田谷町 5号棟","p9":"高田東4丁目","p10":"中川8丁目 建築条件なし売地","p11":"北山田2丁目 建築条件なし売地","p12":"野川本町2丁目 分譲住宅","p13":"FIORE 宮崎台Ⅹ 分譲住宅","p14":"成瀬台3丁目 1号棟","p15":"旭町1丁目 3号棟","p16":"鶴川4丁目 1号棟","p17":"大町5丁目"};
+var propertyNames={"p1":"美しが丘4丁目","p2":"菊名5丁目","p3":"片平4丁目 2号棟","p4":"山崎町 2・3・5・6・7号棟","p5":"片瀬5丁目","p6":"長谷1丁目","p7":"今宿東町 3号棟","p8":"田谷町 5号棟","p9":"高田東4丁目","p10":"中川8丁目 建築条件なし売地","p11":"北山田2丁目 建築条件なし売地","p12":"野川本町2丁目 分譲住宅","p13":"FIORE 宮崎台Ⅹ 分譲住宅","p14":"成瀬台3丁目 1号棟","p15":"旭町1丁目 3〜8号棟","p16":"鶴川4丁目 1〜3号棟","p17":"大町5丁目"};
 var ids=Object.keys(propertyNames);
 sel=(Array.isArray(sel)?sel:[]).filter(function(x){return ids.indexOf(x)>-1});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(e){}}
