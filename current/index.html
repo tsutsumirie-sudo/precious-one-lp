@@ -1403,6 +1403,13 @@ section.after.stage>.wrap>#select.sec{margin-top:0}
   .vsrc{width:100%!important}
   .vgrid.v4 .vtx{padding:22px 22px 26px!important}
 }
+/* ボタンの上のひとこととボタンの間を80%詰める（12px→2.4px） */
+.micro,.micro2{margin-bottom:2.4px!important}
+/* 店舗：ひとことをボタンの上に */
+.shop .shop-micro{margin-top:var(--s2)}
+.shop .shop-micro+.sbtn{margin-top:0}
+/* 見学候補リスト：2つのボタンを横に並べる */
+.visit .vrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 </style>
 </head>
 <body>
@@ -1689,10 +1696,12 @@ section.after.stage>.wrap>#select.sec{margin-top:0}
       <div class="visit" aria-live="polite">
         <h3>見学候補リスト</h3>
         <p class="small" style="margin:0">上の物件の「見学候補に追加する」で、ここに入ります。</p>
-        <a class="go" href="#select" style="background:var(--soft);color:var(--fg);margin:var(--s1) 12px 0 0">見学したい物件を選ぶ</a>
         <ul class="vl" id="vlist"></ul>
         <p class="empty" id="vempty">まだ物件が選ばれていません。</p>
-        <a class="go off" href="visit.html" id="vgo">見学予約に進む（<span id="vn">0</span>件）</a>
+        <div class="vrow">
+          <a class="go" href="#select" style="background:var(--soft);color:var(--fg)">見学したい物件を選ぶ</a>
+          <a class="go off" href="visit.html" id="vgo">見学予約に進む（<span id="vn">0</span>件）</a>
+        </div>
         <p class="small" style="margin:12px 0 0"><a href="#select" style="text-decoration:underline;text-underline-offset:4px">物件一覧へ戻る ↑</a></p>
       </div>
     </div>
@@ -1837,8 +1846,8 @@ section.after.stage>.wrap>#select.sec{margin-top:0}
             <dt>営業時間</dt><dd>10:00〜20:00（定休日なし）</dd>
             <dt>フリーダイヤル</dt><dd><a href="tel:0120054410" class="tel" style="font-family:var(--latin);font-weight:700;font-size:22px">0120-054-410</a></dd>
           </dl>
-          <div class="sbtn"><a class="p" href="reserve.html">来店予約をする</a><a href="tel:0120054410">お電話で相談する</a></div>
-          <span class="micro2" style="margin-top:12px">＼ 当日のご予約・お買い物ついでのお立ち寄りもOK ／</span></div>
+          <span class="micro2 shop-micro">＼ 当日のご予約・お買い物ついでのお立ち寄りもOK ／</span>
+          <div class="sbtn"><a class="p" href="reserve.html">来店予約をする</a><a href="tel:0120054410">お電話で相談する</a></div></div>
         </div>
       </div>
 
