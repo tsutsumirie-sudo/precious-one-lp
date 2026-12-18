@@ -1551,9 +1551,12 @@ section.after.stage>.wrap>#consult.sec,section.after.stage>.wrap>#shop.sec{margi
 @media (max-width:700px){#shop{padding:var(--s3-sp,80px) 0 calc(var(--s3-sp,80px) - 40px)}}
 /* 人選び：タブレットは色ベタの帯の高さを85%に（640px→544px） */
 @media (min-width:701px) and (max-width:1100px){
-  .people-loop{height:544px}
-  .people-body{padding-top:56px;padding-bottom:56px}
+  .people-band{padding:24px 0}
+  .people-loop{height:496px}
+  .people-body{padding-top:32px;padding-bottom:32px}
 }
+/* 人選び：大きい写真と色ベタの帯の間のベージュをなくす */
+#about .people-band{margin-top:0}
 </style>
 </head>
 <body>
