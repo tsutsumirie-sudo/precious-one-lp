@@ -1326,6 +1326,27 @@ body{background:#46413b}
   .about-card .ab-num span{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){.about-card .ab-photo img{transition:none}}
+/* 人選び（B案）：見出し → 大きな写真 → 数字の横一列 */
+.about-b .ab-grid{grid-template-columns:1fr!important;grid-template-areas:"h" "p" "m"!important}
+.about-b .ab-h{margin:0 0 32px!important}
+.about-b .ab-h br.b2{display:none}
+.about-b .ab-photo{aspect-ratio:21/9;margin:0 0 32px}
+.about-b .ab-photo img:nth-child(1){object-position:50% 30%}
+.about-b .ab-photo img:nth-child(2){object-position:50% 40%}
+.about-b .ab-photo img:nth-child(3){object-position:50% 45%}
+.about-b .ab-meta{display:flex;flex-direction:column;align-items:center;text-align:center}
+.about-b .ab-num{justify-content:center}
+.about-b .ab-num li{padding:0 clamp(24px,4vw,56px)!important;margin:0!important;justify-content:center}
+.about-b .ab-num b{font-size:clamp(44px,5vw,68px)}
+.about-b .ab-num b.ja{font-size:clamp(30px,3.4vw,46px)}
+@media (max-width:700px){
+  .about-b .ab-h br.b2{display:inline}
+  .about-b .ab-photo{aspect-ratio:4/3;margin:0 0 24px}
+  .about-b .ab-num li{padding:0 4px!important}
+  .about-b .ab-num b{font-size:34px}
+  .about-b .ab-num span{margin-left:2px}
+  .about-b .ab-num b.ja{font-size:24px}
+}
 </style>
 </head>
 <body>
@@ -1622,10 +1643,10 @@ body{background:#46413b}
 
     <!-- 05.5 プレシャスワンの信頼パート：白枠カード（左：見出し・数字／右：接客写真の切り替え） -->
     <div class="sec" id="about">
-      <div class="frame has-wm about-card">
+      <div class="frame has-wm about-card about-b">
         <span class="wm top" data-w="1" aria-hidden="true">PEOPLE</span>
         <div class="ab-grid">
-          <h2 class="ab-h">家探しは、<br>家選びの前に<br>“人”選び。</h2>
+          <h2 class="ab-h">家探しは、<br>家選びの前に<br class="b2">“人”選び。</h2>
           <div class="ab-photo tb-slides" aria-label="プレシャスワンの接客の様子">
             <img class="on" src="band-staff1.jpg" alt="店内のテーブルで、笑顔でお客さまの相談にのる営業スタッフ" loading="lazy">
             <img src="band-staff2.jpg" alt="モニターで物件を見せながら説明する営業スタッフ" loading="lazy">
