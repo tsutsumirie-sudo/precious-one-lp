@@ -1418,11 +1418,11 @@ section.after.stage{overflow-x:clip}
 .people-band{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);column-gap:clamp(40px,6vw,104px);align-items:center;margin-top:var(--s3,144px);color:#fff}
 .people-band::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--band-people,#aa997c);z-index:-1}
 .people-loop{height:640px;overflow:hidden}
-.people-track{display:flex;flex-direction:column;gap:8px;animation:people-up 48s linear infinite}
+.people-track{display:flex;flex-direction:column;gap:0;animation:people-up 48s linear infinite}
 .people-track img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .people-loop:hover .people-track{animation-play-state:paused}
-@keyframes people-up{to{transform:translateY(calc(-50% - 4px))}}
-@keyframes people-left{to{transform:translateX(calc(-50% - 4px))}}
+@keyframes people-up{to{transform:translateY(-50%)}}
+@keyframes people-left{to{transform:translateX(-50%)}}
 .people-body{position:relative;padding:var(--s3,144px) 0}
 .people-body>*:not(.wm){position:relative;z-index:1}
 .people .people-body .wm{color:rgba(255,255,255,.14)}
@@ -1568,6 +1568,8 @@ section.after.stage{padding-bottom:0}
   .people-track{position:absolute;left:0;right:0;top:0}
 }
 @media (max-width:700px){.people-loop{margin-bottom:0}}
+/* 人選び：数字は明るめのオレンジ */
+.people-num b{color:#ffc84d}
 </style>
 </head>
 <body>
