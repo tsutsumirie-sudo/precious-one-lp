@@ -1355,6 +1355,18 @@ section.after.stage>.wrap>#select.sec{margin-top:0}
   .vgrid.v4 .vcard:nth-child(odd){border-left:0}
   .vgrid.v4 .vcard:nth-child(n+3){border-top:1px solid var(--line)}
 }
+/* お客様の声：写真つきの体験談カード */
+.vgrid.v4 .vcard{padding:0;gap:0}
+.vgrid.v4 .vph{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.vgrid.v4 .vtx{padding:32px 36px 40px;display:flex;flex-direction:column;gap:12px;flex:1}
+.vgrid.v4 .vwho{margin:0;font-size:14px!important;line-height:1.7!important;font-weight:700;color:var(--mute);display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.vgrid.v4 .vtag{font-size:12px;font-weight:700;color:#fff;background:#d98e00;padding:2px 10px;letter-spacing:.06em}
+.vgrid.v4 .vcard h3{font-size:clamp(19px,1.9vw,24px);line-height:1.6;color:#d98e00}
+.vgrid.v4 .vcard h3::before{content:"“";margin-right:2px}
+.vgrid.v4 .vcard h3::after{content:"”";margin-left:2px}
+.vgrid.v4 .vtx p:not(.vwho){font-size:15px!important;line-height:2.05}
+.vsrc{margin:16px 0 0;font-size:12px;color:var(--mute);line-height:1.7}
+@media (max-width:700px){.vgrid.v4 .vtx{padding:24px 22px 32px}}
 </style>
 </head>
 <body>
@@ -1695,13 +1707,46 @@ section.after.stage>.wrap>#select.sec{margin-top:0}
         <h2>「この家にしてよかった」の声には、<br>納得の理由があります。</h2>
         <p class="lead2">実際にプレシャスワンを通じて住まいを選ばれたお客様の事例をご紹介します。</p>
       </div>
-      <!-- お客様の声：仮置き（H様のみ建売と確認済み。ほか3件は建売かどうか社内確認待ち 2026-12-18） -->
+      <!-- お客様の声：仮置き（H様のみ建売と確認済み。ほか3件は建売かどうか社内確認待ち 2026-12-18）。文章は公式サイトの体験談の要約 -->
       <div class="vgrid v4">
-        <div class="vcard"><h3>横浜市都筑区・H様<span class="nw">（建売購入事例）</span></h3><p>建売を中心に探すなかで、玄関に入った瞬間に心が決まった一軒。デザイン・収納・子どもがのびのび遊べる庭の希望がかない、担当者の対応も後押しになった事例。</p><a href="https://www.prcs-one.com/customer/286406/" target="_blank" rel="noopener">公式サイトで詳しく見る ↗</a></div>
-        <div class="vcard"><h3>相模原市中央区・K様<span class="nw">（購入事例）</span></h3><p>賃貸からの住み替えで、駅に近く、デザイン性が高く、予算にも合う一軒に出会えた事例。高気密・高断熱の快適な住み心地にも満足されています。</p><a href="https://www.prcs-one.com/customer/250198/" target="_blank" rel="noopener">公式サイトで詳しく見る ↗</a></div>
-        <div class="vcard"><h3>横浜市・L様<span class="nw">（購入事例）</span></h3><p>建売のデザインに惚れ込み、同じスタイルの住まいを実現。収納や家事動線、家族と猫の気配をいつも感じられる間取りに満足されている事例。</p><a href="https://www.prcs-one.com/customer/299931/" target="_blank" rel="noopener">公式サイトで詳しく見る ↗</a></div>
-        <div class="vcard"><h3>横浜市青葉区・F様<span class="nw">（購入事例）</span></h3><p>マンション探しから一転、モデルハウスのデザインに惹かれて一戸建てへ。中庭と、子どもたちが走り回れるバルコニーのある暮らしを実現した事例。</p><a href="https://www.prcs-one.com/customer/250200/" target="_blank" rel="noopener">公式サイトで詳しく見る ↗</a></div>
+        <div class="vcard">
+          <img class="vph" src="voice-h.jpg" alt="リビングでくつろぐH様ご家族" loading="lazy">
+          <div class="vtx">
+            <p class="vwho">横浜市都筑区・H様<span class="vtag">建売をご購入</span></p>
+            <h3>玄関に入った瞬間、ここに決めていました。</h3>
+            <p>3人目が生まれて家が手狭になり、建売を中心に探し始めました。前から気になっていた物件が再び売りに出たタイミングで問い合わせ、玄関に入った瞬間に心が決まりました。デザイン、収納、見晴らし、庭と、希望がすべてそろっていて、友人には注文住宅だと思われたほどです。今は子どもたちが庭でトランポリンやスケートボードを楽しんでいて、叱ることも減りました。担当の西村さんは返信が早く、引き渡し後も気軽に相談できて安心です。</p>
+            <a href="https://www.prcs-one.com/customer/286406/" target="_blank" rel="noopener">公式サイトで体験談を読む ↗</a>
+          </div>
+        </div>
+        <div class="vcard">
+          <img class="vph" src="voice-k.jpg" alt="ダイニングで笑顔を見せるK様ご家族" loading="lazy">
+          <div class="vtx">
+            <p class="vwho">相模原市中央区・K様</p>
+            <h3>無理のない金額で、かっこいい家に住めました。</h3>
+            <p>最初は賃貸で十分だと思っていました。駅から近くて、デザインが良くて、無理のない金額の家。そんな理想を妻に話したら、数日後に見せてくれたのがこの物件でした。ほかのモデルハウスはどこか現実離れしていましたが、ここはデザインも質も高いのに手が届く価格。家を買うのは初めてでしたが、担当の児玉さんが費用やローンまで丁寧に説明してくれました。夏は涼しく冬は暖かく、子どもの足音を気にすることもなくなりました。</p>
+            <a href="https://www.prcs-one.com/customer/250198/" target="_blank" rel="noopener">公式サイトで体験談を読む ↗</a>
+          </div>
+        </div>
+        <div class="vcard">
+          <img class="vph" src="voice-l.jpg" alt="リビングのソファでくつろぐL様ご夫婦" loading="lazy">
+          <div class="vtx">
+            <p class="vwho">横浜市・L様</p>
+            <h3>片付けやすくて、家族の気配を感じられる家に。</h3>
+            <p>娘が生まれ、家族と4匹の猫が暮らしやすい家を探していました。一目惚れした建売はすぐに売れてしまいましたが、同じ会社が建てた家と知り、同じスタイルでつくることに。担当の坂東島さんは夜遅い連絡や難しい書類の手続きにも対応してくれて、話が止まることがありませんでした。今はすべての物に置き場所があり、キッチンやワークスペースからお互いの姿が見えて、自然と会話が生まれます。</p>
+            <a href="https://www.prcs-one.com/customer/299931/" target="_blank" rel="noopener">公式サイトで体験談を読む ↗</a>
+          </div>
+        </div>
+        <div class="vcard">
+          <img class="vph" src="voice-f.jpg" alt="ダイニングから中庭でくつろぐF様ご家族を見た様子" loading="lazy">
+          <div class="vtx">
+            <p class="vwho">横浜市青葉区・F様</p>
+            <h3>中庭とバルコニーが、暮らしの真ん中に。</h3>
+            <p>モザイクモール港北のイベントに家族で参加したのがきっかけです。当時はマンションを探していましたが、ホームページで見た黒い外観のモデルハウスに一目惚れしました。こだわったのは、ダイニングに面した中庭と、子どもが走り回れるバルコニー。担当の高橋さんをはじめ、設計や工事の方もわがままを快く聞いてくれました。今は中庭で家族がくつろぎ、子どもたちは毎日バルコニーを走り回っています。</p>
+            <a href="https://www.prcs-one.com/customer/250200/" target="_blank" rel="noopener">公式サイトで体験談を読む ↗</a>
+          </div>
+        </div>
       </div>
+      <p class="vsrc">※公式サイトに掲載しているお客様の声を、要約してご紹介しています。</p>
     </div>
 
     <!-- 08 -->
