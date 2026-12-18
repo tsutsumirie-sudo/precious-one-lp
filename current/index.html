@@ -1377,6 +1377,19 @@ section.after.stage>.wrap>#select.sec{margin-top:0}
   .vgrid.v4 .vcard a{font-size:12px}
   .vsrc{width:70%;margin-left:auto;margin-right:auto}
 }
+/* お客様の声：85%に戻す／一言に濃いめのベージュの帯／カードの間に隙間 */
+.vgrid.v4{gap:20px;background:transparent}
+.vgrid.v4 .vcard{border:0!important}
+.vgrid.v4 .vcard h3{background:#f1e8d2;margin:2px -36px 6px;padding:14px 36px}
+@media (max-width:700px){.vgrid.v4 .vcard h3{margin:2px -22px 6px;padding:12px 22px}}
+@media (min-width:1001px){
+  .vgrid.v4{width:85%;gap:24px}
+  .vsrc{width:85%}
+  .vgrid.v4 .vtx{padding:26px 30px 32px;gap:10px}
+  .vgrid.v4 .vcard h3{margin:2px -30px 6px;padding:14px 30px;font-size:clamp(17px,1.6vw,21px)}
+  .vgrid.v4 .vwho{font-size:13px!important}
+  .vgrid.v4 .vtx p:not(.vwho){font-size:14px!important;line-height:2}
+}
 </style>
 </head>
 <body>
