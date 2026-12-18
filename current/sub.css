@@ -286,3 +286,5 @@ ul.pts li{padding:3px 0;line-height:1.7}
 /* 多棟販売の物件カード：販売中の号棟と、価格などがどの号棟のものかの注記 */
 .pcard .unit-note{margin:10px 0 0;font-size:13px;line-height:1.7;letter-spacing:0;color:#5a564e}
 .pcard .spec td small,.dside .spec td small{font-size:12px;letter-spacing:0;white-space:nowrap}
+/* フォーム同意欄の規約リンク */
+.agree .note a{text-decoration:underline;text-underline-offset:2px;color:inherit}
