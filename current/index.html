@@ -1469,6 +1469,10 @@ section.after.stage{overflow-x:clip}
 }
 /* 人選びの見出し：PCは2行 */
 @media (min-width:1001px){.people-h .ph-br{display:none}}
+/* 横のタブ：カーソルを重ねても右端にくっついたまま・色を明るく */
+.side-tabs{align-items:flex-end}
+.side-tab{transition:width .25s,filter .25s}
+.side-tab:hover{filter:brightness(1.15)}
 </style>
 </head>
 <body>
