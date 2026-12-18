@@ -1537,6 +1537,18 @@ section.after.stage>.wrap>#reason.sec,section.after.stage>.wrap>#voice.sec,#reas
   #visit .matome .vis-top.frame.has-wm{padding-bottom:48px!important}
   .matome .vis-text{justify-content:flex-start;padding-top:0}
 }
+/* CONSULT・SHOPの上のベージュの隙間をなくす／SHOPは画面いっぱいの白い帯に */
+section.after.stage>.wrap>#consult.sec,section.after.stage>.wrap>#shop.sec{margin-top:0}
+#shop{position:relative;isolation:isolate;padding:var(--s3,144px) 0 calc(var(--s3,144px) - 64px)}
+#shop::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:#fff;z-index:-1}
+#shop .frame{background:transparent;padding-left:0;padding-right:0}
+#shop .shop-top .gal{margin-left:0;margin-right:0}
+#shop .shop-top .gal .gs{padding-left:0;padding-right:0;scroll-padding-left:0}
+/* FLOWから下：白い枠をやめて、ベージュの地にそのままのせる */
+#flow .wide,#faq .wide{background:transparent;padding-left:0;padding-right:0;padding-bottom:0}
+#closing .close-box{background:transparent;padding:0}
+.flow li::after{background:#f0dcae}
+@media (max-width:700px){#shop{padding:var(--s3-sp,80px) 0 calc(var(--s3-sp,80px) - 40px)}}
 </style>
 </head>
 <body>
@@ -2021,7 +2033,7 @@ section.after.stage>.wrap>#reason.sec,section.after.stage>.wrap>#voice.sec,#reas
     </div>
 
     <!-- 12 -->
-    <div class="sec">
+    <div class="sec" id="closing">
       <div class="close-box">
         <h2>建売という言葉だけで、<br>理想の住まいを諦めない。</h2>
         <p>写真では伝わりきらない空気感は、現地でしか分かりません。<br>気になる家を見てみるだけでも、予算の整理だけでも。</p>
