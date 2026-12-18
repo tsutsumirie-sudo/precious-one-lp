@@ -1467,6 +1467,8 @@ section.after.stage{overflow-x:clip}
   .people-num b{font-size:34px}
   .people-num b.ja{font-size:24px}
 }
+/* 人選びの見出し：PCは2行 */
+@media (min-width:1001px){.people-h .ph-br{display:none}}
 </style>
 </head>
 <body>
@@ -1778,7 +1780,7 @@ section.after.stage{overflow-x:clip}
         </div>
         <div class="people-body">
           <span class="wm top" data-w="1" aria-hidden="true">PEOPLE</span>
-          <h2 class="people-h reveal">家探しは、<br>家選びの前に<br>“人”選び。</h2>
+          <h2 class="people-h reveal">家探しは、<br>家選びの前に<br class="ph-br">“人”選び。</h2>
           <ul class="people-num reveal">
             <li><small>年間ご相談件数</small><b>600</b><span>件</span></li>
             <li><small>年間ご契約件数</small><b>90</b><span>件</span></li>
