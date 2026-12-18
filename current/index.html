@@ -1549,6 +1549,11 @@ section.after.stage>.wrap>#consult.sec,section.after.stage>.wrap>#shop.sec{margi
 #closing .close-box{background:transparent;padding:0}
 .flow li::after{background:#f0dcae}
 @media (max-width:700px){#shop{padding:var(--s3-sp,80px) 0 calc(var(--s3-sp,80px) - 40px)}}
+/* 人選び：タブレットは色ベタの帯の高さを85%に（640px→544px） */
+@media (min-width:701px) and (max-width:1100px){
+  .people-loop{height:544px}
+  .people-body{padding-top:56px;padding-bottom:56px}
+}
 </style>
 </head>
 <body>
