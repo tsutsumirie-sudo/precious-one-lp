@@ -1491,6 +1491,8 @@ section.after.stage{overflow-x:clip}
 #voice::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:#fff;z-index:-1}
 #voice .vcard .vtx{background:#f3f3f2!important}
 @media (max-width:700px){#voice{padding:var(--s3-sp,80px) 0}}
+/* REASON・VOICEの上のベージュの隙間をなくす */
+section.after.stage>.wrap>#reason.sec,section.after.stage>.wrap>#voice.sec,#reason.sec,#voice.sec{margin-top:0}
 </style>
 </head>
 <body>
