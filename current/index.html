@@ -1297,23 +1297,35 @@ body{background:#46413b}
 .pcard:not(.sel-on) .bt .tg:hover,#tg.is-off:hover,.cta2.w:hover,.shop .sbtn a.p:hover{background:#ffcd53!important}
 /* 見学候補に追加するボタンの文字を濃く */
 .pcard:not(.sel-on) .bt .tg,#tg.is-off{color:#6e3220!important;font-weight:700}
-/* 人選びの帯：接客写真をゆっくり切り替え */
-.trust-band .tb-slides{overflow:hidden}
-.trust-band .tb-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 40%;opacity:0;transition:opacity 1.4s ease}
-.trust-band .tb-slides img.on{opacity:1}
-@media (max-width:700px){.trust-band .tb-slides img{object-position:40% 40%}}
-@media (min-width:701px){
-  .trust-band .tb-img.tb-slides{width:48%}
-  .trust-band .tb::after{background:linear-gradient(90deg,#4b3621 0%,#4b3621 52%,rgba(75,54,33,0) 60%)}
-  .trust-band .tb-slides img:nth-child(1),.trust-band .tb-slides img:nth-child(2){object-position:50% 40%}
-  .trust-band .tb-slides img:nth-child(3){object-position:40% 40%}
-  .trust-band .tb-num li{padding-right:18px;margin-right:18px}
+/* 人選び（ABOUT）：ほかと同じ白枠カード。左に見出しと数字、右に接客写真 */
+.about-card{min-height:0!important}
+.about-card .ab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"h p" "m p";column-gap:clamp(32px,4vw,64px);align-items:center}
+.about-card .ab-h{grid-area:h;align-self:end;margin:0 0 36px;color:#d98e00}
+.about-card .ab-photo{grid-area:p;position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--soft)}
+.about-card .ab-meta{grid-area:m;align-self:start}
+.about-card .ab-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;transition:opacity 1.4s ease}
+.about-card .ab-photo img.on{opacity:1}
+.about-card .ab-num{list-style:none;margin:0;padding:0;display:flex;flex-wrap:nowrap}
+.about-card .ab-num li{display:flex;flex-wrap:wrap;align-items:baseline;padding:0 clamp(12px,1.4vw,20px) 0 0;margin:0 clamp(12px,1.4vw,20px) 0 0;border-right:1px solid rgba(28,27,25,.15)}
+.about-card .ab-num li:last-child{border-right:0;margin-right:0;padding-right:0}
+.about-card .ab-num small{flex-basis:100%;white-space:nowrap;font-size:13px;letter-spacing:.08em;color:var(--mute);margin-bottom:2px}
+.about-card .ab-num b{font-family:var(--latin);font-weight:700;font-size:clamp(34px,3.6vw,52px);line-height:1.1;color:#d98e00}
+.about-card .ab-num b.ja{font-family:inherit;font-size:clamp(24px,2.5vw,36px);line-height:1.5}
+.about-card .ab-num span{font-size:16px;font-weight:700;margin-left:4px}
+.about-card .ab-note{margin:20px 0 0!important;font-size:12px!important;line-height:1.7!important;color:var(--mute)}
+@media (max-width:700px){
+  .about-card .ab-grid{grid-template-columns:1fr;grid-template-areas:"h" "p" "m"}
+  .about-card .ab-h{margin:0 0 24px}
+  .about-card .ab-photo{margin:0 0 24px}
+  .about-card .ab-num{display:grid;grid-template-columns:repeat(3,1fr)}
+  .about-card .ab-num li{padding:0 10px;margin:0}
+  .about-card .ab-num li:first-child{padding-left:0}
+  .about-card .ab-num small{font-size:11px;letter-spacing:.02em;white-space:nowrap}
+  .about-card .ab-num b{font-size:36px}
+  .about-card .ab-num b.ja{font-size:24px;line-height:1.8}
+  .about-card .ab-num span{font-size:14px}
 }
-@media (min-width:701px) and (max-width:1100px){
-  .trust-band .tb-img.tb-slides{width:40%}
-  .trust-band .tb::after{background:linear-gradient(90deg,#4b3621 0%,#4b3621 60%,rgba(75,54,33,0) 66%)}
-}
-@media (prefers-reduced-motion:reduce){.trust-band .tb-slides img{transition:none}}
+@media (prefers-reduced-motion:reduce){.about-card .ab-photo img{transition:none}}
 </style>
 </head>
 <body>
@@ -1608,23 +1620,25 @@ body{background:#46413b}
       </div>
     </div>
 
-    <!-- 05.5 区切り：ここからプレシャスワンの信頼パート（写真は仮） -->
-    <div class="sec trust-band" id="about">
-      <div class="tb">
-        <div class="tb-img tb-slides" aria-label="プレシャスワンの接客の様子">
-          <img class="on" src="band-staff1.jpg" alt="店内のテーブルで、笑顔でお客さまの相談にのる営業スタッフ" loading="lazy">
-          <img src="band-staff2.jpg" alt="モニターで物件を見せながら説明する営業スタッフ" loading="lazy">
-          <img src="band-staff3.jpg" alt="キッズスペースの横の相談テーブルで接客している店内の様子" loading="lazy">
-        </div>
-        <div class="tb-body">
-          <span class="tb-label">ABOUT PRECIOUS ONE</span>
-          <p class="tb-copy">家探しは、<br>家選びの前に<br class="sp">“人”選び。</p>
-          <ul class="tb-num">
-            <li><small>年間ご相談件数</small><b>600</b><span>件</span></li>
-            <li><small>年間ご契約件数</small><b>90</b><span>件</span></li>
-            <li><small>定休日</small><b class="ja">なし</b></li>
-          </ul>
-          <p class="tb-note">※件数は年間平均（自社調べ）。モザイクモール港北の休館日を除く。</p>
+    <!-- 05.5 プレシャスワンの信頼パート：白枠カード（左：見出し・数字／右：接客写真の切り替え） -->
+    <div class="sec" id="about">
+      <div class="frame has-wm about-card">
+        <span class="wm top" data-w="1" aria-hidden="true">PEOPLE</span>
+        <div class="ab-grid">
+          <h2 class="ab-h">家探しは、<br>家選びの前に<br>“人”選び。</h2>
+          <div class="ab-photo tb-slides" aria-label="プレシャスワンの接客の様子">
+            <img class="on" src="band-staff1.jpg" alt="店内のテーブルで、笑顔でお客さまの相談にのる営業スタッフ" loading="lazy">
+            <img src="band-staff2.jpg" alt="モニターで物件を見せながら説明する営業スタッフ" loading="lazy">
+            <img src="band-staff3.jpg" alt="キッズスペースの横の相談テーブルで接客している店内の様子" loading="lazy">
+          </div>
+          <div class="ab-meta">
+            <ul class="ab-num">
+              <li><small>年間ご相談件数</small><b>600</b><span>件</span></li>
+              <li><small>年間ご契約件数</small><b>90</b><span>件</span></li>
+              <li><small>定休日</small><b class="ja">なし</b></li>
+            </ul>
+            <p class="ab-note">※件数は年間平均（自社調べ）。モザイクモール港北の休館日を除く。</p>
+          </div>
         </div>
       </div>
     </div>
@@ -1905,7 +1919,7 @@ var HAND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.24V7.5C9 6.
   h.classList.add("on");clearTimeout(tm);tm=setTimeout(function(){hide();done=true},3200)})},{threshold:.6}).observe(sc)})})();
 </script>
 <script>
-(function(){var w=document.querySelector(".trust-band .tb-slides");if(!w)return;var im=w.querySelectorAll("img"),k=0;if(im.length<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+(function(){var w=document.querySelector(".about-card .tb-slides");if(!w)return;var im=w.querySelectorAll("img"),k=0;if(im.length<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 setInterval(function(){if(document.hidden)return;im[k].classList.remove("on");k=(k+1)%im.length;im[k].classList.add("on")},5500)})();
 </script>
 </body>
