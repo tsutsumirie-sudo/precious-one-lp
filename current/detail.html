@@ -66,12 +66,12 @@ function paint(){var on=PR.has(id),b=document.getElementById("tg");b.textContent
  var n=PR.get().length;document.getElementById("go").classList.toggle("off",n===0)}
 document.getElementById("crumbn").textContent=PR.name(id);
 var p=PR.property[id];
-document.title=p.name+"｜プレシャスワン";
-document.getElementById("dt").textContent=p.name;
+document.title=(p.fullName||p.name)+"｜プレシャスワン";
+document.getElementById("dt").textContent=p.fullName||p.name;
 document.getElementById("dl").textContent=p.address+"。"+p.catch;
 var values=[p.price+"万円"+(p.priceFrom?"〜":""),p.layout,p.building,p.land,{sale:"販売中",done:"完成済",build:"建築中",ext:"外構工事中"}[p.status]+(p.sales?"／"+p.sales:""),p.address,p.access,p.environment,p.structure,p.handover,p.note||"詳細はお問い合わせください。","確認中"];
 [].forEach.call(document.querySelectorAll(".dside .spec td,.box .spec td"),function(td,i){td.textContent=values[i]||"—"});
-mountPropertyGallery(document.getElementById("property-gallery"),p.photos,p.name);
+mountPropertyGallery(document.getElementById("property-gallery"),p.photos,p.fullName||p.name);
 var drawing=document.getElementById("drawing");
 drawing.classList.add("floor-plans");
 p.floors.forEach(function(floor){
