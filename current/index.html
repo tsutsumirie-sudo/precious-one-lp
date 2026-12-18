@@ -1949,7 +1949,7 @@ section.after.stage>.wrap>#consult.sec,section.after.stage>.wrap>#shop.sec{margi
     <!-- 08 -->
     <div class="sec" id="consult">
       <div class="frame dk has-wm" style="min-height:0">
-        <span class="wm top" data-w="1" aria-hidden="true" style="color:rgba(255,255,255,.07)">CONSULT</span>
+        <span class="wm top" data-w="1" data-big aria-hidden="true" style="color:rgba(255,255,255,.07)">CONSULT</span>
         <h2 style="color:#fff">建売だけじゃない。<br><span class="nw">住まいのこと、</span><span class="nw">まとめて相談。</span></h2>
         <p style="color:#e7e2d9">住まい選びの選択肢を、まるごとサポートします。</p>
         <div class="cgrid" style="margin-top:var(--s2)">
@@ -1968,7 +1968,7 @@ section.after.stage>.wrap>#consult.sec,section.after.stage>.wrap>#shop.sec{margi
     <!-- 09 -->
     <div class="sec" id="shop">
       <div class="shop-top frame has-wm">
-          <span class="wm top" data-w="1" aria-hidden="true">SHOP</span>
+          <span class="wm top" data-w="1" data-big aria-hidden="true">SHOP</span>
           <h2>お買い物のついでに寄れる、<br>住まいの相談窓口。</h2>
 
         <div class="gal" aria-label="プレシャスワンの写真ギャラリー">
@@ -2077,7 +2077,7 @@ function fit(){t1.style.display="inline-block";t1.style.fontSize="";var w2=t2.ge
 fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
 </script>
 <script>
-(function(){function fit(){[].forEach.call(document.querySelectorAll(".wm"),function(e){var p=e.parentNode,t=p.clientWidth*parseFloat(e.getAttribute("data-w")||1);e.style.fontSize="100px";var w=e.getBoundingClientRect().width;if(w>0)e.style.fontSize=(100*t/w)+"px";if(e.classList.contains("top")){var h=e.getBoundingClientRect().height,pt=24+h*.82;if(p.classList.contains("frame")||window.innerWidth<=700){var vw=window.innerWidth,cap=vw>1000?150:vw>700?100:80,hm=(cap-24)/.82;if(h>hm){e.style.fontSize=(parseFloat(e.style.fontSize)*hm/h)+"px";h=hm}pt=Math.min(24+h*.82,cap)}p.style.paddingTop=pt+"px"}})}
+(function(){function fit(){[].forEach.call(document.querySelectorAll(".wm"),function(e){var p=e.parentNode,big=e.hasAttribute("data-big"),box=big?p.parentNode:p,t=box.clientWidth*parseFloat(e.getAttribute("data-w")||1);if(big)e.style.left=(box.getBoundingClientRect().left-p.getBoundingClientRect().left)+"px";e.style.fontSize="100px";var w=e.getBoundingClientRect().width;if(w>0)e.style.fontSize=(100*t/w)+"px";if(e.classList.contains("top")){var h=e.getBoundingClientRect().height,pt=24+h*.82;if((p.classList.contains("frame")&&!big)||window.innerWidth<=700){var vw=window.innerWidth,cap=vw>1000?150:vw>700?100:80,hm=(cap-24)/.82;if(h>hm){e.style.fontSize=(parseFloat(e.style.fontSize)*hm/h)+"px";h=hm}pt=Math.min(24+h*.82,cap)}p.style.paddingTop=pt+"px"}})}
 fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
 </script>
 <script>
