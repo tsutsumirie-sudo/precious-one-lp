@@ -1457,7 +1457,7 @@ body{background:#46413b}
         </div>
       </article>
       <!-- 川崎：非表示（他社物件のため一旦外す 2026-12-11）
-<article class="pcard" data-area="kawasaki" data-id="p3" data-name="片平4丁目 2号棟">
+<article class="pcard" data-area="kawasaki" data-id="p3" data-name="片平4丁目">
         <div class="ph"><img src="card-p3-temp.png" alt="片平4丁目の外観（仮）" loading="lazy"><span class="cover-temporary">仮</span><span class="st st-done">完成済</span></div>
         <div class="bd">
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">03</span></div>
@@ -1474,7 +1474,7 @@ body{background:#46413b}
         </div>
       </article>
 川崎：非表示ここまで -->
-      <article class="pcard" data-area="machida" data-id="p4" data-name="山崎町 2・3・5・6・7号棟">
+      <article class="pcard" data-area="machida" data-id="p4" data-name="山崎町">
         <div class="ph"><img src="gallery-p4-01.jpg" alt="山崎町1〜4号棟の外観" loading="lazy"><span class="st st-done">完成済</span></div>
         <div class="bd">
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">03</span></div>
@@ -1490,7 +1490,7 @@ body{background:#46413b}
           <div class="bt"><a class="card-detail-link" href="detail.html#p4">この物件を詳しく見る</a><button type="button" class="tg" aria-pressed="false">＋ 見学候補に追加する</button></div>
         </div>
       </article>
-      <article class="pcard" data-area="machida" data-id="p14" data-name="成瀬台3丁目 1号棟">
+      <article class="pcard" data-area="machida" data-id="p14" data-name="成瀬台3丁目">
         <div class="ph"><img src="photo-p14-1.jpg" alt="町田市成瀬台のモデルハウス外観"><span class="st st-done">完成済</span></div>
         <div class="bd">
           <div class="cp"><span class="lb">PROPERTY</span><span class="big" aria-hidden="true">04</span></div>
@@ -1767,7 +1767,7 @@ fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.re
 var KEY="prcs_visit_list",sel=[];
 try{sel=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){sel=[]}
 var cards=[].slice.call(document.querySelectorAll(".pcard"));
-var propertyNames={"p1":"美しが丘4丁目","p2":"菊名5丁目","p3":"片平4丁目 2号棟","p4":"山崎町 2・3・5・6・7号棟","p5":"片瀬5丁目","p6":"長谷1丁目","p7":"今宿東町 3号棟","p8":"田谷町 5号棟","p9":"高田東4丁目","p10":"中川8丁目 建築条件なし売地","p11":"北山田2丁目 建築条件なし売地","p12":"野川本町2丁目 分譲住宅","p13":"FIORE 宮崎台Ⅹ 分譲住宅","p14":"成瀬台3丁目 1号棟","p15":"旭町1丁目 3〜8号棟","p16":"鶴川4丁目 1〜3号棟","p17":"大町5丁目"};
+var propertyNames={"p1":"美しが丘4丁目","p2":"菊名5丁目","p3":"片平4丁目","p4":"山崎町","p5":"片瀬5丁目","p6":"長谷1丁目","p7":"今宿東町","p8":"田谷町","p9":"高田東4丁目","p10":"中川8丁目 建築条件なし売地","p11":"北山田2丁目 建築条件なし売地","p12":"野川本町2丁目 分譲住宅","p13":"FIORE 宮崎台Ⅹ 分譲住宅","p14":"成瀬台3丁目","p15":"旭町1丁目","p16":"鶴川4丁目","p17":"大町5丁目"};
 var ids=Object.keys(propertyNames);
 sel=(Array.isArray(sel)?sel:[]).filter(function(x){return ids.indexOf(x)>-1});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(e){}}
