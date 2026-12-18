@@ -1493,6 +1493,10 @@ section.after.stage{overflow-x:clip}
 @media (max-width:700px){#voice{padding:var(--s3-sp,80px) 0}}
 /* REASON・VOICEの上のベージュの隙間をなくす */
 section.after.stage>.wrap>#reason.sec,section.after.stage>.wrap>#voice.sec,#reason.sec,#voice.sec{margin-top:0}
+/* 住まいの相談：茶色の枠を画面の左右いっぱいに・CTAとひとことは中央 */
+#consult .frame.dk{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50% + 40px);padding-right:calc(50vw - 50% + 40px)}
+#consult .frame.dk>div:last-child{text-align:center}
+@media (max-width:700px){#consult .frame.dk{padding-left:calc(50vw - 50% + 24px);padding-right:calc(50vw - 50% + 24px)}}
 </style>
 </head>
 <body>
