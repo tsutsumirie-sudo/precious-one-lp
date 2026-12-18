@@ -1497,6 +1497,46 @@ section.after.stage>.wrap>#reason.sec,section.after.stage>.wrap>#voice.sec,#reas
 #consult .frame.dk{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50% + 40px);padding-right:calc(50vw - 50% + 40px)}
 #consult .frame.dk>div:last-child{text-align:center}
 @media (max-width:700px){#consult .frame.dk{padding-left:calc(50vw - 50% + 24px);padding-right:calc(50vw - 50% + 24px)}}
+/* 住まいの相談：最後の一文も中央 */
+#consult .frame.dk .con-last{max-width:none;text-align:center;text-wrap:balance}
+/* 横のタブ：カーソルを重ねても横に伸びない（色だけ明るく） */
+.side-tab:hover{width:64px}
+/* 見学：見出しを全幅の白枠に出して、2行で大きく（スマホは4行） */
+.matome .vis-top{grid-column:1/-1}
+#visit .matome .vis-top.frame.has-wm{padding-bottom:0!important}
+.matome .vis-text{padding-top:40px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+@media (max-width:700px){.matome .vis-text{padding-top:28px;padding-bottom:44px}}
+@media (min-width:701px){
+  .vis-br{display:none}
+  #visit .vis-top h2{font-size:min(58px,4.4vw)!important;white-space:nowrap}
+}
+/* 店舗：見出しは2行 */
+#shop .frame h2{white-space:nowrap}
+@media (max-width:700px){#shop .frame h2{font-size:min(30px,calc((100vw - 100px) / 13.4))!important}}
+/* 物件カードの所在地：販売価格（15px）より少し大きいくらいの細字 */
+.pcard .spec td.pr.place{font-size:18px;font-weight:400;line-height:1.5}
+/* タブレット〜小さめのPC：見出しを小さくせず、PCと同じ大きさ・見え方にする */
+@media (min-width:701px) and (max-width:1299px){
+  .ah-card{--ah:min(23.4px,2.9vw);width:min(92%,745px)}
+  .ah-card .lead2{font-size:var(--ah)}
+  #shop .frame h2{font-size:min(55.9px,6vw)!important}
+  .people-band{grid-template-columns:minmax(0,24fr) minmax(0,76fr);column-gap:clamp(28px,4vw,56px)}
+  .people .people-h{font-size:min(49.4px,5.2vw);white-space:nowrap}
+  .people-h .ph-br{display:none}
+  .people-num{padding-right:48px}
+  .people-num li{padding:0 clamp(14px,2.2vw,28px)}
+  .stage .row.ans .frame h3{font-size:29.8px}
+  .wide h3{font-size:38px}
+  #flow h3{font-size:min(38px,3.65vw)}
+  .sct h3{font-size:19.4px}
+  .reason-all .rcard h3{font-size:16.2px}
+  .vgrid.v4 .vcard h3{font-size:20.7px}
+}
+@media (min-width:701px) and (max-width:1000px){.askbox h3{font-size:33.7px}}
+@media (min-width:1001px){
+  #visit .matome .vis-top.frame.has-wm{padding-bottom:48px!important}
+  .matome .vis-text{justify-content:flex-start;padding-top:0}
+}
 </style>
 </head>
 <body>
@@ -1768,9 +1808,11 @@ section.after.stage>.wrap>#reason.sec,section.after.stage>.wrap>#voice.sec,#reas
     <!-- 05 -->
     <div class="sec" id="visit">
       <div class="matome">
-        <div class="frame has-wm">
+        <div class="frame has-wm vis-top">
           <span class="wm top" data-w="1" aria-hidden="true">VISIT</span>
-          <h2>一軒だけじゃ、<br>分からないことがある。<br>気になる家を、<br>まとめて見学。</h2>
+          <h2>一軒だけじゃ、<br class="vis-br">分からないことがある。<br>気になる家を、<br class="vis-br">まとめて見学。</h2>
+        </div>
+        <div class="frame vis-text">
           <p>家探しで地味に疲れるのが、物件ごとに違う不動産会社へ連絡して、何度も同じ話をすること。</p>
           <p>プレシャスワンの「おまとめ見学」なら、<b>テイストの違う複数の家も、1つの窓口でまとめて回れます。</b></p>
           <p>もちろん、「まずは1軒だけ」でも<span class="nw">大歓迎です。</span></p>
@@ -1898,7 +1940,7 @@ section.after.stage>.wrap>#reason.sec,section.after.stage>.wrap>#voice.sec,#reas
           <div class="ccard"><b>住み替え</b><p>売却と購入のタイミング</p></div>
           <div class="ccard"><b>住宅ローン・資金計画</b><p>事前審査・返済計画・FP相談の紹介</p></div>
         </div>
-        <p style="color:#e7e2d9;margin:var(--s2) 0 0">「まだ何から決めるべきか分からない」という段階から、どうぞお気軽にお聞かせください。</p>
+        <p class="con-last" style="color:#e7e2d9;margin:var(--s2) 0 0">「まだ何から決めるべきか分からない」という段階から、どうぞお気軽にお聞かせください。</p>
         <div style="margin-top:var(--s2)"><span class="micro2" style="color:#e7e2d9">＼ 建売・注文・住み替え、どれが合うか整理するところから ／</span><a class="cta2 w" href="reserve.html">住まいの総合相談を予約する<i aria-hidden="true">→</i></a></div>
       </div>
     </div>
@@ -1907,7 +1949,7 @@ section.after.stage>.wrap>#reason.sec,section.after.stage>.wrap>#voice.sec,#reas
     <div class="sec" id="shop">
       <div class="shop-top frame has-wm">
           <span class="wm top" data-w="1" aria-hidden="true">SHOP</span>
-          <h2>お買い物のついでに<br>寄れる、<br>住まいの相談窓口。</h2>
+          <h2>お買い物のついでに寄れる、<br>住まいの相談窓口。</h2>
 
         <div class="gal" aria-label="プレシャスワンの写真ギャラリー">
           <div class="gs" tabindex="0">
