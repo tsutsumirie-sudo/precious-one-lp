@@ -288,8 +288,8 @@ ul.pts li{padding:3px 0;line-height:1.7}
 .pcard .spec td small,.dside .spec td small{font-size:12px;letter-spacing:0;white-space:nowrap}
 /* フォーム同意欄の規約リンク */
 .agree .note a{text-decoration:underline;text-underline-offset:2px;color:inherit}
-/* CTAボタンの色を1.8倍濃く（カーソルを合わせるとさらに濃く） */
-.pcard .bt .card-detail-link,.visit a.go:not(.off),.shop .sbtn a:not(.p),.cta2.soft,#back2{background:#efebe4!important}
-.pcard .bt .card-detail-link:hover,.visit a.go:not(.off):hover,.shop .sbtn a:not(.p):hover,.cta2.soft:hover,#back2:hover{background:#e3ddd1!important}
-.pcard:not(.sel-on) .bt .tg,#tg.is-off,.cta2.w,.shop .sbtn a.p{background:#ffe9b5!important}
-.pcard:not(.sel-on) .bt .tg:hover,#tg.is-off:hover,.cta2.w:hover,.shop .sbtn a.p:hover{background:#ffd981!important}
+/* CTAボタンの色を3倍濃く（カーソルを合わせるとさらに濃く） */
+.pcard .bt .card-detail-link,.visit a.go:not(.off),.shop .sbtn a:not(.p),.cta2.soft,#back2{background:#e4ded2!important}
+.pcard .bt .card-detail-link:hover,.visit a.go:not(.off):hover,.shop .sbtn a:not(.p):hover,.cta2.soft:hover,#back2:hover{background:#d9d1c0!important}
+.pcard:not(.sel-on) .bt .tg,#tg.is-off,.cta2.w,.shop .sbtn a.p{background:#ffdb84!important}
+.pcard:not(.sel-on) .bt .tg:hover,#tg.is-off:hover,.cta2.w:hover,.shop .sbtn a.p:hover{background:#ffcd53!important}
