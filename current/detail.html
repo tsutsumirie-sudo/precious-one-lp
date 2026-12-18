@@ -62,7 +62,7 @@
 <script>
 (function(){
 var id=(location.hash||"#p1").slice(1);if(!PR.area[id])id="p1";
-function paint(){var on=PR.has(id),b=document.getElementById("tg");b.textContent=on?"✓ 選択済み（解除する）":"＋ 見学候補に追加する";b.style.background=on?"var(--ac)":"var(--ac-soft)";b.style.color=on?"#fff":"var(--ac2)";
+function paint(){var on=PR.has(id),b=document.getElementById("tg");b.textContent=on?"✓ 選択済み（解除する）":"＋ 見学候補に追加する";b.style.background=on?"var(--ac)":"var(--ac-soft)";b.style.color=on?"#fff":"var(--ac2)";b.classList.toggle("is-off",!on);
  var n=PR.get().length;document.getElementById("go").classList.toggle("off",n===0)}
 document.getElementById("crumbn").textContent=PR.name(id);
 var p=PR.property[id];
