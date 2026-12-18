@@ -69,10 +69,8 @@ var p=PR.property[id];
 document.title=p.name+"｜プレシャスワン";
 document.getElementById("dt").textContent=p.name;
 document.getElementById("dl").textContent=p.address+"。"+p.catch;
-var u=p.unit?"（"+p.unit+"）":"";
-var values=[p.price+"万円",p.layout+u,p.building+u,p.land+u,{sale:"販売中",done:"完成済",build:"建築中",ext:"外構工事中"}[p.status]+(p.sales?"／"+p.sales:""),p.address,p.access,p.environment,p.structure,p.handover,p.note||"詳細はお問い合わせください。","確認中"];
+var values=[p.price+"万円"+(p.priceFrom?"〜":""),p.layout,p.building,p.land,{sale:"販売中",done:"完成済",build:"建築中",ext:"外構工事中"}[p.status]+(p.sales?"／"+p.sales:""),p.address,p.access,p.environment,p.structure,p.handover,p.note||"詳細はお問い合わせください。","確認中"];
 [].forEach.call(document.querySelectorAll(".dside .spec td,.box .spec td"),function(td,i){td.textContent=values[i]||"—"});
-if(u){var us=document.createElement("small");us.textContent=u;document.querySelector(".dside .spec td.pr").appendChild(us)}
 mountPropertyGallery(document.getElementById("property-gallery"),p.photos,p.name);
 var drawing=document.getElementById("drawing");
 drawing.classList.add("floor-plans");
