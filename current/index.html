@@ -1350,6 +1350,11 @@ body{background:#46413b}
 /* 「あなたの好きな街で、好きな家を。」の上のベージュの余白を60%縮める（PC 240→96px／スマホ 40→16px） */
 section.after.stage>.wrap>#select.sec{margin-top:0}
 @media (max-width:700px){section.after.stage{padding-top:16px}}
+/* お客様の声：4件を2×2で（区切り線） */
+@media (min-width:1001px){
+  .vgrid.v4 .vcard:nth-child(odd){border-left:0}
+  .vgrid.v4 .vcard:nth-child(n+3){border-top:1px solid var(--line)}
+}
 </style>
 </head>
 <body>
@@ -1690,9 +1695,12 @@ section.after.stage>.wrap>#select.sec{margin-top:0}
         <h2>「この家にしてよかった」の声には、<br>納得の理由があります。</h2>
         <p class="lead2">実際にプレシャスワンを通じて住まいを選ばれたお客様の事例をご紹介します。</p>
       </div>
-      <div class="vgrid">
-        <div class="vcard"><h3>横浜市・L様<span class="nw">（建売購入事例）</span></h3><p>好みに合うデザインの建売住宅との出会いに加え、担当者の誠実で親身な対応が購入を後押しした事例。</p><a href="https://www.prcs-one.com/customer/299931/" target="_blank" rel="noopener">公式サイトで詳しく見る ↗</a></div>
-        <div class="vcard"><h3>横浜市都筑区・H様<span class="nw">（購入事例）</span></h3><p>住宅のデザインや収納、庭の魅力に惹かれ、担当者の素早い対応と誠実さにも安心感を持たれた事例。</p><a href="https://www.prcs-one.com/customer/" target="_blank" rel="noopener">公式サイトで詳しく見る ↗</a></div>
+      <!-- お客様の声：仮置き（H様のみ建売と確認済み。ほか3件は建売かどうか社内確認待ち 2026-12-18） -->
+      <div class="vgrid v4">
+        <div class="vcard"><h3>横浜市都筑区・H様<span class="nw">（建売購入事例）</span></h3><p>建売を中心に探すなかで、玄関に入った瞬間に心が決まった一軒。デザイン・収納・子どもがのびのび遊べる庭の希望がかない、担当者の対応も後押しになった事例。</p><a href="https://www.prcs-one.com/customer/286406/" target="_blank" rel="noopener">公式サイトで詳しく見る ↗</a></div>
+        <div class="vcard"><h3>相模原市中央区・K様<span class="nw">（購入事例）</span></h3><p>賃貸からの住み替えで、駅に近く、デザイン性が高く、予算にも合う一軒に出会えた事例。高気密・高断熱の快適な住み心地にも満足されています。</p><a href="https://www.prcs-one.com/customer/250198/" target="_blank" rel="noopener">公式サイトで詳しく見る ↗</a></div>
+        <div class="vcard"><h3>横浜市・L様<span class="nw">（購入事例）</span></h3><p>建売のデザインに惚れ込み、同じスタイルの住まいを実現。収納や家事動線、家族と猫の気配をいつも感じられる間取りに満足されている事例。</p><a href="https://www.prcs-one.com/customer/299931/" target="_blank" rel="noopener">公式サイトで詳しく見る ↗</a></div>
+        <div class="vcard"><h3>横浜市青葉区・F様<span class="nw">（購入事例）</span></h3><p>マンション探しから一転、モデルハウスのデザインに惹かれて一戸建てへ。中庭と、子どもたちが走り回れるバルコニーのある暮らしを実現した事例。</p><a href="https://www.prcs-one.com/customer/250200/" target="_blank" rel="noopener">公式サイトで詳しく見る ↗</a></div>
       </div>
     </div>
 
