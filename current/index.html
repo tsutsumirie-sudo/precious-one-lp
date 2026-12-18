@@ -1297,6 +1297,23 @@ body{background:#46413b}
 .pcard:not(.sel-on) .bt .tg:hover,#tg.is-off:hover,.cta2.w:hover,.shop .sbtn a.p:hover{background:#ffcd53!important}
 /* 見学候補に追加するボタンの文字を濃く */
 .pcard:not(.sel-on) .bt .tg,#tg.is-off{color:#6e3220!important;font-weight:700}
+/* 人選びの帯：接客写真をゆっくり切り替え */
+.trust-band .tb-slides{overflow:hidden}
+.trust-band .tb-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 40%;opacity:0;transition:opacity 1.4s ease}
+.trust-band .tb-slides img.on{opacity:1}
+@media (max-width:700px){.trust-band .tb-slides img{object-position:40% 40%}}
+@media (min-width:701px){
+  .trust-band .tb-img.tb-slides{width:48%}
+  .trust-band .tb::after{background:linear-gradient(90deg,#4b3621 0%,#4b3621 52%,rgba(75,54,33,0) 60%)}
+  .trust-band .tb-slides img:nth-child(1),.trust-band .tb-slides img:nth-child(2){object-position:50% 40%}
+  .trust-band .tb-slides img:nth-child(3){object-position:40% 40%}
+  .trust-band .tb-num li{padding-right:18px;margin-right:18px}
+}
+@media (min-width:701px) and (max-width:1100px){
+  .trust-band .tb-img.tb-slides{width:40%}
+  .trust-band .tb::after{background:linear-gradient(90deg,#4b3621 0%,#4b3621 60%,rgba(75,54,33,0) 66%)}
+}
+@media (prefers-reduced-motion:reduce){.trust-band .tb-slides img{transition:none}}
 </style>
 </head>
 <body>
@@ -1594,8 +1611,11 @@ body{background:#46413b}
     <!-- 05.5 区切り：ここからプレシャスワンの信頼パート（写真は仮） -->
     <div class="sec trust-band" id="about">
       <div class="tb">
-        <img class="tb-img" src="band-trust.jpg" alt="明るい相談スペースで、間取り図を見せながら夫婦に説明する営業担当" loading="lazy">
-        <span class="tb-temp">仮写真</span>
+        <div class="tb-img tb-slides" aria-label="プレシャスワンの接客の様子">
+          <img class="on" src="band-staff1.jpg" alt="店内のテーブルで、笑顔でお客さまの相談にのる営業スタッフ" loading="lazy">
+          <img src="band-staff2.jpg" alt="モニターで物件を見せながら説明する営業スタッフ" loading="lazy">
+          <img src="band-staff3.jpg" alt="キッズスペースの横の相談テーブルで接客している店内の様子" loading="lazy">
+        </div>
         <div class="tb-body">
           <span class="tb-label">ABOUT PRECIOUS ONE</span>
           <p class="tb-copy">家探しは、<br>家選びの前に<br class="sp">“人”選び。</p>
@@ -1883,6 +1903,10 @@ var HAND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.24V7.5C9 6.
   if(done||!e.isIntersecting)return;
   if(sc.scrollWidth<=sc.clientWidth+4)return;
   h.classList.add("on");clearTimeout(tm);tm=setTimeout(function(){hide();done=true},3200)})},{threshold:.6}).observe(sc)})})();
+</script>
+<script>
+(function(){var w=document.querySelector(".trust-band .tb-slides");if(!w)return;var im=w.querySelectorAll("img"),k=0;if(im.length<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+setInterval(function(){if(document.hidden)return;im[k].classList.remove("on");k=(k+1)%im.length;im[k].classList.add("on")},5500)})();
 </script>
 </body>
 </html>
